@@ -14,6 +14,14 @@
 - **Good:** the best writer of the three, and free once it's written.
 - **Bad:** writing it is really expensive. It was about $28 to $39 a page for me, and one page took 13 million tokens.
 
+### How I felt about it
+
+This is the best writer of the three, and it isn't close. The pages before this were right a lot, but boring to read.
+
+Then I saw what it takes. One program was eating half of my plan, for one game. That's insane, so I stopped it, and that guide never got finished.
+
+It also still never played the game. Good writing doesn't help when it sends you to the wrong room.
+
 ### The three downloads are not the same
 
 They're three different ways of doing it. The app around it is the same, trackers included, but the guide part works completely different in each one. At some point it'll probably be one download.
