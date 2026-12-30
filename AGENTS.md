@@ -55,6 +55,12 @@ A tracker is a folder: `reader.js` and `tracker.json`.
 
 `tracker-build.mjs` is the "Build tracker" button. **It's switched off here** (`trackerBuild: false`), and with it the question whether to build one. It ran on ChatGPT, and what came out was too thin. The same models made good trackers in a normal back-and-forth with a person.
 
+### Finding games, and the helper
+
+- `game-devices.mjs` finds installed games on Windows: Steam (its library files), Epic (manifests), GOG, Ubisoft, EA and Battle.net (registry), Xbox app (`XboxGames` folders). Everything else installed comes as `programs`, and `browseFolder` lets the player point at any .exe. Typing a name always works, for any platform.
+- `my-pc.mjs` uses that directly through `localGameDevice()`, on Windows only. There's nothing like it for Mac and Linux yet.
+- `game-helper.mjs` is the same thing for an app that runs on a server: a local program on the gaming PC (`127.0.0.1:18777`) that lists games, browses folders, watches save folders and sends copies. The browser page passes messages on (`device-relay.mjs`), or the helper sends straight to the server on the home network (`helper-link.mjs`). It checks who's asking by the page's address, `guideOrigin` in `phase4b/pairing-crypto.mjs`, so set that to your own. Its installer isn't in this copy.
+
 ### Guides: three engines
 
 | Engine | Files | State in the database |

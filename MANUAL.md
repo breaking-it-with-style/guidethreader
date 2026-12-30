@@ -10,12 +10,15 @@ You play a game. The game writes a save file. This app reads that file and shows
 
 It comes with one finished tracker (Spyro Reignited Trilogy) and three sample guides, so there's something to look at right away.
 
+> [!IMPORTANT]
+> **Guides need an AI, and there's none in here.** Without one the app reads your save if there's a tracker for your game, and that's it. No new guides, no chat. You bring your own, see part 8.
+
 ### The three parts
 
 | Part | What it does | Do you need it? |
 |---|---|---|
 | **The app** | The pages, the boxes, your account, and the trackers that read your saves. Runs on your PC. | Yes, that's this |
-| **An AI** | Writes new guide pages and answers questions. The app can't write a word by itself. | Only if you want new guides. You bring your own, see part 8. |
+| **An AI** | Writes new guide pages and answers questions. The app can't write a word by itself. | Yes, for anything but the demo and the finished trackers. You bring your own, see part 8. |
 | **Cloudflare** | Locked the front door when I had it online at home | No. Only if you put it on the internet, see part 9. |
 
 > [!TIP]
@@ -33,7 +36,7 @@ It comes with one finished tracker (Spyro Reignited Trilogy) and three sample gu
 |---|---|
 | **Open the demo** | Made-up player, sample guides, nothing to set up. Start here. |
 | **Start** | Your own app. Your account, your games, your saves. |
-| **Connect Claude** | Lets the app write new guides with your own Claude account. Skip it if you only want trackers. |
+| **Connect Claude** | Signs in your own Claude account, so the app can write guides and answer you. Without it, it can't. Only skip it if you just want the Spyro tracker. |
 
 A black window opens, and a few seconds later your browser. In the demo, click **Open preview**. In **Start**, you create an account first: make up a name and a password.
 
@@ -97,6 +100,18 @@ node trackers/spyro/play.mjs
 The made-up player just picked up a few things. Go to **Tracker** and watch the numbers go up. Run it as often as you like. `node trackers/spyro/play.mjs --again` starts over.
 
 ![The tracker](pictures/tracker.jpg)
+
+### Add your own games
+
+This is in **Start**, not in the demo. Click **Library**, then **Add a game**.
+
+1. **Is it in the list?** On Windows it looks through Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net and the Xbox app. Click yours.
+2. **Not in there?** Open **Game not listed at all? Pick its program**. Choose it from what's installed on your PC, or find its .exe yourself. That's for indie games, emulators and anything you just unzipped.
+3. **Not on this PC?** Type the name. Works for any game on any platform, consoles too.
+
+On Mac and Linux it can't look for games yet, so type the name there.
+
+A tracker needs a save file on your PC. A console game can have a guide, but nothing can read its save.
 
 ## 4. The three guides
 
@@ -190,7 +205,7 @@ Works the same for one you made and one somebody gave you. A tracker is a folder
 
 ## 8. Plug in your own AI
 
-The app doesn't write anything by itself. All the writing comes from an AI, and that's yours, not mine. Without one you still get the trackers and the sample guides.
+The app doesn't write anything by itself. All the writing comes from an AI, and that's yours, not mine. Without one there are no new guides and no chat. You still get the finished trackers and the sample guides.
 
 ### How it was wired up for me
 
@@ -222,6 +237,19 @@ Only if you want to read it on another device or share it at home. You don't nee
 **What the app does and what Cloudflare did:** the app has its own accounts, with a name and a password. Cloudflare Access stood in front of that. It checked your email, and told the app which player you are. The app is what kept your guides, your password and your saves apart from the next person's.
 
 `phase4c/private-dev.mjs` is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with `phase4c/private-access.mjs`, that's the door.
+
+### The helper
+
+Running the app on your gaming PC? Skip this, it's built in.
+
+A server can't see what's on your gaming PC. The helper is a small program on that PC, `phase4c/game-helper.mjs`, that does it for the server:
+
+- it says which games are installed, from the same launchers as in part 3
+- it lets you pick a folder on your PC, when a game isn't listed
+- it watches the save folders of the games you track and sends a copy when a save changes
+- it only answers your own PC and only sends to your own server. It never changes a save.
+
+You start it with `node phase4c/game-helper.mjs`. The little installer I had for it isn't in here, and it's set up for my kind of server, so this is another part where you have to change things.
 
 > [!WARNING]
 > Don't put **Start** or the demo on the internet. They only answer your own PC, and that's on purpose. The demo's password is printed in the code.

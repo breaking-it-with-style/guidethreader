@@ -10,7 +10,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/game-guide-creator/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/game-guide-creator?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[Try it](#try-it) · [How it works](#how-it-works) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
+[Try it](#try-it) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -24,15 +24,18 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 ![A quick tour, with a made-up Spyro save](pictures/tour.gif)
 
+> [!IMPORTANT]
+> **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one there are no new guides, no chat and nobody to make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. It's wired up for Claude Code, so you need a Claude plan that includes it, and it eats a lot of that plan. [What it costs](#three-versions-three-prices)
+
 ## Try it
 
-**On Windows:** [download the zip](https://github.com/breaking-it-with-style/game-guide-creator/releases/latest), extract it, double-click **Open the demo**. That's it. No server, no sign-up, nothing to install.
+**On Windows:** [download the zip](https://github.com/breaking-it-with-style/game-guide-creator/releases/latest), extract it, double-click **Open the demo**. That's it. No server, no sign-up, nothing to install. The demo doesn't need an AI either, its pages are already written.
 
 | Double-click | What you get |
 |---|---|
 | **Open the demo** | A made-up player and three sample guides. Never goes online. |
-| **Start** | Your own app, with your account, your games and your saves |
-| **Connect Claude** | New guide pages, written with your own Claude plan. Optional. |
+| **Start** | Your own app, with your account, your games and your saves. Reads saves by itself, writes nothing until an AI is connected. |
+| **Connect Claude** | Signs in your own Claude plan. **No AI, no guides.** |
 
 **From the code:** get [Node 24](https://nodejs.org) and run `node phase4c/preview.mjs` for the demo or `node phase4c/my-pc.mjs` for your own.
 
@@ -46,9 +49,24 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 - **The app** runs on your PC. You create an account in it, and that's local: new computer, new account. Your saves and your guides stay on your PC too. When you add a game, it looks the game up online.
 - **The tracker** reads your save. No AI in that, no cost.
-- **The writing** needs an AI, and you bring your own. It's wired up for Claude Code. There's a spot to plug in something else.
+- **Everything else** needs an AI: the guides, the chat, answers about your save. You bring your own. It's wired up for Claude Code. There's a spot to plug in something else.
 
 I ran mine on a server at home with Cloudflare in front. You don't need any of that.
+
+## What it can connect to
+
+On Windows it finds your installed games by itself:
+
+| | |
+|---|---|
+| **Launchers** | Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net and the Xbox app |
+| **Other installed programs** | Pick it from the list of what's on your PC |
+| **Not installed at all, just a folder** | Point it at the game's program (.exe). Indie games, unzipped games, emulators. |
+| **Anything else** | Type the name. Any game, any platform, consoles too. |
+
+So if it can't see your game, you can always add it yourself. A guide works for any of them. A tracker needs a save file on your PC and somebody who made a tracker for that game.
+
+**The helper.** If the app runs on your gaming PC, all of this is built in. If it runs on a server, like mine did, the server can't see your games. That's what the helper was for: a small program on the gaming PC that tells the app which games are installed and sends it a copy of your save every time the game writes one. It only sends to your own server, and it never changes a save. You can read the guide on a laptop or a phone that way while you play on the PC. [More in the manual](MANUAL.md#the-helper).
 
 ## What works
 
