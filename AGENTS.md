@@ -79,6 +79,8 @@ Engine 2 runs engine 3: when a book has the next page, no AI is asked. Real page
 
 What the AI gets: the state of the save as small as possible, and a list of what else it may ask for. After that only what changed.
 
+The structure of a guide was modeled on [WoW-Pro](https://www.wow-pro.com/) and [Zelda Dungeon](https://www.zeldadungeon.net/): in order, by place, nothing left out. Learn from how they do it, don't copy their text. Pages always link the sites their facts came from, and that has to stay.
+
 ## What was learned
 
 **About guides**

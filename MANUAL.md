@@ -65,7 +65,7 @@ Windows might say it doesn't know this program. That's because it isn't signed, 
    The first one is the demo, the second one is your own app.
 4. It tells you the address to open in your browser.
 
-I only ever ran it on Windows and on a Linux server. Mac should be fine, but I haven't tried.
+I play on Windows. GitHub opens the demo, the app and the Spyro tracker on a Mac and on Linux every time something changes, and that works. Nobody has really used it on a Mac yet though.
 
 ## 3. Look around
 

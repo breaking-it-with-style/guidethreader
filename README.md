@@ -24,6 +24,8 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 ![A quick tour, with a made-up Spyro save](pictures/tour.gif)
 
+**It's not here to replace guides,** or to take traffic away from the amazing people who write them. Without them there'd be nothing to read. It just pulls things together, so you have less homework and one nice place for your playthrough. The pages link back to where the info came from, so go visit them. And [these two](#the-guides-that-inspired-this) are where the whole idea of a good guide comes from.
+
 > [!IMPORTANT]
 > **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one there are no new guides, no chat and nobody to make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. It's wired up for Claude Code, so you need a Claude plan that includes it, and it eats a lot of that plan. [What it costs](#three-versions-three-prices)
 
@@ -49,7 +51,7 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 - **The app** runs on your PC. You create an account in it, and that's local: new computer, new account. Your saves and your guides stay on your PC too. When you add a game, it looks the game up online.
 - **The tracker** reads your save. No AI in that, no cost.
-- **Everything else** needs an AI: the guides, the chat, answers about your save. You bring your own. It's wired up for Claude Code. There's a spot to plug in something else.
+- **Everything else** needs an AI: the guides, the chat, answers about your save. You bring your own. It's wired up for Claude Code, and in my opinion Claude has the best writing style for this. There's a spot to plug in something else.
 
 I ran mine on a server at home with Cloudflare in front. You don't need any of that.
 
@@ -127,6 +129,8 @@ That's from how I play, at API prices. Yours could be way cheaper, or if you're 
 
 If you just want the good part, take the tracker and leave the guide.
 
+New features are welcome too, not just fixes.
+
 ## Made a tracker? Send it in
 
 A tracker is a folder with two small files. Drop it in `trackers`, and it works on everybody's PC. One person makes it, everybody has it. [Part 6 and 7 of the manual](MANUAL.md#6-make-a-tracker-for-your-game) say how, and most of it is an AI doing the work while you check it.
@@ -134,6 +138,15 @@ A tracker is a folder with two small files. Drop it in `trackers`, and it works 
 Don't know what a pull request is? [Drag the files in here](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-made.yml) and somebody will put it in for you. Please leave your own save out of it, there can be account numbers in there.
 
 **Not making one?** [Ask for your game](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-wanted.yml), or try the Spyro one on your own save and [tell me if it's right](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=something-is-wrong.yml). [More ways to help](CONTRIBUTING.md).
+
+## The guides that inspired this
+
+The way a guide is built in here comes mostly from two places, and they're wonderful:
+
+- **[WoW-Pro](https://www.wow-pro.com/)**, for guides that walk you through a whole game step by step and don't leave anything out.
+- **[Zelda Dungeon](https://www.zeldadungeon.net/)**, for walkthroughs where you always know where you are and what you're looking at.
+
+Real people played those games and wrote it all down for the rest of us. If your game is on there, read theirs. It's better than anything this app ever wrote. They have nothing to do with this project, I'm just a fan.
 
 ## What's not in here
 
