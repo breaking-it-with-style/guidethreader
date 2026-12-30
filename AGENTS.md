@@ -81,7 +81,8 @@ This branch is the **first** build. The other two are different code: `step-list
   - Kit there: `my-pc.mjs` uses `officialCompanion()`, each player signs in with their own account under Settings. The app tries without ChatGPT first (`tryWithoutChatGpt`), because Claude may not need it.
   - Kit not there: parts of the app still expect a ChatGPT account to exist, so `noChatGpt()` pretends to be one.
   - The model is `SUBSTANTIVE_MODEL` in `base/contracts.mjs`. When OpenAI retires it, change it there.
-- **Only tested with GPT and Claude.**
+- **Only tested with GPT and Claude**, and that was at home, before this was cleaned up for GitHub.
+- **Never tried since then:** the ChatGPT sign-in with a real account, and the newest writing rules with a real AI. The tests use a pretend AI for both. Try those first if you change anything here.
 - **Another AI:** `noChatGpt()` is the place. `infer(input)` gets the instructions and the input and returns `{ model, effort, text }`. `demoProvider()` in `demo.mjs` is a complete small example, including the answers that have to be JSON.
 
 What the AI gets: the state of the save as small as possible, and a list of what else it may ask for. After that only what changed.
