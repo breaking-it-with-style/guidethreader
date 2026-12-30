@@ -9,7 +9,7 @@
 [![Trackers wanted](https://img.shields.io/badge/Trackers-wanted-d9b36c?style=for-the-badge&labelColor=5b2430)](CONTRIBUTING.md)
 [![Discord](https://img.shields.io/badge/Come%20talk-Discord-d9b36c?style=for-the-badge&labelColor=5b2430)](https://discord.gg/4XMC6UKAdE)
 
-![Tests](https://github.com/breaking-it-with-style/guidethreader/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/guidethreader?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
+![Tests](https://github.com/breaking-it-with-style/guidethreader/actions/workflows/tests.yml/badge.svg) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
 [Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
 
