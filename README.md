@@ -10,7 +10,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/game-guide-creator/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/game-guide-creator?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[What the words mean](#what-the-words-mean) · [Try it](#try-it) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
+[Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -26,10 +26,23 @@ The tracker works really well. The guide doesn't, not well enough, and I'm putti
 
 ![A quick tour, with a made-up Spyro save](pictures/tour.gif)
 
-**It's not here to replace guides,** or to take traffic away from the amazing people who write them. Without them there'd be nothing to read. It just pulls things together, so you have less homework and one nice place for your playthrough. The pages link back to where the info came from, so go visit them. And [these two](#the-guides-that-inspired-this) are where the whole idea of a good guide comes from.
+**It's not here to replace guides,** or to take traffic away from the amazing people who write them. Without them there'd be nothing to read. It just pulls things together, so you have less homework and one nice place for your playthrough. The pages link back to where the info came from, so go visit them.
 
 > [!IMPORTANT]
 > **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one there are no new guides, no chat and nobody to make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. It's wired up for Claude Code, so you need a Claude plan that includes it, and it eats a lot of that plan. [What it costs](#three-versions-three-prices)
+
+## Read these guides first
+
+**Does one of these two have a guide for your game? Use that one. I would, before I'd ever open this app.**
+
+- **[WoW-Pro](https://www.wow-pro.com/)** walks you through a whole game, step by step, and doesn't leave anything out.
+- **[Zelda Dungeon](https://www.zeldadungeon.net/)** always lets you know where you are and what you're looking at.
+
+They're the gold standard. Real people played those games, figured everything out and wrote it down for the rest of us, for free. Nothing this app ever wrote comes close.
+
+They're also why it exists. They made me want more guides at their level. The way a guide is built in here, in order, place by place, nothing left out, I learned from them. It's meant for the games that don't have a guide like that. **It should never replace the ones that do.**
+
+So thank you, to everybody who writes over there. They have nothing to do with this project, I'm just a fan.
 
 ## What the words mean
 
@@ -152,15 +165,6 @@ A tracker is a folder with two small files. Drop it in `trackers`, and it works 
 Don't know what a pull request is? [Drag the files in here](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-made.yml) and somebody will put it in for you. Please leave your own save out of it, there can be account numbers in there.
 
 **Not making one?** [Ask for your game](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-wanted.yml), or try the Spyro one on your own save and [tell me if it's right](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=something-is-wrong.yml). [More ways to help](CONTRIBUTING.md).
-
-## The guides that inspired this
-
-The way a guide is built in here comes mostly from two places, and they're wonderful:
-
-- **[WoW-Pro](https://www.wow-pro.com/)**, for guides that walk you through a whole game step by step and don't leave anything out.
-- **[Zelda Dungeon](https://www.zeldadungeon.net/)**, for walkthroughs where you always know where you are and what you're looking at.
-
-Real people played those games and wrote it all down for the rest of us. If your game is on there, read theirs. It's better than anything this app ever wrote. They have nothing to do with this project, I'm just a fan.
 
 ## What's not in here
 
