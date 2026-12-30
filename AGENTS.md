@@ -1,6 +1,8 @@
 # Notes for whoever picks this up, AI or not
 
-Read this before you change anything. It says how the app hangs together, what was tried, and what didn't work, so you don't spend a week finding out again. People who only want to use it: [MANUAL.md](MANUAL.md).
+*An AI wrote most of this page, from what was decided along the way.*
+
+Read this before you change anything. What each file does, one line each: [FILES.md](FILES.md). What each feature does, when and why: [FEATURES.md](FEATURES.md). It says how the app hangs together, what was tried, and what didn't work, so you don't spend a week finding out again. People who only want to use it: [MANUAL.md](MANUAL.md).
 
 ## What it is for
 
@@ -15,31 +17,32 @@ Node 24 or newer, no packages to install. SQLite is Node's own (`node:sqlite`).
 
 | Start | What | Address | Data |
 |---|---|---|---|
-| `node phase4c/preview.mjs` | Demo: made-up player, pretend AI, never online | `127.0.0.1:18768/companion` | `data/phase4c-preview` |
-| `node phase4c/my-pc.mjs` | The real app on one PC | `127.0.0.1:18767/companion` | `data/my-guides` |
-| `node phase4c/private-dev.mjs` | On a server, behind Cloudflare Access | set by you | `GGC_PRIVATE_ROOT` |
+| `node app/demo.mjs` | Demo: made-up player, pretend AI, never online | `127.0.0.1:18768/companion` | `data/demo` |
+| `node app/my-pc.mjs` | The real app on one PC | `127.0.0.1:18767/companion` | `data/my-guides` |
+| `node app/own-server.mjs` | On a server, behind Cloudflare Access | set by you | `GGC_PRIVATE_ROOT` |
 
-The three `.cmd` files are the first two plus the Claude sign-in, for double-clicking.
+The `.cmd` files are for double-clicking: the first two, `Connect Claude` and `Connect ChatGPT` (`tools/get-chatgpt-sign-in.mjs`).
 
-Tests: `node --test phase4c/*.test.mjs phase4b/*.test.mjs phase4/*.test.mjs`. They check that the app works. **They can't tell whether a guide is right.** They passed while guides were wrong.
+Tests: `node --test tests/*.test.mjs`. They check that the app works. **They can't tell whether a guide is right.** They passed while guides were wrong. An AI wrote them too, so have a person play with it before you call something done.
 
 Settings for the starters: `GGC_MY_PORT`, `GGC_MY_DATA`, `GGC_PREVIEW_PORT`, `GGC_PREVIEW_DIRECTORY`, `GGC_CLAUDE_PROGRAM` (path to `claude`, when it isn't found by itself), `GGC_OPEN=1` (open the browser).
 
 ## How it hangs together
 
-Each layer starts the one under it: `phase4c/server.mjs` → `phase4b/server.mjs` → `phase4/server.mjs`. The browser talks to one address, `POST /api` with `{"op": "...", ...}`.
+Each layer starts the one under it: `app/server.mjs` → `page/server.mjs` → `base/server.mjs`. The browser talks to one address, `POST /api` with `{"op": "...", ...}`.
 
 | Layer | What lives there |
 |---|---|
-| `phase4/` | HTTP, profiles and sessions (`store.mjs`, `schema.mjs`), the work queue and spending limits |
-| `phase4b/` | The page itself (`player.html`, `player-ui.js`), the ChatGPT plan, approvals |
-| `phase4c/` | Everything you'd want to touch: guides, trackers, the chat, Claude, the library |
-| `guide/`, `spec/` | The first version. Still used underneath. |
+| `base/` | HTTP, profiles and sessions (`store.mjs`, `schema.mjs`), the work queue and spending limits |
+| `page/` | The page itself (`player.html`, `player-ui.js`), the ChatGPT plan, approvals |
+| `app/` | Everything you'd want to touch: guides, trackers, the chat, Claude, the library |
+
+The folders were called `phase4`, `phase4b` and `phase4c` once. You still see those words in the database (`phase4c.message` and so on). They stay, or everybody's saved guides would stop working.
 
 ### Who is who
 
 - The app has its **own profiles**: a name and a passphrase, checked against a salted hash, then a session cookie. The first profile made is the operator (`admin`).
-- **Cloudflare Access was only the door in front.** It checked an email and passed on a signed token; `private-access.mjs` verifies that and maps it to one of exactly two players. The app's own login came after that. `my-pc.mjs` runs without any of it and only answers `127.0.0.1`.
+- **Cloudflare Access was only the door in front.** It checked an email and passed on a signed token; `cloudflare-access.mjs` verifies that and maps it to one of exactly two players. The app's own login came after that. `my-pc.mjs` runs without any of it and only answers `127.0.0.1`.
 - **Accounts on one PC** (`openAccounts`, only in `my-pc.mjs`): anybody at that PC can make one, `account-ui.js` is the form. All of them get `admin`, because that is what ties a profile to this PC's games, shared trackers and Claude. Guides stay separate. Nothing syncs: new computer, new account, unless the `data` folder is copied. Don't use `openAccounts` on a server.
 
 ### Trackers
@@ -59,27 +62,42 @@ A tracker is a folder: `reader.js` and `tracker.json`.
 
 - `game-devices.mjs` finds installed games on Windows: Steam (its library files), Epic (manifests), GOG, Ubisoft, EA and Battle.net (registry), Xbox app (`XboxGames` folders). Everything else installed comes as `programs`, and `browseFolder` lets the player point at any .exe. Typing a name always works, for any platform.
 - `my-pc.mjs` uses that directly through `localGameDevice()`, on Windows only. There's nothing like it for Mac and Linux yet.
-- `game-helper.mjs` is the same thing for an app that runs on a server: a local program on the gaming PC (`127.0.0.1:18777`) that lists games, browses folders, watches save folders and sends copies. The browser page passes messages on (`device-relay.mjs`), or the helper sends straight to the server on the home network (`helper-link.mjs`). It checks who's asking by the page's address, `guideOrigin` in `phase4b/pairing-crypto.mjs`, so set that to your own. Its installer isn't in this copy.
+- `game-helper.mjs` is the same thing for an app that runs on a server: a local program on the gaming PC (`127.0.0.1:18777`) that lists games, browses folders, watches save folders and sends copies. The browser page passes messages on (`device-relay.mjs`), or the helper sends straight to the server on the home network (`helper-link.mjs`). It checks who's asking by the page's address, `guideOrigin` in `page/pairing-crypto.mjs`, so set that to your own. Its installer isn't in this copy.
 
-### Guides: three engines
+### Guides
 
-| Engine | Files | State in the database |
-|---|---|---|
-| 1. Step list: a box on every step | `live-guide.mjs`, `live-steps.mjs` | `guide.live.<campaign>` |
-| 2. Two boxes: middle box fetches the next page, end box opens it | `boxed-guide.mjs`, `page-boxes.mjs`, `page-layout.mjs` | same, with `boxed: true` |
-| 3. The book: written ahead, boxes only turn the page | `guide-book.mjs`, `author-voice.mjs`, `tools/server/write-guide-book.mjs` | `book.json` in `tracker-programs/<game>/` |
+This branch is the **first** build. The other two are different code: `step-list`, and `main` for the newest. What each was and cost: [THE-THREE-BUILDS.md](THE-THREE-BUILDS.md).
 
-Engine 2 runs engine 3: when a book has the next page, no AI is asked. Real pages of each are in `versions/`, and `version-demo.mjs` puts them in the demo.
+- `conversation.mjs` tells the AI how a page has to look and hands it the whole save. `intelligence.mjs` takes the answer apart.
+- `next-page.mjs` has the next page written in the background: when all boxes but one are checked, or after a while at the end of the page (`timeToWrite()`).
+- `where-the-player-is.mjs` compares the page with the save, so the next one can start with what was missed.
+- `workspace.mjs` and `workspace-ui.js` keep and show the pages. The boxes are the player's own word (`guide-ticks.mjs`).
+- The price comes from `claude-writer.mjs`: after about an hour without use the conversation starts over, and the whole save goes in again.
 
 ### The AI
 
 - **Claude:** `claude-writer.mjs` starts the Claude Code program (`claude -p`) with its own config folder, so it uses the player's own plan. Web search and page reading are Claude Code's own.
-- **ChatGPT:** the sign-in library isn't in this copy, its license doesn't allow it. `chatgpt-not-included.mjs` stands in for it. Parts of the app still expect a ChatGPT account to exist, which is why `noChatGpt()` in `my-pc.mjs` pretends to be one.
-- **Another AI:** `noChatGpt()` is the place. `infer(input)` gets the instructions and the input and returns `{ model, effort, text }`. `demoProvider()` in `preview.mjs` is a complete small example, including the answers that have to be JSON.
+- **ChatGPT:** OpenAI's sign-in kit is noncommercial, so it can't be in an AGPL project. `tools/get-chatgpt-sign-in.mjs` gets one exact version from OpenAI's GitHub into `data/chatgpt-sign-in`, checks the fingerprints and turns the TypeScript into JavaScript. `base/chatgpt-sign-in.mjs` loads it if it's there. Never commit that folder.
+  - Kit there: `my-pc.mjs` uses `officialCompanion()`, each player signs in with their own account under Settings. The app tries without ChatGPT first (`tryWithoutChatGpt`), because Claude may not need it.
+  - Kit not there: parts of the app still expect a ChatGPT account to exist, so `noChatGpt()` pretends to be one.
+  - The model is `SUBSTANTIVE_MODEL` in `base/contracts.mjs`. When OpenAI retires it, change it there.
+- **Only tested with GPT and Claude.**
+- **Another AI:** `noChatGpt()` is the place. `infer(input)` gets the instructions and the input and returns `{ model, effort, text }`. `demoProvider()` in `demo.mjs` is a complete small example, including the answers that have to be JSON.
 
 What the AI gets: the state of the save as small as possible, and a list of what else it may ask for. After that only what changed.
 
-The structure of a guide was modeled on [WoW-Pro](https://www.wow-pro.com/) and [Zelda Dungeon](https://www.zeldadungeon.net/): in order, by place, nothing left out. Learn from how they do it, don't copy their text. Pages always link the sites their facts came from, and that has to stay.
+The structure of a guide was modeled on [WoW-Pro](https://www.wow-pro.com/) and [Zelda Dungeon](https://www.zeldadungeon.net/): in order, by place, nothing left out. Learn from how they do it, don't copy their text.
+
+### What it must never do
+
+People who write guides do this for a living or for love, and an AI project gets no benefit of the doubt. So this is not about style:
+
+- **Never call the AI an author, an expert or a person**, not in the app, not in a text, not in the code. Say "the AI".
+- **Never let a page pretend somebody played the game.** No "I tried", no memories. `conversation.mjs` is where the AI is told how to write.
+- **Never say or hint that this replaces guides or the people who write them.** The texts send people to WoW-Pro and Zelda Dungeon first. Leave that in.
+- **Every page names its sources with a link.** Whoever's work shows up in a sample or tracker gets thanked by name in [THANKS.md](THANKS.md).
+- **Call it what it is:** something that goes online, reads what people wrote about a game and puts it together. Not a guide maker. The owner's words: "an internet scraper with a purpose". Never dress it up as more.
+- **Facts, never sentences.** Pictures are shown from the site they're on, not copied into the project.
 
 ## What was learned
 
@@ -88,9 +106,9 @@ The structure of a guide was modeled on [WoW-Pro](https://www.wow-pro.com/) and 
 1. The AI can't tell which source is right. Two sites that agree may have copied each other. The game's own files were the only thing that never lied.
 2. Pages were correct about *what* and useless about *how to get there*. Text on the web rarely says which way to turn. Looking at stills from videos fixed that, at a price: 13 million tokens and 593 rounds for one page.
 3. Most of the cost is reading the same things again, not writing.
-4. Every rule added to fix a bad page made the next pages stiffer. A short description of who is writing plus one good example did more than a long list of dos and don'ts.
+4. Every rule added to fix a bad page made the next pages stiffer. A short description of how it should sound plus one good example did more than a long list of dos and don'ts.
 5. Mending makes a page right and long. It needs a pass at the end that only cuts.
-6. Two checks by readers who didn't write the page found most mistakes. More rounds found almost nothing.
+6. Two checks by AI passes that didn't write the page found most mistakes. More rounds found almost nothing.
 7. Don't put gates between the AI and the player that hold back or rewrite answers. The early versions had them. They blocked good answers and let bad ones through.
 8. A box on every step looks good and breaks all the time. Two boxes do the same job.
 9. A page that changes while somebody reads it is worse than one that's slightly out of date.
@@ -109,14 +127,15 @@ The structure of a guide was modeled on [WoW-Pro](https://www.wow-pro.com/) and 
 
 ## Rules that kept it alive
 
-- Code and tests don't name real games. Tests use invented ones. Real games are only in `trackers/`, `versions/` and the demo.
+- Code and tests don't name real games. Tests use invented ones. Real games are only in `trackers/`, `samples/` and the demo.
 - No tight limits. When something does hit one, keep what fits and say it out loud.
 - Never write into a game's folder.
-- Change the notes in the same go as the code: this file, `MANUAL.md` (then `node tools/make-manual.mjs`), and `README.md`.
+- Every code file says on its first line what it is. A new file gets one, and a line in `FILES.md`.
+- Change the notes in the same go as the code: this file, `FEATURES.md`, `MANUAL.md` (then `node tools/make-manual.mjs`), and `README.md`.
 
 ## Releasing
 
-Push a tag (`git tag v1.1`, `git push origin v1.1`). `.github/workflows/release.yml` makes the Windows zip and the release. The text on it is `.github/release-notes.md`.
+Push a tag (`git tag v1.2`, `git push origin v1.2`). `.github/workflows/release.yml` makes the Windows zip and the release. The text on it is `.github/release-notes.md`. The other two builds live on their own branches, `whole-pages` and `step-list`, with tags like `whole-pages-v1.0`. Only `v…` tags become the download everybody gets first. A fix that all three need has to go into all three branches.
 
 ## License
 
@@ -125,6 +144,6 @@ AGPL-3.0, on purpose: whoever improves it and shares it, or runs it for others, 
 ## Where to start
 
 - **A tracker for a new game:** part 6 and 7 of the manual. Doesn't touch the app.
-- **Cheaper guides:** `boxed-guide.mjs`, function by function, with the comparison in `versions/README.md` next to it.
+- **Cheaper guides:** compare this build with the other two, function by function, with `THE-THREE-BUILDS.md` next to it.
 - **Another AI:** `noChatGpt()` in `my-pc.mjs`, and `my-pc.test.mjs` to see a whole page go through.
 - **Known mess:** `library-ui.js` is one file of 2,000 lines, and the older layers carry things nothing uses anymore. Nobody will miss them, but check with the tests.
