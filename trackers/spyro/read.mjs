@@ -4,7 +4,7 @@
 // It only reads.
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
-import { runReader } from '../../phase4c/tracker-runner.mjs';
+import { runReader } from '../../app/tracker-runner.mjs';
 import { madeUpSave, SAVE_NAME } from './made-up-save.mjs';
 
 async function ownSave() {
