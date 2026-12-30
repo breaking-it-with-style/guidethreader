@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Made from MANUAL.md by tools/make-manual.mjs. Change MANUAL.md, not this. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Guide Creator: the manual</title>
+<style>
+  :root { color-scheme: dark; --ground: #100f16; --panel: #191822; --line: #34303f; --text: #e9e5da; --soft: #b3adbd; --gold: #f3dca6; --go: #7fd0a4; --care: #f0a35e; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+  .all { display: grid; grid-template-columns: 270px minmax(0, 800px); gap: 56px; max-width: 1180px; margin: 0 auto; padding: 48px 28px 120px; }
+  nav { position: sticky; top: 32px; align-self: start; max-height: calc(100vh - 64px); overflow: auto; font-size: 15px; }
+  nav p { margin: 0 0 8px; color: var(--soft); }
+  nav a { display: block; padding: 6px 12px; border-left: 2px solid var(--line); color: var(--soft); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { color: var(--gold); border-color: var(--gold); }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--gold); line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: 42px; margin: 0 0 8px; }
+  h2 { font-size: 29px; margin: 72px 0 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+  h3 { font-size: 21px; margin: 34px 0 8px; }
+  p { margin: 12px 0; }
+  a { color: var(--gold); }
+  li { margin: 7px 0; }
+  ol, ul { padding-left: 26px; }
+  ol > li::marker { color: var(--gold); font-weight: 700; }
+  code { padding: 2px 6px; border-radius: 5px; background: #262433; font: 0.88em Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+  .code { position: relative; margin: 14px 0; }
+  pre { margin: 0; padding: 16px 84px 16px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #0b0a10; font: 14.5px/1.6 Consolas, "Courier New", monospace; }
+  .code button { position: absolute; top: 9px; right: 9px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .code button:hover { border-color: var(--gold); color: var(--gold); }
+  .table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); color: var(--soft); font-weight: 600; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  aside { margin: 18px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  aside > strong { display: block; color: var(--go); }
+  aside.warning > strong { color: var(--care); }
+  aside p { margin: 4px 0 0; }
+  figure { margin: 22px 0; }
+  img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { margin-top: 7px; color: var(--soft); font-size: 14.5px; }
+  @media (max-width: 900px) { .all { display: block; padding: 28px 18px 80px; } nav { position: static; max-height: none; margin-bottom: 40px; } h1 { font-size: 33px; } h2 { font-size: 25px; } }
+  @media print { :root { color-scheme: light; --ground: #fff; --panel: #f4f2ec; --line: #ccc; --text: #111; --soft: #444; --gold: #6b4e00; } nav, .code button { display: none; } .all { display: block; } pre, code { background: #f4f2ec; } }
+</style>
+</head>
+<body>
+<div class="all">
+<nav aria-label="Contents"><p>Contents</p><a href="#1-what-this-thing-is">1. What this thing is</a><a href="#2-get-it-running">2. Get it running</a><a href="#3-look-around">3. Look around</a><a href="#4-the-three-guides">4. The three guides</a><a href="#5-check-your-own-spyro-save">5. Check your own Spyro save</a><a href="#6-make-a-tracker-for-your-game">6. Make a tracker for your game</a><a href="#7-put-a-tracker-in-the-app">7. Put a tracker in the app</a><a href="#8-plug-in-your-own-ai">8. Plug in your own AI</a><a href="#9-put-it-on-a-server">9. Put it on a server</a><a href="#10-when-somethings-wrong">10. When something's wrong</a><a href="#11-what-the-words-mean">11. What the words mean</a><a href="#12-fix-this-manual">12. Fix this manual</a></nav>
+<main>
+<h1>Game Guide Creator: the manual</h1>
+<p>For people who just want it to work. No coding, no server, nothing to sign up for.</p>
+<figure><img src="pictures/how-it-works.svg" alt="How it works"><figcaption>How it works</figcaption></figure>
+<h2 id="1-what-this-thing-is">1. What this thing is</h2>
+<p>You play a game. The game writes a save file. This app reads that file and shows you what you're missing and where it is. It can also show a walkthrough next to that, one page at a time.</p>
+<p>It comes with one finished tracker (Spyro Reignited Trilogy) and three sample guides, so there's something to look at right away.</p>
+<h3 id="the-three-parts">The three parts</h3>
+<div class="table"><table><thead><tr><th>Part</th><th>What it does</th><th>Do you need it?</th></tr></thead><tbody><tr><td><strong>The app</strong></td><td>The pages, the boxes, your account, and the trackers that read your saves. Runs on your PC.</td><td>Yes, that's this</td></tr><tr><td><strong>An AI</strong></td><td>Writes new guide pages and answers questions. The app can't write a word by itself.</td><td>Only if you want new guides. You bring your own, see part 8.</td></tr><tr><td><strong>Cloudflare</strong></td><td>Locked the front door when I had it online at home</td><td>No. Only if you put it on the internet, see part 9.</td></tr></tbody></table></div>
+<aside class="tip"><strong>Good to know</strong><p>You don't need a server. The code says &quot;server&quot; everywhere, but that's just a small program running on your own PC. Your browser is the window you see it through.</p></aside>
+<h2 id="2-get-it-running">2. Get it running</h2>
+<h3 id="windows-the-easy-way">Windows, the easy way</h3>
+<ol><li>Get <code>Game-Guide-Creator-Windows.zip</code> from <a href="https://github.com/breaking-it-with-style/game-guide-creator/releases/latest">the download page</a>.</li><li>Right-click it, <strong>Extract All</strong>. Don't run it from inside the zip.</li><li>Open the folder. There are three things to double-click:</li></ol>
+<div class="table"><table><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Open the demo</strong></td><td>Made-up player, sample guides, nothing to set up. Start here.</td></tr><tr><td><strong>Start</strong></td><td>Your own app. Your account, your games, your saves.</td></tr><tr><td><strong>Connect Claude</strong></td><td>Lets the app write new guides with your own Claude account. Skip it if you only want trackers.</td></tr></tbody></table></div>
+<p>A black window opens, and a few seconds later your browser. In the demo, click <strong>Open preview</strong>. In <strong>Start</strong>, you create an account first: make up a name and a password.</p>
+<aside class="warning"><strong>Careful</strong><p><strong>Accounts are only on your PC.</strong> There's no website behind them and nothing to sign up for. New computer, new account. Nobody can reset your password either, so write it down.</p></aside>
+<p>More than one person on the same PC? Everybody clicks <strong>Create an account</strong> and gets their own guides. The trackers read the saves on that PC, so people who share one Windows login see the same save.</p>
+<p>Windows might say it doesn't know this program. That's because it isn't signed, signing costs money. Everything in the folder is plain text you can read, except the pictures and <code>node.exe</code>, which is <a href="https://nodejs.org">Node</a>, the thing that runs it.</p>
+<p><strong>To stop it,</strong> close the black window.</p>
+<p><strong>To get rid of it,</strong> delete the folder. It doesn't install anything. Your accounts and guides are in the <code>data</code> folder in there, so keep that one if you want them. Moving to a new computer? Close the app and copy <code>data</code> into the new folder. Your account comes along.</p>
+<p><strong>Got friends who want it?</strong> Send them the same zip. Everybody runs their own on their own PC, with their own saves. The app finds the saves on whatever PC it's on.</p>
+<h3 id="windows-mac-or-linux-from-the-code">Windows, Mac or Linux, from the code</h3>
+<ol><li>Install <a href="https://nodejs.org">Node</a>, version 24 or newer.</li><li>On GitHub, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>. Unzip it.</li><li>On Windows you can double-click the same three files now. Anywhere else, open a terminal in that folder and run one of these:<div class="code"><button type="button">Copy</button><pre>node phase4c/preview.mjs
+node phase4c/my-pc.mjs</pre></div>
+<p>The first one is the demo, the second one is your own app.</p></li><li>It tells you the address to open in your browser.</li></ol>
+<p>I only ever ran it on Windows and on a Linux server. Mac should be fine, but I haven't tried.</p>
+<h2 id="3-look-around">3. Look around</h2>
+<figure><img src="pictures/library.jpg" alt="The library"><figcaption>The library</figcaption></figure>
+<p>Click <strong>Library</strong> at the top, pick a game on the left, then click <strong>Guide</strong>.</p>
+<div class="table"><table><thead><tr><th>Button</th><th>What's there</th></tr></thead><tbody><tr><td><strong>Home</strong></td><td>Where you are and what's next</td></tr><tr><td><strong>Library</strong></td><td>All your games</td></tr><tr><td><strong>Guide</strong></td><td>The walkthrough</td></tr><tr><td><strong>Tracker</strong></td><td>The lists of what you have and what you don't</td></tr><tr><td><strong>Settings</strong></td><td>Colors, sounds, the look of it</td></tr></tbody></table></div>
+<h3 id="try-this-first">Try this first</h3>
+<ol><li>Library, <strong>Version 2 · Two boxes (Spyro)</strong>, then <strong>Guide</strong>.</li><li>Scroll down to the box that says <strong>I'm here and got everything above</strong> and check it.</li><li>It looks at the save and tells you that you didn't.</li></ol>
+<figure><img src="pictures/two-boxes.jpg" alt="It checks your save when you check the box"><figcaption>It checks your save when you check the box</figcaption></figure>
+<h3 id="pretend-to-play">Pretend to play</h3>
+<p>Leave the app open. Open a second terminal in the same folder and run this (if you took the zip, type <code>.\node</code> instead of <code>node</code>, here and everywhere below):</p>
+<div class="code"><button type="button">Copy</button><pre>node trackers/spyro/play.mjs</pre></div>
+<p>The made-up player just picked up a few things. Go to <strong>Tracker</strong> and watch the numbers go up. Run it as often as you like. <code>node trackers/spyro/play.mjs --again</code> starts over.</p>
+<figure><img src="pictures/tracker.jpg" alt="The tracker"><figcaption>The tracker</figcaption></figure>
+<h2 id="4-the-three-guides">4. The three guides</h2>
+<p>There are three samples because I built this three times. Same app, very different price.</p>
+<div class="table"><table><thead><tr><th></th><th>What it's like</th><th>What it cost me</th></tr></thead><tbody><tr><td><strong>1. Step list</strong> (Kingdom Hearts III)</td><td>A box on every step</td><td>About $1.50 an hour</td></tr><tr><td><strong>2. Two boxes</strong> (Spyro)</td><td>Two boxes on a page, checks your save</td><td>About $0.60 to $1.75 a page</td></tr><tr><td><strong>3. The book</strong> (Crisis Core Reunion)</td><td>Written before you play, reads the best</td><td>About $28 to $39 a page</td></tr></tbody></table></div>
+<aside class="warning"><strong>Careful</strong><p>Those are my numbers, from how I play. Play a few evenings a week and it could be way cheaper. Go hardcore and it could be way more. <a href="versions/README.md">The versions page</a> says what makes the difference.</p></aside>
+<p>Looking at the samples is free. The one from the book even turns its own pages: check the box in the middle and the next page is there.</p>
+<h2 id="5-check-your-own-spyro-save">5. Check your own Spyro save</h2>
+<p>Got Spyro Reignited Trilogy on PC? Double-click <strong>Start</strong>, click <strong>Library</strong>, <strong>Add a game</strong>, type <code>Spyro Reignited Trilogy</code> and pick it. Then open <strong>Tracker</strong>. It finds your save by itself.</p>
+<p>Or without the app, right in the terminal:</p>
+<div class="code"><button type="button">Copy</button><pre>node trackers/spyro/read.mjs</pre></div>
+<p>That lists every gem you walked past, with where it is. It only reads. It never changes your save.</p>
+<p>If it can't find it, give it the file yourself:</p>
+<div class="code"><button type="button">Copy</button><pre>node trackers/spyro/read.mjs &quot;D:\somewhere\FalconSave.106.sav&quot;</pre></div>
+<h2 id="6-make-a-tracker-for-your-game">6. Make a tracker for your game</h2>
+<p>This is the part that really works, and any AI that can open files and run code can do it with you. Mine were made with Claude, Codex and Google AI Studio.</p>
+<h3 id="what-you-need">What you need</h3>
+<ul><li><strong>A copy of your save.</strong> Always a copy, never the real one.</li><li><strong>A finished save</strong> of the same game, same version, if somebody shared one. This matters a lot. Early on, everything in a save reads zero, so you can't tell a tracker that works from one that doesn't.</li></ul>
+<h3 id="what-to-tell-the-ai">What to tell the AI</h3>
+<p>Copy this and put your game in:</p>
+<div class="code"><button type="button">Copy</button><pre>Make a save tracker for (game), PC version. My save is (path to the copy). A finished save is (path).
+Before you guess, look at how open-source save editors for this game read the file.
+Write one file, reader.js, with function read(files, tools). What it has to return is described in
+phase4c/tracker-layout.mjs, and the rules are READER_RULES in phase4c/tracker-runner.mjs.
+trackers/spyro is a finished example. AGENTS.md has what we learned doing this. List every single thing by name and place, not just totals.
+Only list what the save really shows. Test it with: node tools/try-tracker.mjs reader.js (save)
+The finished save has to come out full. Mine has to match what I see in the game.</pre></div>
+<h3 id="check-it-yourself">Check it yourself</h3>
+<ol><li>Run <code>node tools/try-tracker.mjs reader.js mysave.sav</code>. It prints what's missing.</li><li>Play ten minutes, pick up two things, save, copy the save again, run it again.</li><li>Did those two things change and nothing else? You're good.</li><li>If not, tell the AI exactly what's off and go again. Expect a few rounds.</li></ol>
+<aside class="warning"><strong>Careful</strong><p>Not for online games or anything with anti-cheat. And don't let an AI write to your real save.</p></aside>
+<h2 id="7-put-a-tracker-in-the-app">7. Put a tracker in the app</h2>
+<p>Works the same for one you made and one somebody gave you. A tracker is a folder. Drop it in <code>trackers</code>, done.</p>
+<ol><li>In the <code>trackers</code> folder, make a folder with the game's name, lowercase with dashes, like <code>my-game</code>.</li><li>Put <code>reader.js</code> in it.</li><li>Next to it, make a file called <code>tracker.json</code> with this in it:<div class="code"><button type="button">Copy</button><pre>{
+  &quot;title&quot;: &quot;My Game&quot;,
+  &quot;save&quot;: { &quot;folder&quot;: &quot;%USERPROFILE%/Saved Games/My Game&quot;, &quot;files&quot;: [&quot;*.sav&quot;] }
+}</pre></div>
+<p><code>folder</code> is where the game keeps its saves. Use forward slashes. Write <code>%USERPROFILE%</code>, <code>%LOCALAPPDATA%</code> or <code>%APPDATA%</code> and not your own name, then it works on everybody's PC.</p></li><li>Close the app and double-click <strong>Start</strong> again. The black window says which trackers it found.</li><li>In the app: <strong>Library</strong>, <strong>Add a game</strong>, and type the name the same way you wrote it after <code>title</code>.</li><li>Open <strong>Tracker</strong>. Every time the game saves, it catches up in a few seconds.</li></ol>
+<aside class="tip"><strong>Good to know</strong><p>Made one that works? Send it in, so the next person doesn't have to. The <a href="README.md">front page</a> says how.</p></aside>
+<aside class="warning"><strong>Careful</strong><p>A tracker from somebody else is code. The app runs it without internet and without your files, except the saves it's for. It's still smart to only take them from people you trust.</p></aside>
+<h2 id="8-plug-in-your-own-ai">8. Plug in your own AI</h2>
+<p>The app doesn't write anything by itself. All the writing comes from an AI, and that's yours, not mine. Without one you still get the trackers and the sample guides.</p>
+<h3 id="how-it-was-wired-up-for-me">How it was wired up for me</h3>
+<div class="table"><table><thead><tr><th>Way</th><th>How it worked</th><th>In here?</th></tr></thead><tbody><tr><td><strong>Claude</strong></td><td>The app starts <a href="https://claude.com/claude-code">Claude Code</a>, the normal program, in the background. It's signed in with your own Claude plan.</td><td>Yes, see below</td></tr><tr><td><strong>ChatGPT</strong></td><td>You signed in with your own ChatGPT plan</td><td>No. The sign-in part doesn't allow being shared like this.</td></tr><tr><td><strong>Written ahead</strong></td><td>The AI writes the whole game once, before you play. After that, reading it costs nothing.</td><td>Yes, <code>tools/server/write-guide-book.mjs</code>. That one was made for a server and it's the expensive one.</td></tr><tr><td><strong>Something else</strong></td><td>A local model, an API key, whatever you like. There's one spot in the code for it: <code>noChatGpt()</code> in <code>phase4c/my-pc.mjs</code>.</td><td>The spot is there. The rest is up to you, or your AI.</td></tr></tbody></table></div>
+<h3 id="connect-claude">Connect Claude</h3>
+<aside class="warning"><strong>Careful</strong><p>This uses up your own Claude plan, and it isn't shy about it. I wrote my pages on a server, so you're one of the first to do it on a PC. If it doesn't work right, tell me.</p></aside>
+<ol><li>Install <a href="https://claude.com/claude-code">Claude Code</a>. You need a Claude plan that includes it.</li><li>Double-click <strong>Connect Claude</strong>. Your browser opens and you sign in. The app keeps that sign-in in its own folder, apart from the one you use yourself.</li><li>Double-click <strong>Start</strong>. In the app, go to <strong>Settings</strong> and turn on <strong>Claude writes my guide pages</strong>.</li><li>Pick a game in the <strong>Library</strong> and ask for the first page.</li></ol>
+<p>Everybody with an account on that PC uses the Claude you connected there, so it's your plan they're using too.</p>
+<p>To disconnect it, delete the folder <code>data/my-guides/claude</code>.</p>
+<h2 id="9-put-it-on-a-server">9. Put it on a server</h2>
+<p>Only if you want to read it on another device or share it at home. You don't need this to use it.</p>
+<p><strong>What the app does and what Cloudflare did:</strong> the app has its own accounts, with a name and a password. Cloudflare Access stood in front of that. It checked your email, and told the app which player you are. The app is what kept your guides, your password and your saves apart from the next person's.</p>
+<p><code>phase4c/private-dev.mjs</code> is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with <code>phase4c/private-access.mjs</code>, that's the door.</p>
+<aside class="warning"><strong>Careful</strong><p>Don't put <strong>Start</strong> or the demo on the internet. They only answer your own PC, and that's on purpose. The demo's password is printed in the code.</p></aside>
+<h2 id="10-when-somethings-wrong">10. When something's wrong</h2>
+<div class="table"><table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>&quot;This needs Node 24 or newer&quot;</td><td>Get it from <a href="https://nodejs.org">nodejs.org</a>, or use the zip, it has Node inside</td></tr><tr><td>The browser says it can't connect</td><td>Give it a few seconds and reload. Still nothing? Look at what the black window says.</td></tr><tr><td>&quot;It is running already&quot;</td><td>It is. Your browser opens it anyway. To start fresh, close the other black window first.</td></tr><tr><td>Forgot your password</td><td>There's no reset, nobody else has it. Make a new account. The old one's guides stay locked.</td></tr><tr><td>&quot;That profile name is already used&quot;</td><td>Somebody on this PC has that name. Pick another one, or sign in if it's you.</td></tr><tr><td>My account doesn't work on my other computer</td><td>Accounts are only on the PC you made them on. Make a new one there, or copy the <code>data</code> folder over.</td></tr><tr><td>Your game doesn't show up in Tracker</td><td>The name in <strong>Add a game</strong> has to match <code>title</code> in <code>tracker.json</code></td></tr><tr><td>The tracker shows old numbers</td><td>Most games only write a save now and then. Save in the game.</td></tr><tr><td>&quot;Offline preview reply&quot;</td><td>That's the pretend AI in the demo. For a real one, see part 8.</td></tr><tr><td>&quot;There is no AI on&quot;</td><td>Turn Claude on in <strong>Settings</strong>. Already on? Then it couldn't write this one, and the reason is next to that switch. Double-clicking <strong>Connect Claude</strong> again helps if the sign-in ran out.</td></tr><tr><td>No tracker for my game</td><td>Somebody has to make one first. Part 6.</td></tr><tr><td>Everything's a mess, start over</td><td>Close it, delete the <code>data</code> folder, open it again</td></tr></tbody></table></div>
+<h2 id="11-what-the-words-mean">11. What the words mean</h2>
+<div class="table"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Save</strong></td><td>The file your game writes so you can continue later</td></tr><tr><td><strong>Tracker</strong></td><td>A little program that knows how to read one game's save</td></tr><tr><td><strong>Token</strong></td><td>What AI companies count. A bit less than a word. More tokens, more money.</td></tr><tr><td><strong>Account</strong></td><td>Your name and password in the app. Only on your PC, not online.</td></tr><tr><td><strong>Terminal</strong></td><td>The window where you type commands. On Windows: right-click in the folder, <strong>Open in Terminal</strong>.</td></tr><tr><td><strong>Node</strong></td><td>The free program that runs this one</td></tr><tr><td><strong>Repo</strong></td><td>The project's folder on GitHub</td></tr></tbody></table></div>
+<h2 id="12-fix-this-manual">12. Fix this manual</h2>
+<p>Something wrong or missing? Change it. The words are all in <code>MANUAL.md</code>, plain text, any editor opens it. On GitHub, click the pencil on that page.</p>
+<p><code>manual.html</code> is the same thing made pretty. Don't change that one. After you change the words, make it again with:</p>
+<div class="code"><button type="button">Copy</button><pre>node tools/make-manual.mjs</pre></div>
+</main>
+</div>
+<script>
+  for (const button of document.querySelectorAll('.code button')) button.addEventListener('click', async () => {
+    const text = button.nextElementSibling;
+    try { await navigator.clipboard.writeText(text.textContent); button.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(text); button.textContent = 'Press Ctrl+C'; }
+    setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+# Notes for whoever picks this up, AI or not
+
+Read this before you change anything. It says how the app hangs together, what was tried, and what didn't work, so you don't spend a week finding out again. People who only want to use it: [MANUAL.md](MANUAL.md).
+
+## What it is for
+
+A player is in the middle of a game. The app reads their save, shows what they have and miss, and gives them a walkthrough that fits where they are. Two halves:
+
+- **Trackers** (save reading). They work well.
+- **Guides** (an AI writes pages). They work, but they are expensive and not reliable enough. The open questions are in [README.md](README.md).
+
+## Run it
+
+Node 24 or newer, no packages to install. SQLite is Node's own (`node:sqlite`).
+
+| Start | What | Address | Data |
+|---|---|---|---|
+| `node phase4c/preview.mjs` | Demo: made-up player, pretend AI, never online | `127.0.0.1:18768/companion` | `data/phase4c-preview` |
+| `node phase4c/my-pc.mjs` | The real app on one PC | `127.0.0.1:18767/companion` | `data/my-guides` |
+| `node phase4c/private-dev.mjs` | On a server, behind Cloudflare Access | set by you | `GGC_PRIVATE_ROOT` |
+
+The three `.cmd` files are the first two plus the Claude sign-in, for double-clicking.
+
+Tests: `node --test phase4c/*.test.mjs phase4b/*.test.mjs phase4/*.test.mjs`. They check that the app works. **They can't tell whether a guide is right.** They passed while guides were wrong.
+
+Settings for the starters: `GGC_MY_PORT`, `GGC_MY_DATA`, `GGC_PREVIEW_PORT`, `GGC_PREVIEW_DIRECTORY`, `GGC_CLAUDE_PROGRAM` (path to `claude`, when it isn't found by itself), `GGC_OPEN=1` (open the browser).
+
+## How it hangs together
+
+Each layer starts the one under it: `phase4c/server.mjs` → `phase4b/server.mjs` → `phase4/server.mjs`. The browser talks to one address, `POST /api` with `{"op": "...", ...}`.
+
+| Layer | What lives there |
+|---|---|
+| `phase4/` | HTTP, profiles and sessions (`store.mjs`, `schema.mjs`), the work queue and spending limits |
+| `phase4b/` | The page itself (`player.html`, `player-ui.js`), the ChatGPT plan, approvals |
+| `phase4c/` | Everything you'd want to touch: guides, trackers, the chat, Claude, the library |
+| `guide/`, `spec/` | The first version. Still used underneath. |
+
+### Who is who
+
+- The app has its **own profiles**: a name and a passphrase, checked against a salted hash, then a session cookie. The first profile made is the operator (`admin`).
+- **Cloudflare Access was only the door in front.** It checked an email and passed on a signed token; `private-access.mjs` verifies that and maps it to one of exactly two players. The app's own login came after that. `my-pc.mjs` runs without any of it and only answers `127.0.0.1`.
+- **Accounts on one PC** (`openAccounts`, only in `my-pc.mjs`): anybody at that PC can make one, `account-ui.js` is the form. All of them get `admin`, because that is what ties a profile to this PC's games, shared trackers and Claude. Guides stay separate. Nothing syncs: new computer, new account, unless the `data` folder is copied. Don't use `openAccounts` on a server.
+
+### Trackers
+
+A tracker is a folder: `reader.js` and `tracker.json`.
+
+- `reader.js` has `function read(files, tools)` and returns the layout in `tracker-layout.mjs` (`LAYOUT_GUIDE`). The rules are `READER_RULES` in `tracker-runner.mjs`: no imports, no network, no files. It runs in its own process with a sandbox around it.
+- `tracker.json`: `title`, `save.folder` (or `folders`) and `save.files`.
+- Shared trackers sit in `trackers/<game>/`. `shared-trackers.mjs` copies them into the player's data at each start and fills in `%LOCALAPPDATA%` and the like.
+- `tracker-host.mjs` looks every few seconds, reads the newest save and stores the result. `checklists.mjs` and `player-state.mjs` turn that into lists and into what the AI gets to see.
+- Match between game and tracker: the title, spelled the same.
+- `trackers/spyro/` is the finished example.
+
+`tracker-build.mjs` is the "Build tracker" button. **It's switched off here** (`trackerBuild: false`), and with it the question whether to build one. It ran on ChatGPT, and what came out was too thin. The same models made good trackers in a normal back-and-forth with a person.
+
+### Guides: three engines
+
+| Engine | Files | State in the database |
+|---|---|---|
+| 1. Step list: a box on every step | `live-guide.mjs`, `live-steps.mjs` | `guide.live.<campaign>` |
+| 2. Two boxes: middle box fetches the next page, end box opens it | `boxed-guide.mjs`, `page-boxes.mjs`, `page-layout.mjs` | same, with `boxed: true` |
+| 3. The book: written ahead, boxes only turn the page | `guide-book.mjs`, `author-voice.mjs`, `tools/server/write-guide-book.mjs` | `book.json` in `tracker-programs/<game>/` |
+
+Engine 2 runs engine 3: when a book has the next page, no AI is asked. Real pages of each are in `versions/`, and `version-demo.mjs` puts them in the demo.
+
+### The AI
+
+- **Claude:** `claude-writer.mjs` starts the Claude Code program (`claude -p`) with its own config folder, so it uses the player's own plan. Web search and page reading are Claude Code's own.
+- **ChatGPT:** the sign-in library isn't in this copy, its license doesn't allow it. `chatgpt-not-included.mjs` stands in for it. Parts of the app still expect a ChatGPT account to exist, which is why `noChatGpt()` in `my-pc.mjs` pretends to be one.
+- **Another AI:** `noChatGpt()` is the place. `infer(input)` gets the instructions and the input and returns `{ model, effort, text }`. `demoProvider()` in `preview.mjs` is a complete small example, including the answers that have to be JSON.
+
+What the AI gets: the state of the save as small as possible, and a list of what else it may ask for. After that only what changed.
+
+## What was learned
+
+**About guides**
+
+1. The AI can't tell which source is right. Two sites that agree may have copied each other. The game's own files were the only thing that never lied.
+2. Pages were correct about *what* and useless about *how to get there*. Text on the web rarely says which way to turn. Looking at stills from videos fixed that, at a price: 13 million tokens and 593 rounds for one page.
+3. Most of the cost is reading the same things again, not writing.
+4. Every rule added to fix a bad page made the next pages stiffer. A short description of who is writing plus one good example did more than a long list of dos and don'ts.
+5. Mending makes a page right and long. It needs a pass at the end that only cuts.
+6. Two checks by readers who didn't write the page found most mistakes. More rounds found almost nothing.
+7. Don't put gates between the AI and the player that hold back or rewrite answers. The early versions had them. They blocked good answers and let bad ones through.
+8. A box on every step looks good and breaks all the time. Two boxes do the same job.
+9. A page that changes while somebody reads it is worse than one that's slightly out of date.
+
+**About trackers**
+
+1. Build against a finished save. In an early save everything reads zero, right or wrong.
+2. Look at open-source save editors for the game first.
+3. Never write to the player's save. Work on copies.
+4. Compare with something from outside: what the game shows on screen, or a second save after two known pickups.
+5. Which ones, not just how many. A game's flags are often in another order than its list, and the totals still match.
+6. No two things on a list may look the same. "Chest" forty times is useless; "Chest, 40 m east of the Old Mill" isn't.
+7. If one part can't be read, leave that part out and say so. Don't drop the rest.
+8. Some games keep the progress of the current chapter apart until it ends. Look for a second copy.
+9. A save is only as new as the last time the game wrote it. If the player dies and reloads the same save, some games give no sign of it.
+
+## Rules that kept it alive
+
+- Code and tests don't name real games. Tests use invented ones. Real games are only in `trackers/`, `versions/` and the demo.
+- No tight limits. When something does hit one, keep what fits and say it out loud.
+- Never write into a game's folder.
+- Change the notes in the same go as the code: this file, `MANUAL.md` (then `node tools/make-manual.mjs`), and `README.md`.
+
+## Releasing
+
+Push a tag (`git tag v1.1`, `git push origin v1.1`). `.github/workflows/release.yml` makes the Windows zip and the release. The text on it is `.github/release-notes.md`.
+
+## License
+
+AGPL-3.0, on purpose: whoever improves it and shares it, or runs it for others, shares the changes too. Don't add code whose license doesn't go with that.
+
+## Where to start
+
+- **A tracker for a new game:** part 6 and 7 of the manual. Doesn't touch the app.
+- **Cheaper guides:** `boxed-guide.mjs`, function by function, with the comparison in `versions/README.md` next to it.
+- **Another AI:** `noChatGpt()` in `my-pc.mjs`, and `my-pc.test.mjs` to see a whole page go through.
+- **Known mess:** `library-ui.js` is one file of 2,000 lines, and the older layers carry things nothing uses anymore. Nobody will miss them, but check with the tests.

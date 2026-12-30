@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="guide-token" content="__PHASE4_GUARD__">
+<title>Game Guide Creator Phase 4B</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/companion.js"></script>
+</head>
+<body>
+<main>
+<h1>Game Guide Creator Phase 4B</h1>
+<form id="login" hidden>
+  <label>Local player name <input id="name" autocomplete="username" required></label>
+  <label>Local passphrase <input id="passphrase" type="password" autocomplete="current-password" minlength="10" required></label>
+  <button>Open local companion</button>
+</form>
+<section id="owner" hidden>
+  <h2>ChatGPT plan usage</h2>
+  <button id="signin">Connect ChatGPT</button>
+  <button id="status">Refresh connection</button>
+  <button id="revoke">Pause ChatGPT plan use</button>
+  <button id="disconnect">Disconnect ChatGPT</button>
+  <button id="test-approval" hidden>Review requested test</button>
+  <button id="switch-player">Switch local player</button>
+  <p id="connection"></p>
+  <p id="private-live-status" hidden></p>
+  <div id="hosted-plan-setup" hidden></div>
+  <form id="reset" hidden>
+    <p>Try again only after ChatGPT shows that usage has been restored.</p>
+    <button>ChatGPT restored my usage</button>
+  </form>
+</section>
+<dialog id="plan-approval" aria-labelledby="approval-title" aria-describedby="approval-description">
+  <h2 id="approval-title">Approve ChatGPT plan use</h2>
+  <p id="approval-description"></p>
+  <p id="approval-settings"></p>
+  <p id="initial-settings" hidden><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Open ChatGPT Usage</a></p>
+  <p id="approval-progress" role="status"></p>
+  <button id="approve-plan" type="button">Approve</button>
+  <button id="cancel-approval" type="button">Cancel</button>
+</dialog>
+<section id="play" hidden>
+  <h2>Campaign companion</h2>
+  <label>Campaign <select id="campaign"></select></label>
+  <button id="practice">Create Lantern Post practice campaign</button>
+  <label>Guide mode <select id="mode">
+    <option value="complete">Complete guide</option><option value="interactive">Interactive guide</option><option value="audit">Audit</option>
+  </select></label>
+  <!-- adventure-library -->
+  <div id="history" aria-live="polite"></div>
+  <form id="chat">
+    <label>Your message <textarea id="message" maxlength="1500" required></textarea></label>
+    <label><input id="live" type="checkbox"> Use my ChatGPT plan</label>
+    <button id="send-message" type="submit">Send</button>
+    <button id="prepare" type="button">Prepare in background</button>
+    <button id="cancel" type="button" hidden>Cancel preparation</button>
+  </form>
+  <button id="background" hidden>Enable background preparation</button>
+  <button id="accept" hidden>Confirm proposal</button>
+  <button id="adopt" hidden>Open prepared guidance</button>
+</section>
+<p id="feedback" role="status"></p>
+</main>
+</body>
+</html>

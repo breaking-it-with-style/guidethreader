@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="guide-token" content="__PHASE4_GUARD__">
+  <title>Game Guide Creator · Phase 4</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body><main>
+<header><h1>Game Guide Creator</h1><p>Phase 4 development workspace</p><p id="notice" role="status"></p></header>
+<section id="identity"><h2>Local profile</h2><form id="login"><label>Profile name<input name="name" required></label><label>Passphrase<input name="passphrase" type="password" minlength="8" required></label><button type="submit">Sign in</button><button id="register" type="button">Create first profile</button></form></section>
+<div id="workspace" hidden>
+<section><div class="row"><h2>Game library</h2><span id="profile"></span><button id="logout">Sign out</button></div>
+<div id="games"></div>
+<form id="campaign-form"><label>Game<select id="game" required></select></label><label>Campaign<input name="name" value="Adventure" required></label>
+<label>Character<input name="character" value="Primary" required></label><label>Save slot<input name="slot" value="Local" required></label><label>Starting region<input name="region" value="Starting area" required></label>
+<label class="check"><input name="practice" type="checkbox"> Start the selected built-in practice fixture with sample resources</label><button>Create campaign</button></form>
+<details><summary>Add an unfamiliar game</summary><form id="onboard"><div class="grid" id="installation-fields"></div><button>Register installation</button></form></details>
+<label>Campaign<select id="campaign-picker"></select></label><button id="continue">Continue Adventure</button></section>
+<div id="adventure" hidden>
+<section><h2 id="chapter">Guide</h2><nav class="row"><button data-mode="complete">Complete Walkthrough</button><button data-mode="interactive">Interactive Walkthrough</button><button data-mode="audit">Free Play &amp; Progress Audit</button></nav>
+<form id="search"><label>Reference lookup<input name="query" placeholder="Objective or region"></label><button>Search</button></form>
+<div id="alerts"></div><div id="objectives"></div></section>
+<section><h2>Ask a question</h2><form id="ask"><label>What do you want to know?<input name="question" placeholder="Can we resume the current objective?" maxlength="1000" required></label><button>Ask guide</button></form><p id="answer"></p><details><summary>Recent history</summary><ul id="history"></ul></details></section>
+<section><h2>Plan and background work</h2><div class="row"><button id="plan">Validate next actions</button><button id="prepare">Prepare likely next actions</button><button id="high">Request GPT-6.2 Sol High</button><button id="refresh-jobs">Refresh jobs</button></div><div id="jobs"></div><div id="plan-result"></div><details><summary>Equipment, abilities and resources</summary><div id="equipment"></div></details></section>
+<section><h2>Progress and preferences</h2><form id="settings"><label>Completion policy<select name="policy"></select></label><label>Spoilers<select name="reveal"><option value="current">Current</option><option value="all">Reveal all</option></select></label>
+<label>Priority IDs<input name="priorities" placeholder="Comma separated"></label><label>Exclude IDs<input name="excluded" placeholder="Comma separated"></label><label>Categories<input name="categories" placeholder="For custom and specialized scopes"></label><label class="check"><input name="shopBeforeSave" type="checkbox"> Shop before saving</label><button>Save preferences</button></form>
+<button id="pause">Pause at current checkpoint</button>
+<form id="observation"><label>Kind<select name="kind"><option>inventory</option><option>flag</option><option>tier</option><option>xp</option><option>equipment</option><option>ability</option><option>retry</option></select></label><label>Subject<input name="subject" required></label>
+<label>Value in JSON<input name="value" placeholder="0, false, or a JSON object"></label><label>State<select name="state"><option>KNOWN</option><option>UNKNOWN</option><option>MISSING</option><option>UNAVAILABLE</option><option>NOT_APPLICABLE</option></select></label><button>Record observation</button></form>
+<details><summary>Deferrals and party preparation</summary>
+<form id="deferral"><label>Objective ID<input name="objective" required></label><label>Reason<input name="reason" required></label><label>Revisit when flag is true<input name="condition" required></label><button>Save deferral</button></form>
+<form id="actor"><label>Party member key<input name="key" required></label><label>Name<input name="name" required></label><label>Slot<input name="slot" required></label><button>Add party member</button></form>
+<form id="xp"><label>Cumulative EXP<input name="total" type="number" min="0" required></label><label>Transition objective ID<input name="deadline" required></label><button>Check readiness</button></form></details>
+<details><summary>Issue report</summary><form id="issue"><label>Origin<select name="category"><option>research</option><option>knowledge</option><option>tracker</option><option>mapping</option><option>routing</option><option>rules</option><option>resources</option><option>model</option><option>presentation</option><option>application</option></select></label><label>What happened?<textarea name="detail" required></textarea></label><button>Record issue</button></form></details></section>
+</div>
+<section><h2>Research and evidence</h2><details><summary>Stage an authorized source</summary>
+<form id="source"><label>Origin group<input name="origin" required></label><label>Locator<input name="locator" required></label><label>Permission and use basis<input name="permission" required></label>
+<label>Source type<select name="kind"><option>official</option><option>walkthrough</option><option>achievement</option><option>wiki</option><option>database</option><option>game-data</option><option>gameplay</option></select></label><label>Pool<select name="pool"><option>initial</option><option>independent</option></select></label>
+<label>Permitted excerpt or JSON claims<textarea name="content" placeholder='{"claims":[{"objective":"id","field":"location","value":"Room","locator":"page 1"}]}'></textarea></label>
+<div class="row"><button>Register and stage</button><button id="source-fetch" type="button">Register and retrieve in queue</button></div></form></details>
+<details><summary>Extract claims from saved capture</summary><form id="extract"><label>Capture ID<input name="capture" required></label><label>Claims JSON if source lacks typed claims<textarea name="records"></textarea></label><button>Extract claims</button></form></details>
+<div class="row"><button id="compare">Compare claims</button><button id="blind">Start blind review</button></div><form id="review" hidden><label>Evidence IDs to seal<input name="findings" required></label><button>Seal findings</button></form><form id="promote"><label>Sealed review ID<input name="review" required></label><label>Reviewed definition claim ID<input name="claim" required></label><button>Approve definition</button></form><pre id="research-result"></pre>
+</section>
+<section id="operator"><h2>Operator settings</h2><form id="add-profile"><label>Profile name<input name="name" required></label><label>Passphrase<input name="passphrase" type="password" minlength="8" required></label><button>Create additional profile</button></form>
+<div class="row"><button id="connect">Authorize official ChatGPT</button><button id="check-model">Check reasoning and eligibility</button><button id="enable-work">Enable background work</button><button id="pause-work">Pause background work</button></div>
+<form id="backup"><button type="submit">Create backup</button><label>Backup file name<input name="name" placeholder="guide-….sqlite"></label><button type="button" id="restore">Verify a restored copy</button></form>
+<p id="operator-result"></p></section>
+</div></main></body></html>

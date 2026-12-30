@@ -1,0 +1,4 @@
+{
+  "title": "Spyro Reignited Trilogy",
+  "save": { "folder": "%LOCALAPPDATA%/Falcon/Saved/SaveGames", "files": ["FalconSave*.sav"] }
+}

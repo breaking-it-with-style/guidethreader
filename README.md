@@ -1,0 +1,129 @@
+# Game Guide Creator
+
+This is the first thing I ever put on GitHub, and it's also the project that got me started with all of this. So it fits.
+
+It's an app that reads your save file and writes you a walkthrough around it. Where you are, what you have, what you missed, one page at a time.
+
+Half of it works really well. The other half doesn't, and I'm putting it out here because I think somebody else might figure it out.
+
+> **This was made with AI.** Pretty much all the code and most of the writing was done by ChatGPT/Codex, Gemini and Claude. I came up with it, told them what to build, played with it, and told them what was wrong. I'm a tech, not a programmer. If AI code isn't your thing, now you know before you clone it.
+
+![The home page, with a made-up Spyro save](pictures/home.jpg)
+
+## Try it
+
+**On Windows:** [download the zip](https://github.com/breaking-it-with-style/game-guide-creator/releases/latest), extract it, double-click **Open the demo**. That's it. No server, no sign-up, nothing to install.
+
+| Double-click | What you get |
+|---|---|
+| **Open the demo** | A made-up player and three sample guides. Never goes online. |
+| **Start** | Your own app, with your account, your games and your saves |
+| **Connect Claude** | New guide pages, written with your own Claude plan. Optional. |
+
+**From the code:** get [Node 24](https://nodejs.org) and run `node phase4c/preview.mjs` for the demo or `node phase4c/my-pc.mjs` for your own.
+
+**The [manual](MANUAL.md)** walks you through everything, no experience needed. There's a prettier one in the download, `manual.html`.
+
+**Working on it with an AI?** Point it at [AGENTS.md](AGENTS.md). That has how it's built, what we tried and what we learned.
+
+## How it works
+
+![How it works](pictures/how-it-works.svg)
+
+- **The app** runs on your PC. You create an account in it, and that's local: new computer, new account. Your saves and your guides stay on your PC too. When you add a game, it looks the game up online.
+- **The tracker** reads your save. No AI in that, no cost.
+- **The writing** needs an AI, and you bring your own. It's wired up for Claude Code. There's a spot to plug in something else.
+
+I ran mine on a server at home with Cloudflare in front. You don't need any of that.
+
+## What works
+
+**The trackers.** Point one at a save and it tells you what you're missing. That was the best part of the whole thing and it still is. The Spyro one in here has every gem in all three games, by location, not just a count.
+
+![The tracker page](pictures/tracker.jpg)
+
+```
+Stone Hill, still to get:
+  - Gems: 3 gems near the dragon Gavin, 1 m to the right
+      2 green, 1 blue in 3 × chest. From arrival: 1 m to the right, 3 m lower.
+```
+
+It only reads, it never touches your save.
+
+## What doesn't
+
+**It can't tell who's wrong.** It only knows what people published. If two guides disagree it has no way to know which one is right, because it never played the game. So sometimes it just gave you bad info, and it sounded just as sure as when it was right. One site had an item at the wrong end of a map, so we did too. I made it check two sites for everything, but sites copy each other, so two can agree and both be wrong.
+
+**It knows what's there, not how to get there.** It reads text. It never saw the place. You get "there's a chest in the courtyard" when what you need is which way to turn when you walk in.
+
+**It eats tokens. A LOT of tokens.** The writing can be made good. The best pages came from having it look at videos, write, and then get checked by two more passes. One of those pages took 13 million tokens to read everything, over 593 rounds. For one page. Most of that is it re-reading the same stuff over and over. No normal plan survives a whole game of that.
+
+**It loses the plot in long games.** It doesn't really have a memory, it has whatever you hand it again. A few chapters in, stuff starts slipping, and you don't notice because it still reads fine.
+
+**The "Build tracker" button didn't do the job.** The app was supposed to make a tracker for any game by itself. What came out was too thin to use, so it's turned off in here. The dumb part is that Codex, Claude and even Google AI Studio all made good trackers when I just sat them down with a save and went back and forth. Making trackers isn't the problem. Doing it with one button is.
+
+**Fixing it made it worse.** Every time a page was off, a new rule went in. After a while the rules were fighting each other and the pages read like a form.
+
+**The interactive guide got all the love.** There are three modes. Interactive is the one with almost all the features. The other two are pretty bare.
+
+**It's always a bit behind.** Saves only change when the game saves. If you die and reload the same save, some games give it no way to tell.
+
+**The tests don't tell you if a guide is right.** There's over 400 of them and they pass. They passed when the guides were wrong too. They check that the app works, not that the chest is where it says.
+
+**The code is a pile.** Around 36,000 lines, built in layers on top of older layers, in folders called `phase4`, `phase4b` and `phase4c`. It was made for two people and one home server.
+
+## Three versions, three prices
+
+I built the guide part three times. The demo has real pages out of each one, mistakes and all.
+
+| | What it's like | What it cost me |
+|---|---|---|
+| **1. Step list** | A box on every step. Lightest, but always something breaking. | About $1.50 an hour |
+| **2. Two boxes** | Two boxes on a page. Best trade. | About $0.60 to $1.75 a page |
+| **3. The book** | Whole game written before you play. Reads the best by far. | About $28 to $39 a page |
+
+That's from how I play, at API prices. Yours could be way cheaper, or if you're hardcore, way more. [More on that here](versions/README.md).
+
+![Version 2, checking the save](pictures/two-boxes.jpg)
+
+## What I'd love for somebody to figure out
+
+1. How do you know which source is right without playing the game? The best answer we found was the game's own files. They don't lie. But that's work for every single game.
+2. How do you get "turn left at the fountain" without watching hours of video for it?
+3. How do you do any of that for a price a normal person would pay?
+4. Can the tracker button really work, for any game?
+
+If you just want the good part, take the tracker and leave the guide.
+
+## Made a tracker? Send it in
+
+A tracker is a folder with two small files. Drop it in `trackers`, and it works on everybody's PC. One person makes it, everybody has it. [Part 6 and 7 of the manual](MANUAL.md#6-make-a-tracker-for-your-game) say how, and most of it is an AI doing the work while you check it.
+
+Open a pull request with the folder, or an issue with the files if you don't know what a pull request is. Say what you tested it on. Please leave your own save out of it, there can be account numbers in there.
+
+## What's not in here
+
+- **An AI.** You bring your own. The ChatGPT sign-in I used is left out, its license doesn't allow sharing it like this.
+- **Trackers for other games,** anybody's saves, and the private notes.
+- **My server setup.** The code that ran there is in here (`phase4c/private-dev.mjs`), the machine around it isn't.
+
+## Where things are
+
+| Folder | What's in it |
+|---|---|
+| `trackers/` | One folder per game. Drop new ones in here. |
+| `versions/` | The sample pages and what each version cost |
+| `phase4c/` | The app: guides, trackers, the chat, the tests |
+| `phase4b/`, `phase4/`, `guide/`, `spec/` | Older layers it still stands on: logins, limits, database |
+| `tools/` | Small tools: try out a tracker, make the manual, make the Windows zip |
+| `data/` | Yours. Shows up when you start it, and never goes on GitHub. |
+
+Plain Node and SQLite, no framework.
+
+## License
+
+Copyright (C) 2026 breaking-it-with-style. [AGPL-3.0](LICENSE). In plain words: use it, change it, share it, all fine. If you give your version to other people or let them use it online, they get your code too, under the same license. If you figure it out, I want to see how.
+
+It comes without any warranty. The game names, and the bits of game info in the sample pages and trackers, belong to whoever made the games. `node.exe` in the Windows download is Node's, with its own license next to it.
+
+Not connected to Activision, Toys for Bob, Square Enix, Disney or anybody else whose game is mentioned.

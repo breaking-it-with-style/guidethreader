@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="guide-token" content="__LOCAL_TOKEN__">
+  <title>Core Guide · Game Guide Creator</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide/style.css">
+  <script type="module" src="/guide/ui.js"></script>
+</head>
+<body>
+  <main class="guide">
+    <header class="row masthead">
+      <div><h1>Game Guide Creator</h1><p class="quiet">Core guide prototype</p></div>
+      <a href="/">ChatGPT connection &amp; usage</a>
+    </header>
+
+    <section class="controls" aria-label="Campaign controls">
+      <div class="grid">
+        <div><label for="campaign">Player and campaign</label><select id="campaign"></select></div>
+        <div class="checkpoint"><button id="pause" type="button">Pause campaign</button></div>
+      </div>
+      <nav aria-label="Guide modes" class="actions">
+        <button type="button" data-mode="complete">Complete Walkthrough</button>
+        <button type="button" data-mode="interactive">Interactive Walkthrough</button>
+        <button type="button" data-mode="audit">Free Play &amp; Progress Audit</button>
+      </nav>
+      <p id="notice" class="quiet" role="status"></p>
+    </section>
+
+    <section id="assistance" aria-labelledby="assistance-title" hidden>
+      <h2 id="assistance-title">Plan next actions</h2>
+      <div class="row">
+        <div><label for="model">Model · High reasoning</label><select id="model"><option value="gpt-6.2-sol">GPT-6.2 Sol</option></select></div>
+        <button id="models" type="button">Refresh account models</button>
+      </div>
+      <label for="note">Planning note <span class="quiet">(optional)</span></label>
+      <textarea maxlength="500" id="note" rows="2"></textarea>
+      <button class="primary" id="run" type="button">Plan next actions</button>
+    </section>
+
+    <section id="guide-content" aria-label="Chapter guide"><p>Loading chapter…</p></section>
+
+    <section aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Record an observation</h2>
+      <div class="grid">
+        <div><label for="kind">Type</label><select id="kind"><option value="inventory">Inventory</option><option value="flag">Unlock evidence</option></select></div>
+        <div><label for="subject">Item or unlock</label><select id="subject"></select></div>
+      </div>
+      <label for="quantity">Observed value</label>
+      <input type="number" min="0" max="1000000" id="quantity" inputmode="numeric" placeholder="Leave empty if unknown">
+      <select id="flag" hidden aria-label="Observed unlock state"><option value="">Unknown</option><option value="true">Satisfied</option><option value="false">Unsatisfied</option></select>
+      <label for="observation-note">Evidence note <span class="quiet">(optional)</span></label>
+      <textarea id="observation-note" maxlength="500" rows="2"></textarea>
+      <button type="button" class="primary" id="save">Save observation</button>
+      <details class="history"><summary>Recent observations and corrections</summary><ul id="history"></ul></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Push a tag like v1.0 and GitHub makes the Windows download and puts it under Releases.
+name: Windows download
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: .\tools\make-windows-download.ps1
+      - run: gh release create $env:GITHUB_REF_NAME Game-Guide-Creator-Windows.zip --title "Game Guide Creator $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
