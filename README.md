@@ -10,7 +10,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/game-guide-creator/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/game-guide-creator?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[Try it](#try-it) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
+[What the words mean](#what-the-words-mean) · [Try it](#try-it) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -18,7 +18,9 @@ This is the first thing I ever put on GitHub, and it's also the project that got
 
 It's an app that reads your save file and writes you a walkthrough around it. Where you are, what you have, what you missed, one page at a time.
 
-Half of it works really well. The other half doesn't, and I'm putting it out here because I think somebody else might figure it out.
+It has two halves. **The tracker** is a checklist that checks itself off: it reads your save and shows what you have and what you missed. **The guide** is a walkthrough an AI writes for you, page by page, for where you are in the game.
+
+The tracker works really well. The guide doesn't, not well enough, and I'm putting it out here because I think somebody else might figure it out.
 
 > **This was made with AI.** Pretty much all the code and most of the writing was done by ChatGPT/Codex, Gemini and Claude. I came up with it, told them what to build, played with it, and told them what was wrong. I'm a tech, not a programmer. If AI code isn't your thing, now you know before you clone it.
 
@@ -28,6 +30,18 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 > [!IMPORTANT]
 > **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one there are no new guides, no chat and nobody to make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. It's wired up for Claude Code, so you need a Claude plan that includes it, and it eats a lot of that plan. [What it costs](#three-versions-three-prices)
+
+## What the words mean
+
+| Word | What it is |
+|---|---|
+| **Save** | The file your game writes so you can continue later. Everything in here starts with that file. |
+| **Tracker** | A checklist that checks itself off. It reads your save and shows what you have, what you missed and where it is. Every game needs its own, because every game writes its save differently. |
+| **Guide** | The walkthrough. An AI writes it page by page, for where you are right now. |
+| **Companion** | The chat next to the guide. Ask it something, or tell it the page is wrong and it fixes the page. |
+| **Helper** | A small program for people who run the app on a server. It sits on your gaming PC and sends your saves over. On one PC you don't need it. |
+
+The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-words-mean).
 
 ## Try it
 
@@ -108,7 +122,7 @@ It only reads, it never touches your save.
 
 ## Three versions, three prices
 
-I built the guide part three times. The demo has real pages out of each one, mistakes and all.
+I built the guide part three times. A "box" is a checkbox you click when you're done with something, and the app then looks at your save to see if you really are. The demo has real pages out of each one, mistakes and all.
 
 | | What it's like | What it cost me |
 |---|---|---|

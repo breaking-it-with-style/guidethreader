@@ -6,7 +6,7 @@ Read this before you change anything. It says how the app hangs together, what w
 
 A player is in the middle of a game. The app reads their save, shows what they have and miss, and gives them a walkthrough that fits where they are. Two halves:
 
-- **Trackers** (save reading). They work well.
+- **Trackers** (a checklist that fills itself in from the save, one small program per game). They work well.
 - **Guides** (an AI writes pages). They work, but they are expensive and not reliable enough. The open questions are in [README.md](README.md).
 
 ## Run it

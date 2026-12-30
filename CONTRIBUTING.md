@@ -2,6 +2,8 @@
 
 You don't have to be a programmer. I'm not one either. AI code is fine here, that's how all of this got made. Just test it before you send it.
 
+A **tracker** is a checklist that checks itself off: it reads a game's save and shows what you have, what you missed and where it is. That's the part this project needs most, one for every game.
+
 ## Pick your size
 
 | How much time | What you can do |

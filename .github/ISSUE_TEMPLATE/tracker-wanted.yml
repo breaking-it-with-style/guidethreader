@@ -1,5 +1,5 @@
 name: Tracker wanted
-description: Ask for a game
+description: Ask for a game. A tracker is a checklist that checks itself off by reading your save.
 title: "Tracker wanted: "
 labels: [help wanted]
 body:

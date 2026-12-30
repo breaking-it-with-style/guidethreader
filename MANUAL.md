@@ -13,6 +13,8 @@ It comes with one finished tracker (Spyro Reignited Trilogy) and three sample gu
 > [!IMPORTANT]
 > **Guides need an AI, and there's none in here.** Without one the app reads your save if there's a tracker for your game, and that's it. No new guides, no chat. You bring your own, see part 8.
 
+A **tracker** is a checklist that checks itself off, by reading your save. A **guide** is the walkthrough the AI writes. Those two words are all over this manual, the rest is explained in part 11.
+
 ### The three parts
 
 | Part | What it does | Do you need it? |
@@ -276,8 +278,18 @@ You start it with `node phase4c/game-helper.mjs`. The little installer I had for
 
 | Word | Meaning |
 |---|---|
-| **Save** | The file your game writes so you can continue later |
-| **Tracker** | A little program that knows how to read one game's save |
+| **Save** | The file your game writes so you can continue later. Everything in here starts with that file. |
+| **Tracker** | A checklist that checks itself off. It reads your save and shows what you have, what you missed and where it is. Every game needs its own, because every game writes its save differently. |
+| **Guide** | The walkthrough. An AI writes it page by page, for where you are right now. |
+| **Companion** | The chat next to the guide. Ask it something, or tell it the page is wrong and it fixes the page. |
+| **Helper** | A small program for people who run the app on a server. It sits on your gaming PC and sends your saves over. On one PC you don't need it. |
+| **Interactive walkthrough** | The guide mode that goes along with you: do a page, check the box, get the next one |
+| **Complete walkthrough** | The guide mode with everything written out |
+| **Free play & audit** | No route. It tells you what you missed. |
+| **Step list, two boxes, the book** | The three ways I tried to write guides. One box on every step, two boxes on every page, or the whole game written before you play. |
+| **Progress audit** | What you've done and what you've missed so far |
+| **Adventure memory** | What the guide remembers about your playthrough. You can correct it. |
+| **Game reference** | Where you look up items, places and other facts |
 | **Token** | What AI companies count. A bit less than a word. More tokens, more money. |
 | **Account** | Your name and password in the app. Only on your PC, not online. |
 | **Terminal** | The window where you type commands. On Windows: right-click in the folder, **Open in Terminal**. |
