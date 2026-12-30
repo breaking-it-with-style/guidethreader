@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v1.0"><img src="pictures/banner.png" alt="GuideThreader. Threads everybody's game guides into one, for how you play."></a>
+<a href="https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0"><img src="pictures/banner.png" alt="GuideThreader. Threads everybody's game guides into one, for how you play."></a>
 
 <h1>GuideThreader</h1>
 
-[![Download for Windows](https://img.shields.io/badge/Download-for%20Windows-d9b36c?style=for-the-badge&labelColor=5b2430)](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v1.0)
+[![Download for Windows](https://img.shields.io/badge/Download-for%20Windows-d9b36c?style=for-the-badge&labelColor=5b2430)](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0)
 [![Read the manual](https://img.shields.io/badge/Read-the%20manual-d9b36c?style=for-the-badge&labelColor=5b2430)](MANUAL.md)
 [![Trackers wanted](https://img.shields.io/badge/Trackers-wanted-d9b36c?style=for-the-badge&labelColor=5b2430)](CONTRIBUTING.md)
 [![Discord](https://img.shields.io/badge/Come%20talk-Discord-d9b36c?style=for-the-badge&labelColor=5b2430)](https://discord.gg/4XMC6UKAdE)
@@ -84,7 +84,9 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 
 ## Try it
 
-**On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v1.0), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
+This is version 0.1.0. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
+
+**On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
 
 | Double-click | What you get |
 |---|---|
