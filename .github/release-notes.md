@@ -11,7 +11,15 @@
 ### Good and bad
 
 - **Good:** it was right a lot, because it saw everything.
-- **Bad:** expensive. It was about $4.80 a page for me. Take a break, and it has to read your whole save again. And it doesn't write as well as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
+- **Bad:** expensive. It was about $4.80 a page for me. Take a break, and it has to read your whole save again.
+
+### How I felt about it
+
+I liked that it knew what I had. It was right a lot, and it still fit in my plan.
+
+What annoyed me: every page told me what I was about to do, and then told me the same things again as steps. So I was scrolling past stuff I just read. I also had to wait at the end of every page, that's why it starts on the next one early now.
+
+And building the app used less of my plan than having it write guide pages. That felt weird.
 
 **Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
 
