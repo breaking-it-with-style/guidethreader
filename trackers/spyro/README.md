@@ -2,7 +2,7 @@
 
 Reads a save of the PC version and says what is missing in all three games, and where it lies. Every gem is listed by its spot, not as a count, because the last few gems of a level are what costs the time.
 
-It is an example of a tracker that is finished. It was made by hand with Claude, in a chat, with the game installed and saves to test on. The app's own "Build tracker" button did not make it and could not have.
+It is an example of a tracker that is finished. It was made in a chat with Claude: the AI wrote it, a person checked it against the game and real saves. The app's own "Build tracker" button did not make it and could not have.
 
 This is a fan project. It has nothing to do with Activision or Toys for Bob, and no file of the game is in here. The names and distances were taken from an installed copy.
 
@@ -51,7 +51,7 @@ The game keeps its save in memory as one object. `main.py` reads it and hands `r
 
 ## Checked
 
-- 105 saves of public speedruns in playing order, and one finished save (none of them is in here): levels fill in in the right order, nothing dropped, no two entries alike.
+- 105 saves that Spyro speedrunners share with everybody (thank you!), in playing order, and one finished save (none of them is in here): levels fill in in the right order, nothing dropped, no two entries alike.
 - One player's real game, while it ran: right slot, right level, same counts as the save.
 - Every gem outside the Super Bonus Round has a spot, and the spots of a level add up to its treasure.
 

@@ -1,4 +1,4 @@
-"""Follows the running Spyro Reignited Trilogy for its tracker (Game Guide Creator, phase4c/tracker-programs.mjs).
+"""Follows the running Spyro Reignited Trilogy for its tracker (GuideThreader, app/tracker-programs.mjs).
 
 The game keeps its save in memory as one object with the same parts as the save file, and writes a gem down there the moment it is picked
 up. The save file only follows when the game saves. This program reads that object and hands it over in the shape reader.js makes of a save
