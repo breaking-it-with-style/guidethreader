@@ -31,7 +31,7 @@ The tracker works really well. The guide doesn't, not well enough, and I'm putti
 
 ## Who made this
 
-**I did, and I'm a person.** It's my project and my idea. I designed how it works, I decided what goes in and what gets thrown out, I played with it, and I said what was wrong until it was right. I'm not a programmer, but I've been in the tech industry for over a decade: repair shops, managed IT, and field work on servers and networks. I use AI to go faster, not to do my thinking for me.
+**I did, and I'm a person.** It's my project and my idea. I designed how it works, I decided what goes in and what gets thrown out, I played with it, and I said what was wrong until it was right. I'm not a programmer, but I've been in the tech industry for over a decade: repair shops, managed IT, and field work on servers and networks. AI makes it faster, but I still do the thinking.
 
 **AI wrote the code.** Pretty much all of it, with ChatGPT/Codex, Gemini and Claude. This page is AI assisted, but the words and opinions are mine. The manual and the feature list are mostly AI writing down what I told it, and they say so on top.
 
