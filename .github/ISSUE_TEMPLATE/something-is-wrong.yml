@@ -1,0 +1,10 @@
+name: Something's wrong (or right)
+description: The app, the manual, or a tracker that's off
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: "What it said, and what's true in the game. Good news counts too." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Windows, Mac or Linux? And which game? }

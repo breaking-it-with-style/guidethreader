@@ -1,0 +1,17 @@
+name: I made a tracker
+description: Drag the two files in and somebody will put it in for you
+title: "Tracker: "
+labels: [new tracker]
+body:
+  - type: input
+    id: game
+    attributes: { label: Which game and version? }
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes: { label: Drag reader.js and tracker.json in here, description: "GitHub might want them zipped. Not your save!" }
+    validations: { required: true }
+  - type: textarea
+    id: tested
+    attributes: { label: What did you test it on?, description: "Early save, finished save, did it change the right way when you picked something up?" }
+    validations: { required: true }

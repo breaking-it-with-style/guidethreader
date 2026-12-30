@@ -1,0 +1,33 @@
+# Want to help?
+
+You don't have to be a programmer. I'm not one either. AI code is fine here, that's how all of this got made. Just test it before you send it.
+
+## Pick your size
+
+| How much time | What you can do |
+|---|---|
+| **5 minutes** | [Ask for a game](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-wanted.yml), so whoever wants to make a tracker knows what people play |
+| **10 minutes** | Try the Spyro tracker on your own save and [say if it's right](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=something-is-wrong.yml). "It said 3 gems left and it was right" helps too. |
+| **An evening** | [Make a tracker for your game](MANUAL.md#6-make-a-tracker-for-your-game). An AI does most of the typing, you check it against your game. |
+| **You're way too deep into this already** | [Figure out one of the big ones](README.md#what-id-love-for-somebody-to-figure-out) |
+
+## Sending in a tracker
+
+1. Press **Fork** at the top of the page. That makes your own copy.
+2. In your copy, put your folder in `trackers`. It has `reader.js` and `tracker.json` in it. [Part 7 of the manual](MANUAL.md#7-put-a-tracker-in-the-app) says what goes in them.
+3. Press **Contribute**, then **Open pull request**. Fill in what it asks.
+
+Never done that? No problem, neither had I. [Open an issue](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-made.yml), drag the two files in, and somebody will put it in for you. Your name goes with it.
+
+**What makes a good one:** it lists things by name and place, not just totals. It only says what the save really shows. And you played ten minutes, saved, and saw it change the right way.
+
+## Two rules
+
+- **Never put your save file in here.** There can be account numbers in it.
+- **Nothing for online games or anti-cheat.** These only read, and only single player stuff.
+
+By sending something in you're okay with it being under the same license as the rest, [AGPL-3.0](LICENSE).
+
+## Changing the app itself
+
+[AGENTS.md](AGENTS.md) has how it's built, for you or for your AI. Run `node --test phase4c/*.test.mjs phase4b/*.test.mjs phase4/*.test.mjs` before you send it. GitHub runs them again when you open the pull request.

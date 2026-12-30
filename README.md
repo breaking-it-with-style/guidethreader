@@ -1,4 +1,18 @@
-# Game Guide Creator
+<div align="center">
+
+<a href="https://github.com/breaking-it-with-style/game-guide-creator/releases/latest"><img src="pictures/banner.png" alt="Game Guide Creator. Reads your save, tells you what you missed, writes the guide around it."></a>
+
+<h1>Game Guide Creator</h1>
+
+[![Download for Windows](https://img.shields.io/badge/Download-for%20Windows-d9b36c?style=for-the-badge&labelColor=5b2430)](https://github.com/breaking-it-with-style/game-guide-creator/releases/latest)
+[![Read the manual](https://img.shields.io/badge/Read-the%20manual-d9b36c?style=for-the-badge&labelColor=5b2430)](MANUAL.md)
+[![Trackers wanted](https://img.shields.io/badge/Trackers-wanted-d9b36c?style=for-the-badge&labelColor=5b2430)](CONTRIBUTING.md)
+
+![Tests](https://github.com/breaking-it-with-style/game-guide-creator/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/game-guide-creator?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
+
+[Try it](#try-it) · [How it works](#how-it-works) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-versions-three-prices) · [Help out](#made-a-tracker-send-it-in)
+
+</div>
 
 This is the first thing I ever put on GitHub, and it's also the project that got me started with all of this. So it fits.
 
@@ -8,7 +22,7 @@ Half of it works really well. The other half doesn't, and I'm putting it out her
 
 > **This was made with AI.** Pretty much all the code and most of the writing was done by ChatGPT/Codex, Gemini and Claude. I came up with it, told them what to build, played with it, and told them what was wrong. I'm a tech, not a programmer. If AI code isn't your thing, now you know before you clone it.
 
-![The home page, with a made-up Spyro save](pictures/home.jpg)
+![A quick tour, with a made-up Spyro save](pictures/tour.gif)
 
 ## Try it
 
@@ -99,7 +113,9 @@ If you just want the good part, take the tracker and leave the guide.
 
 A tracker is a folder with two small files. Drop it in `trackers`, and it works on everybody's PC. One person makes it, everybody has it. [Part 6 and 7 of the manual](MANUAL.md#6-make-a-tracker-for-your-game) say how, and most of it is an AI doing the work while you check it.
 
-Open a pull request with the folder, or an issue with the files if you don't know what a pull request is. Say what you tested it on. Please leave your own save out of it, there can be account numbers in there.
+Don't know what a pull request is? [Drag the files in here](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-made.yml) and somebody will put it in for you. Please leave your own save out of it, there can be account numbers in there.
+
+**Not making one?** [Ask for your game](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=tracker-wanted.yml), or try the Spyro one on your own save and [tell me if it's right](https://github.com/breaking-it-with-style/game-guide-creator/issues/new?template=something-is-wrong.yml). [More ways to help](CONTRIBUTING.md).
 
 ## What's not in here
 
