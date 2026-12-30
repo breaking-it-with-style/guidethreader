@@ -86,7 +86,7 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 |---|---|
 | **Open the demo** | A made-up player and a sample guide. Never goes online. |
 | **Start** | Your own app, with your account, your games and your saves. Reads saves by itself, writes nothing until an AI is connected. |
-| **Connect ChatGPT** or **Connect Claude** | Hooks up your own plan, so it can write. You need one of them, not both. **No AI, no guides.** [Step by step](MANUAL.md#8-connect-your-ai) |
+| **Connect ChatGPT** or **Connect Claude** | Hooks up your own plan, so it can write. Both work the same way: you sign in, and it uses your plan instead of API key tokens. You need one of them, not both. **No AI, no guides.** [Step by step](MANUAL.md#8-connect-your-ai) |
 
 **From the code:** get [Node 24](https://nodejs.org) and run `node app/demo.mjs` for the demo or `node app/my-pc.mjs` for your own.
 
