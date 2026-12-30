@@ -195,7 +195,7 @@ It only reads, it never touches your save.
 
 If you try one, [tell me how it went](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml).
 
-**Something doesn't work? Ask an AI to help you.** Everything in here is written down so an AI can read it: how it's built, what every file does, what we tried. Open the folder with one that can read files on your PC, like Claude Code or Codex, tell it what went wrong, and it can help you fix it. [What to tell it](MANUAL.md#let-an-ai-fix-it).
+**Something doesn't work? Ask an AI to help you.** Everything in here is written down so an AI can read it: how it's built, what every file does, what we tried. Open the folder with one that can read files on your PC, like Claude Code or Codex, tell it what went wrong, and it can help you fix it. That's how I did it too. [What to tell it](MANUAL.md#let-an-ai-fix-it).
 
 **The code is a mess.** It's around 33,000 lines, a good part of that is tests, and a lot of new stuff got built on top of old stuff. It was only made for two people.
 
