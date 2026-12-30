@@ -3,7 +3,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, whole-pages, step-list]
 permissions:
   contents: read
 jobs:
@@ -12,14 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [phase4c, phase4b, phase4]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: pip install pypdf pillow
-      - run: node --test ${{ matrix.part }}/*.test.mjs
+      - run: node --test --test-shard=${{ matrix.part }}/3 tests/*.test.mjs
         shell: bash
   starts:
     # Does the demo and the real app open on a Mac and on Linux?
@@ -34,8 +34,8 @@ jobs:
         with:
           node-version: 24
       - run: |
-          node phase4c/preview.mjs > demo.txt 2>&1 &
-          node phase4c/my-pc.mjs > own.txt 2>&1 &
+          node app/demo.mjs > demo.txt 2>&1 &
+          node app/my-pc.mjs > own.txt 2>&1 &
           sleep 15
           cat demo.txt own.txt
           curl -fsS -o /dev/null -w 'demo %{http_code}\n' http://127.0.0.1:18768/companion
