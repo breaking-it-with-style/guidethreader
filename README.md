@@ -11,7 +11,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/guidethreader/actions/workflows/tests.yml/badge.svg) ![License](https://img.shields.io/github/license/breaking-it-with-style/guidethreader?color=5b2430) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#three-builds-three-prices) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
+[Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -19,28 +19,28 @@ This is the first thing I ever put on GitHub, and it's also the project that got
 
 **It's for regular gamers.** You're at home, you're playing something, and you want to see everything that's in it, without having ten tabs open. This goes and gets what's out there about your game, puts it together, and walks you through it, one page at a time. It's there to make your life easier.
 
-**Let's call it what it is: an internet scraper with a purpose.** It doesn't make guides out of thin air. An AI goes online, reads what people wrote about your game, takes the parts you asked for, and puts them in order for where you are. The knowledge is theirs. Every page is supposed to link where it came from, and without those people there'd be nothing to put together.
+**Let's call it what it is: an internet scraper with a purpose.** An AI goes online, reads what people wrote about your game, takes the parts you asked for, and puts them in order for where you are. It can't come up with a guide by itself. Those people did the work, so every page is supposed to link to them.
 
 **You tell it what you want first.** Before it writes anything, it talks the run over with you: what you're after, what to leave out, how much detail, how careful with spoilers. Hate fishing? Then there's no fishing in your guide. [How that goes](#you-tell-it-what-you-want)
 
-**The guide** is the point of it: what other people figured out, put in order by an AI for where you are in the game. **The tracker** is the extra: a checklist that checks itself off. It reads your save and shows what you have and what you missed, so the guide knows too. No tracker for your game? The guide works without one, you just tell it where you are.
+**The guide** is a walkthrough an AI puts together from what other people figured out. **The tracker** is a checklist that checks itself off. It reads your save and shows what you have and what you missed, so the guide knows too. No tracker for your game? The guide works without one, you just tell it where you are.
 
 The tracker works really well. The guide doesn't, not well enough, and I'm putting it out here because I think somebody else might figure it out. I think this could grow.
 
 ![A quick tour, with a made-up Spyro save](pictures/tour.gif)
 
 > [!NOTE]
-> **This is the first of three builds: Whole pages.** The AI gets your whole save and writes one full page for where you are. Accurate, and really expensive: about $4.80 a page. [The three builds](THE-THREE-BUILDS.md) says how they differ. The newest one is [here](https://github.com/breaking-it-with-style/guidethreader).
+> **This is the first of three builds: Whole pages.** The AI gets your whole save and writes one full page for where you are. It's right a lot, but really expensive: about $4.80 a page. [The three builds](THE-THREE-BUILDS.md) says what's different. The newest one is [here](https://github.com/breaking-it-with-style/guidethreader).
 
 ## Who made this
 
-**A person did. Hi.** It's my project and my idea. I designed how it works, I decided what goes in and what gets thrown out, I played with it, and I said what was wrong until it was right. I'm not a programmer, but I've been in the tech industry for over a decade: repair shops, managed IT, and field work on servers and networks. I use AI to go faster, not to do my thinking for me.
+**I did, and I'm a person.** It's my project and my idea. I designed how it works, I decided what goes in and what gets thrown out, I played with it, and I said what was wrong until it was right. I'm not a programmer, but I've been in the tech industry for over a decade: repair shops, managed IT, and field work on servers and networks. I use AI to go faster, not to do my thinking for me.
 
 **AI wrote the code.** Pretty much all of it, with ChatGPT/Codex, Gemini and Claude. This page is AI assisted, but the words and opinions are mine. The manual and the feature list are mostly AI writing down what I told it, and they say so on top.
 
-**The cat is real.** His name is Jasper, and no string is safe from him. That's also the name of the app: it takes the threads that are already out there, everybody's guides, and runs them together into one line you can follow.
+**The cat is mine.** His name is Jasper and he goes after every string he sees. That's where the name comes from too: the app takes everybody's guides, like a bunch of threads, and makes one out of them that you can follow.
 
-If AI code isn't your thing, no hard feelings. Now you know before you clone it.
+If AI code isn't your thing, no hard feelings. Now you know before you download it.
 
 ## Read these guides first
 
@@ -51,46 +51,48 @@ If AI code isn't your thing, no hard feelings. Now you know before you clone it.
 
 They are the gold standard. Real people played those games, figured everything out and wrote it down for the rest of us. Nothing this app ever made comes close.
 
-How a guide is built in here was inspired by those two: in order, place by place, nothing left out. They're the reason I wanted more guides at their standard, for the games that don't have one. **They should never be replaced.** Not by this, not by any AI.
+How a guide is built in here was inspired by those two: in order, place by place, nothing left out. They're the reason I wanted more guides at their standard, for the games that don't have one. **They should never be replaced,** and that goes for this app and any other AI.
 
 So thank you, to everybody who writes over there. They have nothing to do with this project, I'm just a fan. And they're not the only ones: **[everybody whose work is in here, by name](THANKS.md)**.
 
 ## What the AI is, and what it isn't
 
-- **It's no replacement for a real author.** Not even close. A person plays the game, gets lost, finds the thing and writes it down. The AI only knows what those people wrote.
+- **It can't replace a real author.** A person plays the game, gets lost, finds the thing and writes it down. The AI only knows what those people wrote.
 - **It never played your game.** It's told not to act like it did.
-- **It's not supposed to copy anybody.** It's told to take the facts, use its own words, and link every site it looked at. It's an AI, so it can still get that wrong. If you see something that's too close to yours, [tell me](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) and it comes out.
-- **I worked on how it reads** because I didn't want pages that sound like a robot filled in a form. That's so it's nice to read while you play. It's not there to pass as a person, and a page made with this should never be handed around as one somebody wrote.
-- **Visit the links.** Those people earn their clicks. This is supposed to save you homework, not take anything away from them.
+- **It shouldn't copy anybody.** It's told to take the facts, use its own words, and link every site it looked at. It's an AI, so it can still get that wrong. If you see something that's too close to yours, [tell me](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) and it comes out.
+- **I worked on how it reads** because I didn't want pages that sound like a robot filled in a form. It should be nice to read while you play. But an AI still wrote it, so please don't share a page from this and say a person did.
+- **Visit the links.** Those people earn their clicks. This is supposed to save you homework. I don't want to take visitors away from them.
 
 > [!IMPORTANT]
-> **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one there are no new guides, no chat and nobody to make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. You sign in with your own ChatGPT or Claude plan, and it eats a lot of that plan. [How to connect one](MANUAL.md#8-connect-your-ai), [what it costs](#three-builds-three-prices).
+> **It doesn't do much without an AI, and there's none in here. You bring your own.** Without one it can't write a guide, you can't chat with it, and it can't make a tracker for your game. All you'd have is the demo with its sample pages, and the trackers that are already made. Right now that's one: Spyro Reignited Trilogy. You sign in with your own ChatGPT or Claude plan, and it eats a lot of that plan. [How to connect one](MANUAL.md#8-connect-your-ai), [what it costs](#the-three-builds-and-what-they-cost).
 
 ## What the words mean
 
 | Word | What it is |
 |---|---|
-| **Save** | The file your game writes so you can continue later. Everything in here starts with that file. |
+| **Save** | The file your game writes so you can continue later. |
 | **Tracker** | A checklist that checks itself off. It reads your save and shows what you have, what you missed and where it is. Every game needs its own, because every game writes its save differently. |
 | **Guide** | The walkthrough. The AI doesn't make it up, it puts it together page by page out of what people wrote online and what your save says. |
 | **Companion** | The chat next to the guide. Ask it something, or tell it the page is wrong and it fixes the page. |
 | **Helper** | The part that finds your games and reads your saves. [Do I need to install it?](#do-i-need-to-install-the-helper) Probably not. |
+| **Your plan** | What you pay ChatGPT or Claude every month. The app uses that. |
+| **Token** | How AI companies count. It's a bit less than a word. More tokens means more of your plan is gone. |
 
 The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-words-mean).
 
 ## Try it
 
-**On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v1.0), extract it, double-click **Open the demo**. That's it. No server, no sign-up, nothing to install. The demo doesn't need an AI either, its pages are already written.
+**On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v1.0), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
 
 | Double-click | What you get |
 |---|---|
 | **Open the demo** | A made-up player and a sample guide. Never goes online. |
 | **Start** | Your own app, with your account, your games and your saves. Reads saves by itself, writes nothing until an AI is connected. |
-| **Connect ChatGPT** or **Connect Claude** | Hooks up your own plan, so it can write. Both work the same way: you sign in, and it uses your plan instead of API key tokens. You need one of them, not both. **No AI, no guides.** [Step by step](MANUAL.md#8-connect-your-ai) |
+| **Connect ChatGPT** or **Connect Claude** | Hooks up your own plan, so it can write. Both work the same way: you sign in, and it uses the plan you already pay for. You don't need an API key, that's the one where you pay for every token. Pick one, you don't need both. **No AI, no guides.** [Step by step](MANUAL.md#8-connect-your-ai) |
 
-**From the code:** get [Node 24](https://nodejs.org) and run `node app/demo.mjs` for the demo or `node app/my-pc.mjs` for your own.
+**On a Mac or Linux:** it works, but it takes a few more steps. [They're in the manual](MANUAL.md#windows-mac-or-linux-from-the-code).
 
-**The [manual](MANUAL.md)** walks you through everything, no experience needed. There's a prettier one in the download, `manual.html`.
+**The [manual](MANUAL.md)** walks you through everything, click by click. You don't have to know anything about computers. There's a prettier one in the download, `manual.html`.
 
 **What can it all do?** [Every feature](FEATURES.md): what it does, when it does it, and why it's there. For all three builds.
 
@@ -98,7 +100,7 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 
 ## You tell it what you want
 
-Start a guide, and the first thing you get is a chat, not a page. The Companion sets up the run with you, like a friend would:
+Start a guide, and the first thing you get is a chat, not a page. The Companion asks you a few things first:
 
 1. **You say what you're after**, in your own words. Just the story? Everything? Only the trophies? A challenge run?
 2. **It looks up what your game has** and asks about what matters: difficulty, DLC, collectibles, things you can miss for good.
@@ -113,13 +115,13 @@ It's told to keep to that for the whole game. Changed your mind? Just tell it, a
 
 ![How it works](pictures/how-it-works.svg)
 
-- **The app** runs on your PC. You create an account in it, and that's local: new computer, new account. Your saves and your guides stay on your PC too. When you add a game, it looks the game up online.
-- **The tracker** reads your save. No AI in that, no cost.
+- **The app** runs on your PC. You create an account in it, and that account is only on this PC. On a new computer you make a new one. Your saves and your guides stay on your PC too. When you add a game, it looks the game up online.
+- **The tracker** reads your save. There's no AI in that part, so it's free.
 - **Everything else** needs an AI: the guides, the chat, answers about your save. You bring your own.
 
 **I've only tested the writer with GPT and Claude directly.** Your mileage may vary with other apps. For what it's worth, I like how Claude writes best, but that's just me. There's a spot in the code to plug in something else.
 
-I ran mine on a server at home with Cloudflare in front. You don't need any of that.
+I ran mine on a second computer at home, so I could read it on my phone. You don't need any of that.
 
 ## What it can connect to
 
@@ -152,7 +154,7 @@ It only sends to your own server and it never changes a save. That's how you can
 
 ## What works
 
-**The trackers.** Point one at a save and it tells you what you're missing. That was the best part of the whole thing and it still is. The Spyro one in here has every gem in all three games, by location, not just a count.
+**The trackers.** Point one at a save and it tells you what you're missing. That was the best part of the whole thing and it still is. The Spyro one in here has every gem in all three games, and it tells you where each one is.
 
 ![The tracker page](pictures/tracker.jpg)
 
@@ -168,35 +170,35 @@ It only reads, it never touches your save.
 
 **It can't tell who's wrong.** It only knows what people published. If two guides disagree it has no way to know which one is right, because it never played the game. So sometimes it just gave you bad info, and it sounded just as sure as when it was right. One site had an item at the wrong end of a map, so we did too. I made it check two sites for everything, but sites copy each other, so two can agree and both be wrong.
 
-**It knows what's there, not how to get there.** It reads text. It never saw the place. You get "there's a chest in the courtyard" when what you need is which way to turn when you walk in.
+**It's bad at directions.** It reads text, it never saw the place. It tells you there's a chest in the courtyard, and you still have to find it yourself.
 
-**It eats tokens. A LOT of tokens.** The best pages came from having it look at videos, write, and then have two more AI passes check it. One of those pages took 13 million tokens to read everything, over 593 rounds. For one page. Most of that is it re-reading the same stuff over and over. No normal plan survives a whole game of that.
+**It eats tokens. A LOT of tokens.** The best pages came from having it look at videos, write the page, and then check it two more times. One of those pages took 13 million tokens. Most of that is the AI reading the same stuff over and over. If you did a whole game like that, your plan would be empty long before you're done.
 
-**It loses the plot in long games.** It doesn't really have a memory, it has whatever you hand it again. A few chapters in, stuff starts slipping, and you don't notice because it still reads fine.
+**It forgets stuff in long games.** An AI doesn't really have a memory, you have to tell it everything again. A few chapters in it starts getting things wrong, and it's hard to notice because it still sounds right.
 
-**The "Build tracker" button didn't do the job.** The app was supposed to make a tracker for any game by itself. What came out was too thin to use, so it's turned off in here. The dumb part is that Codex, Claude and even Google AI Studio all made good trackers when I just sat them down with a save and went back and forth. Making trackers isn't the problem. Doing it with one button is.
+**The "Build tracker" button didn't do the job.** The app was supposed to make a tracker for any game by itself. Those trackers were missing too much, so the button is turned off in here. The dumb part is that Codex, Claude and even Google AI Studio all made good ones when I gave them a save and told them what was wrong until it was right. So an AI can do it, it just needs a person helping.
 
-**Fixing it made it worse.** Every time a page was off, a new rule went in. After a while the rules were fighting each other and the pages read like a form.
+**Fixing it made it worse.** Every time a page was off, a new rule went in. After a while the rules didn't fit together anymore and the pages sounded like a robot.
 
 **The interactive guide got all the love.** There are three modes. Interactive is the one with almost all the features. The other two are pretty bare.
 
 **It's always a bit behind.** Saves only change when the game saves. If you die and reload the same save, some games give it no way to tell.
 
-**The tests don't tell you if a guide is right.** There's over 300 of them and they pass. They passed when the guides were wrong too. And an AI wrote them, so that's the AI grading its own homework. They check that the app works, not that the chest is where it says. The only real test is somebody playing with it.
+**The tests don't tell you if a guide is right.** There's over 300 of them and they pass. They passed when the guides were wrong too. And an AI wrote them, so that's the AI grading its own homework. They only check that the app works. If a chest is really where the guide says, you only find out by playing.
 
-**The code is a pile.** Around 31,000 lines, a good part of that is tests, built in layers on top of older layers. It was made for two people and one home server.
+**The code is a mess.** It's around 31,000 lines, a good part of that is tests, and a lot of new stuff got built on top of old stuff. It was only made for two people.
 
-## Three builds, three prices
+## The three builds and what they cost
 
-I built the guide part three times, each time on a different idea. They're three completely different builds, so you get three downloads. **What you're looking at is the first one.**
+I built the guide part three times, each time on a different idea. They work so differently that each one is its own download. **What you're looking at is the first one.**
 
 | Build | What it's like | What it cost me |
 |---|---|---|
-| **1. Whole pages** (this one) | The AI reads your whole save and writes a full page for where you are. Accurate. Also really expensive. | About $4.80 a page. Up to $8, and then it had read around 760,000 tokens for that one page. |
-| **2. [Step list](https://github.com/breaking-it-with-style/guidethreader/tree/step-list)** | No pages. A list of steps that grows ahead of you, with a box on each one. Lightest, but always something breaking. | About $1.50 an hour |
-| **3. [Written ahead](https://github.com/breaking-it-with-style/guidethreader)** | The AI does the whole game before you play: looks things up, looks at videos, writes, and gets checked by two more AI passes. Reads the best of the three. | About $28 to $39 a page, once. Reading it is free. |
+| **1. Whole pages** (this one) | The AI reads your whole save and writes a full page for where you are. It was right a lot, but really expensive. | About $4.80 a page. Up to $8, and then it had read around 760,000 tokens for that one page. |
+| **2. [Step list](https://github.com/breaking-it-with-style/guidethreader/tree/step-list)** | No pages. A list of steps that grows ahead of you, with a box on each one. The cheapest one, but something was always breaking. | About $1.50 an hour |
+| **3. [Written ahead](https://github.com/breaking-it-with-style/guidethreader)** | The AI does the whole game before you play: looks things up, looks at videos, writes it, and checks it two more times. This one is the nicest to read. | About $28 to $39 a page, once. Reading it is free. |
 
-All of that is from how I play, at API prices. I used normal plans, so nobody sent me that bill. Yours could be way cheaper, or if you're hardcore, way more. [More on all three](THE-THREE-BUILDS.md).
+**You don't get a bill for that.** I didn't either, it came out of my normal plan. That's what it would've cost if I had paid for every token. Yours could be way cheaper, or if you're hardcore, way more. [More on all three](THE-THREE-BUILDS.md).
 
 ![Whole pages](pictures/whole-pages.jpg)
 
@@ -204,26 +206,26 @@ All of that is from how I play, at API prices. I used normal plans, so nobody se
 
 **The big one: can it run without an AI?** Or at least without one while you play?
 
-An AI is still needed to put the guide together, and to patch small issues in it. That's what the Companion is for. But everything in between is just code: reading your save, checking the boxes, turning the page, telling you what you missed. So if a guide is written once and checked by a person who played it, everybody after that could use it with no AI on their PC. No subscription, no API key.
+An AI is still needed to put the guide together, and to patch small issues in it. That's what the Companion is for. The rest already works without one: reading your save, checking the boxes, turning the page, telling you what you missed. So if a guide is written once, and a person who played the game checked it, everybody after that could use it for free, without an AI.
 
-The plumbing for that is in the [newest build](https://github.com/breaking-it-with-style/guidethreader): there, a finished guide reads from start to end without any AI. What's missing is guides that are good enough, for games that don't have a good one yet.
+The [newest build](https://github.com/breaking-it-with-style/guidethreader) can already do that, you can read a finished guide there from start to end without any AI. We just don't have good enough guides for it yet.
 
-**And it doesn't have to be an AI's guide.** The file doesn't care who wrote it. If you write guides yourself, yours could go in there with your name on it, and it would follow the player's save. Yours, from you. Nobody else gets to put it in.
+**A person can write that guide too.** If you write guides yourself, yours could go in here with your name on it, and it would go along with the player's save. Only you get to put yours in, nobody else can do that for you.
 
 That would be an essential companion for people who love guides.
 
-**Does it have to write at all?** Right now it writes the pages. It could also link you to the best part of somebody's guide, have you follow that to a point, and bring you back for the next one. Then the people who wrote it get the visit, and nothing gets rewritten. I'd love to see that one.
+**Does it have to write at all?** Right now it writes the pages. It could also link you to the best part of somebody's guide, have you follow that to a point, and bring you back for the next one. Then the people who wrote it get the visit, and the AI doesn't have to rewrite anything. I'd love to see that one.
 
 **The rest:**
 
-1. How do you know which source is right without playing the game? The best answer we found was the game's own files. They don't lie. But that's work for every single game.
+1. How do you know which source is right without playing the game? The best thing we found was looking in the game's own files, those are always right. But that's a lot of work for every single game.
 2. How do you get "turn left at the fountain" without watching hours of video for it?
 3. How do you do any of that for a price a normal person would pay?
 4. Can the tracker button really work, for any game?
 
 If you just want the good part, take the tracker and leave the guide.
 
-New features are welcome too, not just fixes.
+Got an idea for something new? That's welcome too.
 
 ## Made a tracker? Send it in
 
@@ -239,7 +241,7 @@ Don't know what a pull request is? [Drag the files in here](https://github.com/b
 
 - **An AI.** You bring your own. The piece that signs you in with ChatGPT is OpenAI's, and I can't put it in here. **Connect ChatGPT** gets it from them.
 - **Trackers for other games,** anybody's saves, and the private notes.
-- **My server setup.** The code that ran there is in here (`app/own-server.mjs`), the machine around it isn't.
+- **My server setup.** The code that ran on it is in here (`app/own-server.mjs`), but how I set up that computer isn't.
 
 ## Where things are
 
@@ -251,7 +253,7 @@ Don't know what a pull request is? [Drag the files in here](https://github.com/b
 | `trackers/` | One folder per game. Drop new ones in here. |
 | `samples/` | The sample pages in the demo |
 | `app/` | The app: guides, trackers, the chat |
-| `page/`, `base/` | What it stands on: the page itself, logins, limits, database |
+| `page/`, `base/` | The parts underneath: the page itself, logins, limits, database |
 | `pictures/` | What you see on this page, and Jasper |
 | `tests/` | What checks that nothing broke |
 | `tools/` | Small tools: try out a tracker, make the manual, make the Windows zip |
@@ -265,7 +267,7 @@ Every single file, with a line on what it does: [FILES.md](FILES.md).
 
 | | |
 |---|---|
-| **Language** | JavaScript. Plain modules (`.mjs`), no TypeScript, no build step. What you read is what runs. |
+| **Language** | JavaScript, in plain modules (`.mjs`). There's no TypeScript and nothing to build first. |
 | **Runs on** | [Node 24](https://nodejs.org) or newer |
 | **Packages** | None. There's no `npm install`. Everything comes with Node. |
 | **Database** | SQLite, the one inside Node (`node:sqlite`). One file on your PC. |
