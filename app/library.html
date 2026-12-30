@@ -1,0 +1,598 @@
+<!-- The app's page: all its screens, and the Help page. -->
+<section id="adventure-guide" aria-label="Adventure guide" data-screen="home">
+  <nav id="adventure-nav" aria-label="Main navigation">
+    <strong class="adventure-brand">GuideThreader</strong>
+    <button id="screen-home" type="button" data-icon="⌂" aria-current="page">Home</button>
+    <button id="screen-library" type="button" data-icon="▦">Library</button>
+    <button id="screen-guide" type="button" data-icon="▤" disabled>Guide</button>
+    <button id="screen-tracker" type="button" data-icon="▥" disabled>Tracker</button>
+    <button id="screen-settings" type="button" data-icon="⚙">Settings</button>
+    <button id="screen-help" type="button" data-icon="?">Help</button>
+  </nav>
+  <section id="help-screen" aria-labelledby="help-title">
+    <h2 id="help-title">Help</h2>
+    <section aria-labelledby="help-start-title">
+      <h3 id="help-start-title">Starting a game</h3>
+      <ol>
+        <li><strong>Make a game save first, any save.</strong> The app reads it to follow your progress.</li>
+        <li>Open <strong>Library</strong> and choose <strong>Add a game</strong>. Pick the game from the ones on your PC, or type its name, then answer a few questions.</li>
+        <li>If there's a tracker for that game, it starts by itself. If there isn't one, the guide goes by what you tell it.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="help-nav-title">
+      <h3 id="help-nav-title">The top bar</h3>
+      <dl>
+        <dt>Home</dt><dd>The adventure you have open: its art, story progress, chapters and tracker news.</dd>
+        <dt>Library</dt><dd>All your games. Click one to switch to it. <strong>Add a game</strong> starts a new guide.</dd>
+        <dt>Guide</dt><dd>The walkthrough and the companion chat for the open adventure.</dd>
+        <dt>Tracker</dt><dd>What the app has read from your save: progress, collectibles and checklists.</dd>
+        <dt>Settings</dt><dd>The ChatGPT connection, the game helper, how answers are made, and which player you are.</dd>
+        <dt>Help</dt><dd>This page.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="help-home-title">
+      <h3 id="help-home-title">Home</h3>
+      <dl>
+        <dt>Continue adventure</dt><dd>Opens the guide where you left off.</dd>
+        <dt>Open guide</dt><dd>Opens the guide without moving you on.</dd>
+        <dt>‹ ›</dt><dd>Scroll through the story chapters.</dd>
+        <dt>Manage adventure</dt><dd>
+          <strong>Import or resume from a file</strong>: bring in notes or a save export from elsewhere.<br>
+          <strong>Pin adventure</strong>: keep it at the top of your library.<br>
+          <strong>Start another run…</strong>: play the same game again with its own name, guide and progress. This run stays as it is.<br>
+          <strong>Rename…</strong>: give this run another name.<br>
+          <strong>Start over…</strong>: reset this adventure's progress and keep the guide.<br>
+          <strong>Delete guide…</strong>: remove this adventure. The game's tracker is kept, so adding the game again picks it up.</dd>
+        <dt>Guide coverage</dt><dd>How much of the game the guide has researched so far.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="help-guide-title">
+      <h3 id="help-guide-title">Guide</h3>
+      <dl>
+        <dt>Complete / Interactive walkthrough / Free play &amp; audit</dt><dd>How the guide helps: the full walkthrough, one step at a time as you play, or a check of what you've missed.</dd>
+        <dt>Guide / Companion</dt><dd>Switch between the written walkthrough and the chat.</dd>
+        <dt>Collapse companion</dt><dd>Hide the chat to give the walkthrough more room.</dd>
+        <dt>Game reference</dt><dd>Look up items, places and other game facts.</dd>
+        <dt>Chat</dt><dd>Say what’s wrong or unclear on the page you’re on, or ask about the game. The companion fixes the page and keeps to your corrections from then on.</dd>
+        <dt>Stop request</dt><dd>Stops an answer that's still being worked on.</dd>
+        <dt>Guide tools</dt><dd>Answer speed, background preparation and what the companion remembers.</dd>
+        <dt>Checklists</dt><dd>Every collectible and side activity, ticked off from your save.</dd>
+        <dt>Guide customizations</dt><dd>Tell the guide how you like your answers.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="help-side-title">
+      <h3 id="help-side-title">The side bar</h3>
+      <dl>
+        <dt>Overview</dt><dd>Back to Home.</dd>
+        <dt>Walkthrough</dt><dd>The next steps in the guide.</dd>
+        <dt>Progress audit</dt><dd>What you've done and what you've missed so far.</dd>
+        <dt>Tracker</dt><dd>The tracker page.</dd>
+        <dt>Adventure memory</dt><dd>What the guide remembers about this playthrough. You can correct it.</dd>
+      </dl>
+    </section>
+  </section>
+  <section id="settings-screen" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <section aria-labelledby="settings-connection-title">
+      <h3 id="settings-connection-title">ChatGPT connection</h3>
+      <div id="settings-connection"></div>
+    </section>
+    <section aria-labelledby="settings-device-title">
+      <h3 id="settings-device-title">Game helper</h3>
+      <p id="settings-device" role="status">Checking for the game helper on this PC…</p>
+      <ol id="settings-device-steps" hidden>
+        <li><a href="/guide-pairing/Guide-Game-Helper-Windows.zip" download>Download the game helper</a> and extract the ZIP.</li>
+        <li>Open the extracted folder and run <strong>Install Game Helper.cmd</strong>. It starts now, and with Windows from then on.</li>
+        <li>Come back to this page. If the browser asks to let this site use apps on your device, allow it.</li>
+      </ol>
+    </section>
+    <section id="settings-work" aria-labelledby="settings-work-title" hidden>
+      <h3 id="settings-work-title">This adventure's guide and tracker</h3>
+      <div id="settings-work-guide" class="guide-notice" role="status"></div>
+      <div id="settings-work-tracker" class="guide-notice" role="status"></div>
+    </section>
+    <section aria-labelledby="settings-answers-title">
+      <h3 id="settings-answers-title">Answers</h3>
+      <div id="settings-answers"></div>
+    </section>
+    <section aria-labelledby="settings-presentation-title" id="settings-presentation">
+      <h3 id="settings-presentation-title">Appearance and sound</h3>
+      <label><input id="ui-sound" type="checkbox" disabled> Play interface sounds</label>
+      <label>Sound effects volume <input id="ui-volume" type="range" min="0" max="100" step="5" value="35" disabled> <output id="ui-volume-readout" for="ui-volume">35%</output></label>
+      <label><input id="ui-reduced-motion" type="checkbox" disabled> Reduce interface motion</label>
+    </section>
+    <section aria-labelledby="settings-player-title">
+      <h3 id="settings-player-title">Player</h3>
+      <p id="settings-profile"></p>
+      <div id="settings-player"></div>
+    </section>
+  </section>
+  <nav id="adventure-rail" aria-label="Current adventure" hidden>
+    <strong id="rail-adventure"></strong>
+    <button type="button" id="rail-overview" data-icon="◇">Overview</button>
+    <button type="button" id="rail-objectives" data-icon="➜">Walkthrough</button>
+    <button type="button" id="rail-audit" data-icon="✓">Progress audit</button>
+    <button type="button" id="rail-tracker" data-icon="▥">Tracker</button>
+    <button type="button" id="rail-memory" data-icon="✎">Adventure memory</button>
+  </nav>
+  <aside id="adventure-sidebar">
+    <h2>Your library</h2>
+    <p id="library-profile"></p>
+    <label>Find a guide <input id="library-filter" type="search"></label>
+    <label>Show <select id="library-view"><option value="all">All games</option><option value="pinned">Pinned</option><option value="recent">Recent</option></select></label>
+    <nav id="library-games" aria-label="Saved adventures"></nav>
+    <div id="featured-guides"></div>
+  </aside>
+  <details id="new-adventure">
+    <summary>Add a game</summary>
+    <div id="add-game">
+      <section id="add-step-game" class="add-step" aria-labelledby="add-game-title">
+        <h3 id="add-game-title">What are you playing?</h3>
+        <aside class="guide-notice save-first" aria-label="Before you add a game">
+          <strong>Make a game save first. Any save.</strong>
+          <p>Start the game and save once before you add it here. The app reads your save to track your progress.</p>
+          <p>The first time a game is added, its tracker is built and tested with a 100% save found online. When it's done, Home asks you to delete that first guide and add the game again, so the new guide is set to <em>your</em> game. The tracker is kept.</p>
+        </aside>
+        <p id="add-device-status" role="status"></p>
+        <div id="add-installed" class="add-games"></div>
+        <details id="add-collection" class="add-collection" hidden>
+          <summary>Game not listed? It may be inside a collection</summary>
+          <p>Some installs hold several games. Pick the install, then your game's program (its .exe).</p>
+          <label>Install <select id="add-collection-app"><option value="">Choose one</option></select></label>
+          <p id="add-collection-status" role="status"></p>
+          <div id="add-collection-files" class="add-collection-files"></div>
+          <form id="add-collection-name" class="add-search" hidden>
+            <label>Game name <input name="title" required maxlength="120" autocomplete="off" placeholder="As the game calls itself"></label>
+            <button>Continue</button>
+          </form>
+        </details>
+        <details id="add-other" class="add-collection" hidden>
+          <summary>Game not listed at all? Pick its program</summary>
+          <p>For a game no launcher lists: pick it from the programs installed on this PC, or find its program (.exe) yourself, for example an unzipped game.</p>
+          <label>Installed program <select id="add-other-program"><option value="">Choose one</option></select></label>
+          <p><button type="button" id="add-other-browse" hidden>Find the game's program…</button></p>
+          <form id="add-other-name" class="add-search" hidden>
+            <label>Game name <input name="title" required maxlength="120" autocomplete="off" placeholder="As the game calls itself"></label>
+            <button>Continue</button>
+          </form>
+        </details>
+        <form id="add-search" class="add-search">
+          <label>Or type a game <input name="title" required maxlength="120" autocomplete="off" placeholder="Game name"></label>
+          <button>Search</button>
+        </form>
+        <p id="add-search-status" role="status"></p>
+        <div id="add-search-results" class="add-games"></div>
+        <label id="starter-edition-label" hidden>Ready-made guide <select id="starter-edition"><option value="">Choose one</option></select></label>
+      </section>
+      <section id="add-step-style" class="add-step" aria-labelledby="add-style-title" hidden>
+        <h3 id="add-style-title">How do you want the guide?</h3>
+        <div class="add-choices">
+          <button type="button" data-mode="complete"><strong>Full walkthrough</strong><small>Everything in order, step by step</small></button>
+          <button type="button" data-mode="interactive"><strong>Help as I play</strong><small>Short steps, and answers when I ask</small></button>
+          <button type="button" data-mode="audit"><strong>Progress and builds</strong><small>What I've done, what's left, what to build</small></button>
+        </div>
+      </section>
+      <section id="add-step-tracker" class="add-step" aria-labelledby="add-tracker-title" hidden>
+        <h3 id="add-tracker-title">Build a save tracker for this game?</h3>
+        <p>The tracker reads your saves to follow your progress. Choose No for a game you only want the walkthrough for, or one you play on an emulator. You can still build one later on the Tracker page.</p>
+        <div class="add-choices">
+          <button type="button" data-tracker="yes"><strong>Yes, build a tracker</strong><small>The app finds where the game saves</small></button>
+          <button type="button" data-tracker="no"><strong>No tracker</strong><small>Walkthrough and answers only</small></button>
+        </div>
+        <p id="add-tracker-folder-line" hidden><button type="button" id="add-tracker-folder">Show where it saves (optional)</button> <span id="add-tracker-folder-status" role="status"></span></p>
+      </section>
+      <section id="add-step-where" class="add-step" aria-labelledby="add-where-title" hidden>
+        <h3 id="add-where-title">Where are you in the game?</h3>
+        <div class="add-choices">
+          <button type="button" data-start="fresh"><strong>Just starting</strong><small>The guide begins at the start</small></button>
+          <button type="button" data-start="playing"><strong>Already playing</strong><small>Tell it where you are</small></button>
+        </div>
+        <form id="add-where" class="add-search" hidden>
+          <label>Where are you now? <input name="region" required maxlength="200" placeholder="Area, chapter or quest"></label>
+          <button>Continue</button>
+        </form>
+      </section>
+      <section id="add-step-difficulty" class="add-step" aria-labelledby="add-difficulty-title" hidden>
+        <h3 id="add-difficulty-title">Which difficulty?</h3>
+        <form id="add-difficulty" class="add-search">
+          <label>Difficulty <input name="difficulty" maxlength="80" placeholder="As the game calls it"></label>
+          <button class="primary-action">Make my guide</button>
+          <button type="button" id="add-difficulty-skip">Not sure yet</button>
+        </form>
+      </section>
+      <footer class="add-footer">
+        <button type="button" id="add-back" hidden>Back</button>
+        <span id="add-summary"></span>
+      </footer>
+    </div>
+  </details>
+  <div id="adventure-welcome" hidden>
+    <h2>Choose an adventure</h2>
+    <p>Choose your game and starting area to create a guide for the way you play.</p>
+    <button class="primary-action" id="welcome-add-game" type="button">Add a game</button>
+    <div id="welcome-guide"></div>
+  </div>
+  <div id="adventure-current" hidden>
+    <header class="adventure-header">
+      <img id="adventure-art" alt="" hidden>
+      <div class="adventure-banner">
+        <div class="adventure-lead">
+          <p id="adventure-identity"></p>
+          <strong id="adventure-game" hidden></strong>
+          <h2 id="adventure-title"></h2>
+          <p id="guide-status" hidden></p>
+          <div class="adventure-actions">
+            <button id="continue-adventure" type="button" class="hero-action">Continue adventure</button>
+            <button id="open-guide" type="button" hidden>Open guide</button>
+          </div>
+          <aside id="tracker-notice" class="guide-notice" role="status" hidden></aside>
+          <p id="art-credit" hidden>Original atmosphere illustration</p>
+        </div>
+        <section id="home-recommendations" aria-labelledby="recommendations-title" hidden>
+          <h3 id="recommendations-title">Guide recommendations</h3>
+          <div id="recommendation-entries"></div>
+        </section>
+      </div>
+      <section class="adventure-overview" aria-label="Adventure progress">
+        <div class="overview-status">
+          <div id="completion-ring" aria-hidden="true"><strong id="completion-percentage"></strong></div>
+          <div>
+            <small class="story-label">Story progress</small>
+            <strong id="adventure-location"></strong>
+            <p id="guide-progress"></p>
+            <progress id="adventure-progress" class="visually-hidden" aria-label="Reviewed objectives completed" max="1" value="0"></progress>
+          </div>
+        </div>
+        <div class="story-timeline" aria-label="Story route">
+          <button id="timeline-left" type="button" aria-label="Earlier chapters">‹</button>
+          <ol id="adventure-timeline" aria-label="Reviewed route chapters"></ol>
+          <button id="timeline-right" type="button" aria-label="Later chapters">›</button>
+        </div>
+        <div id="adventure-counts"></div>
+        <div class="adventure-tools">
+          <button id="customizations-open" type="button" hidden>Guide customizations</button>
+          <details id="adventure-manage"><summary>Manage adventure</summary>
+            <button id="adventure-import-file" type="button">Import or resume from a file</button>
+            <button id="pin-adventure" type="button" aria-pressed="false">Pin adventure</button>
+            <button id="adventure-run-new" type="button">Start another run…</button>
+            <button id="adventure-run-rename" type="button">Rename…</button>
+            <button id="adventure-manage-restart" type="button">Start over…</button>
+            <button id="adventure-manage-delete" type="button">Delete guide…</button>
+          </details>
+          <details><summary>Guide coverage</summary><p id="adventure-coverage"></p></details>
+        </div>
+      </section>
+    </header>
+    <dialog id="adventure-confirm" aria-labelledby="adventure-confirm-title" aria-describedby="adventure-confirm-loss adventure-confirm-kept">
+      <form id="adventure-confirm-form">
+        <h3 id="adventure-confirm-title"></h3>
+        <p id="adventure-confirm-loss"></p>
+        <p id="adventure-confirm-kept"></p>
+        <label hidden>Starting area <input name="startingArea" maxlength="200"></label>
+        <p id="adventure-confirm-status" role="status"></p>
+        <div class="lifecycle-actions">
+          <button id="adventure-confirm-cancel" type="button">Cancel</button>
+          <button id="adventure-confirm-apply" type="submit"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="run-dialog" aria-labelledby="run-title" aria-describedby="run-note">
+      <form id="run-form">
+        <h3 id="run-title"></h3>
+        <p id="run-note"></p>
+        <label>Name <input name="name" maxlength="200" required autocomplete="off"></label>
+        <label>Difficulty <input name="difficulty" maxlength="200" autocomplete="off"></label>
+        <label>Where are you in it? <input name="region" maxlength="200" placeholder="Start of the game" autocomplete="off"></label>
+        <p id="run-status" role="status"></p>
+        <div class="lifecycle-actions">
+          <button id="run-cancel" type="button">Cancel</button>
+          <button id="run-apply" type="submit"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="checklist-dialog" aria-labelledby="checklist-title">
+      <form method="dialog"><button aria-label="Close checklists">Close</button></form>
+      <h3 id="checklist-title">Checklists</h3>
+      <p id="checklist-status" role="status"></p>
+      <details id="checklist-research-panel">
+        <summary>Check against guides</summary>
+        <p>Searches public guides for one area with your ChatGPT plan and points out where they disagree with each other or with these lists. For a game without a tracker, it builds the lists from the guides.</p>
+        <form id="checklist-research" class="adventure-fields">
+          <label>Area <input name="area" maxlength="120" required placeholder="A world, region or level"></label>
+          <label>What to look for <input name="categories" maxlength="400" placeholder="For example: treasures, medals (blank: this area's lists)"></label>
+          <button>Check guides</button>
+        </form>
+        <p id="checklist-research-status" role="status"></p>
+        <ul id="checklist-research-results"></ul>
+      </details>
+      <nav id="checklist-lists" aria-label="Lists"></nav>
+      <label id="checklist-area-label" hidden>Area <select id="checklist-area"></select></label>
+      <label id="checklist-hide-label" hidden><input id="checklist-hide-done" type="checkbox"> Hide finished</label>
+      <ul id="checklist-checks"></ul>
+      <ul id="checklist-items"></ul>
+    </dialog>
+    <section id="tracker-screen" aria-labelledby="tracker-title">
+      <header class="tracker-heading">
+        <h2 id="tracker-title">Tracker</h2>
+        <p id="tracker-verified" class="tracker-verified" hidden></p>
+        <p id="tracker-status" role="status"></p>
+        <p class="tracker-bar"><progress id="tracker-progress" max="100" value="0" aria-label="Tracker built" hidden></progress> <span id="tracker-percent"></span></p>
+        <h3 id="tracker-systems-label" hidden>What it follows</h3>
+        <ul id="tracker-systems" aria-labelledby="tracker-systems-label"></ul>
+        <div class="tracker-actions">
+          <button id="tracker-retry" type="button">Retry tracker</button>
+          <button id="tracker-recheck" type="button" hidden>Re-check all parts</button>
+        <button id="tracker-delete" type="button" hidden>Delete tracker</button>
+<button id="tracker-full-save" type="button" title="Downloaded a 100% save yourself? Add the save file, or a ZIP of it, and the tracker is built and checked on it. Unpack a .7z or .rar first.">I have a 100% save</button>
+<input id="tracker-full-save-file" type="file" multiple hidden>
+<button id="tracker-save-folder" type="button" hidden title="Point the tracker to the folder where this game keeps its saves: save in the game and press I just saved, or find the folder.">Show save folder</button>
+          <span id="tracker-action-note" role="status"></span>
+        </div>
+      </header>
+      <section aria-labelledby="tracker-lists-title">
+        <h3 id="tracker-lists-title">Lists</h3>
+        <p id="tracker-lists-empty">No lists yet.</p>
+        <div id="tracker-lists"></div>
+        <button id="tracker-checklists" type="button">Open checklists</button>
+      </section>
+      <section aria-labelledby="tracker-state-title">
+        <h3 id="tracker-state-title">From your save</h3>
+        <p id="tracker-read"></p>
+        <p id="tracker-state-empty">Nothing read from a save yet.</p>
+        <div id="tracker-state"></div>
+      </section>
+    </section>
+    <section id="library-carousel" aria-label="Switch adventure" hidden>
+      <h3>Game library</h3>
+      <div class="library-reel">
+        <button id="library-left" type="button" aria-label="Previous games">‹</button>
+        <div id="library-cards"></div>
+        <button id="library-right" type="button" aria-label="More games">›</button>
+      </div>
+    </section>
+    <div id="guide-workspace">
+    <header class="workspace-heading">
+      <div><h2 id="workspace-title"></h2><p id="workspace-progress"></p></div>
+      <div class="workspace-links">
+        <button id="workspace-customizations" type="button" aria-haspopup="dialog">Game options</button>
+      </div>
+    </header>
+    <div class="guide-toolbar">
+    <nav id="guide-modes" aria-label="Guide modes">
+      <button type="button" data-mode="complete" aria-label="Complete walkthrough">Complete<span class="mode-detail"> walkthrough</span></button>
+      <button type="button" data-mode="interactive" aria-label="Interactive walkthrough">Interactive<span class="mode-detail"> walkthrough</span></button>
+      <button type="button" data-mode="audit">Free play &amp; audit</button>
+    </nav>
+    <div class="workspace-controls">
+      <button id="guide-tab" type="button" aria-pressed="true">Guide</button>
+      <button id="companion-tab" type="button" aria-pressed="false">Companion</button>
+      <button id="game-reference-open" type="button" aria-expanded="false" aria-controls="game-reference">Game reference</button>
+    </div>
+    </div>
+    <details id="checkpoint-panel" open hidden>
+      <summary>Next checkpoint</summary>
+      <div id="checkpoint-plan"></div>
+      <details id="checkpoint-observations">
+        <summary>Report a current observation</summary>
+        <form id="checkpoint-observe" class="adventure-inline">
+          <label>Observation <select name="field" required></select></label>
+          <label id="observation-number">Current value <input type="number" name="number" min="0" step="1"></label>
+          <label id="observation-choice" hidden>Observed state <select name="choice"></select></label>
+          <button>Save observation</button>
+        </form>
+      </details>
+    </details>
+    <details id="customizations-panel">
+      <summary>Guide customizations</summary>
+      <form id="guide-settings" class="adventure-inline">
+        <label>Completion goal <select name="policy"><option value="flexible">Flexible completion</option><option value="exhaustive">Track full completion</option><option value="story">Follow the main story</option></select></label>
+        <label>Routing priority <select name="routing"><option value="balanced">Normal guide order</option><option value="local">Group nearby objectives</option><option value="unlocks">Prioritize new unlocks</option></select></label>
+        <button>Save guide settings</button>
+        <button id="recalibrate" type="button">Calibrate this guide</button>
+      </form>
+      <form id="checkpoint-settings" class="adventure-inline checkpoint-settings">
+        <label>Checkpoint style <select name="style">
+          <option value="continuous">Continuous walkthrough</option><option value="level">Short level milestones</option>
+          <option value="objective">By objective</option><option value="story">By story beat</option><option value="area">By area or dungeon</option>
+        </select></label>
+        <label>Personal level target (optional) <input name="target" type="number" min="1" step="1"></label>
+        <label><input name="prepareFirst" type="checkbox"> Show preparation first</label>
+        <button>Save checkpoint settings</button>
+      </form>
+      <div class="instruction-layout">
+        <div>
+          <h3>Effective in this guide</h3>
+          <label><input id="instruction-use-defaults" type="checkbox"> Use my personal defaults here</label>
+          <div id="instruction-effective"></div>
+          <h3>Personal defaults</h3>
+          <div id="instruction-personal"></div>
+        </div>
+        <div>
+          <form id="instruction-edit" class="adventure-fields">
+            <h3 id="instruction-form-title" class="adventure-wide">Add an instruction</h3>
+            <label>Save to <select name="scope"><option value="guide">This guide</option><option value="personal">Personal defaults</option></select></label>
+            <label>Name <input name="title" maxlength="160" required></label>
+            <label class="adventure-wide">Standing instruction <textarea name="instruction" required rows="3"></textarea></label>
+            <label>When it applies <select name="occasion"><option value="throughout">Throughout the guide</option><option value="departure">Before leaving an area</option></select></label>
+            <label>Area (optional) <input name="area" maxlength="180" placeholder="Any area"></label>
+            <label>Include as <select name="purpose"><option>guidance</option><option>recommendation</option><option>personal goal</option></select></label>
+            <label>Research subject (optional) <input name="topic" maxlength="160" placeholder="e.g. recommended level"></label>
+            <button class="primary-action">Save instruction</button>
+            <button id="instruction-reset" type="button" hidden>Cancel edit</button>
+          </form>
+        </div>
+      </div>
+      <details>
+        <summary>Instruction history</summary>
+        <div id="instruction-history"></div>
+      </details>
+    </details>
+    <div id="guide-chapters"></div>
+    <dialog id="guide-route-dialog" aria-label="Enlarged route schematic">
+      <form method="dialog"><button>Close route</button></form>
+      <div id="guide-route-dialog-content"></div>
+    </dialog>
+    <div class="adventure-content">
+    <div id="guide-reader" tabindex="0" role="region" aria-label="Guide document">
+    <details id="inline-route-map" hidden>
+      <summary>Route overview</summary>
+      <figure id="inline-route-content"></figure>
+    </details>
+    <details id="run-settings" class="run-settings" hidden>
+      <summary>Run settings</summary>
+      <div id="run-settings-text"></div>
+      <p class="run-settings-note">Set with the guide in the chat. To change anything, just tell it.</p>
+    </details>
+    <p id="run-setup-note" class="run-settings" hidden>Setting up this run in the chat. The guide starts here once you confirm your run settings.</p>
+    <nav id="saved-sections" aria-label="Saved guide sections"></nav>
+    <div id="saved-section" hidden></div>
+    <section class="walkthrough-panel" aria-labelledby="walkthrough-title">
+      <h3 id="walkthrough-title">Walkthrough</h3>
+      <p id="guide-reader-build" role="status" hidden></p>
+      <p id="guide-research-progress" role="status"></p>
+      <button id="guide-stop-research" type="button" hidden>Stop research</button>
+      <form id="guide-location" class="adventure-inline" hidden>
+        <label>Current area <input name="region" maxlength="200" required></label>
+        <button>Set location</button>
+        <small id="guide-location-status" role="status"></small>
+      </form>
+      <button id="guide-import-file" type="button" hidden>Import or resume from a file</button>
+      <form id="guide-audit-report" class="guide-audit-report" hidden>
+        <label>What changed in your game? <input name="report" placeholder="I found the blue chest" maxlength="500" required></label>
+        <button type="submit">Find checklist entry</button>
+        <div id="guide-audit-result" role="status"></div>
+      </form>
+      <details id="reader-route-details" open>
+        <summary>Checklist and route references</summary>
+        <div id="guide-walkthrough"></div>
+      </details>
+    </section>
+    </div>
+    <section id="game-reference" aria-labelledby="game-reference-title" hidden>
+      <h3 id="game-reference-title">Game reference</h3>
+      <form id="game-reference-search" class="adventure-inline">
+        <label>Search objectives <input name="query" type="search" maxlength="160"></label>
+        <label>Area <select name="area"><option value="">All areas</option></select></label>
+        <label>Category <select name="category"><option value="">All categories</option></select></label>
+        <button>Find</button>
+      </form>
+      <p id="game-reference-count" role="status"></p>
+      <div id="game-reference-entries"></div>
+      <nav id="game-reference-pages" aria-label="Reference pages"></nav>
+    </section>
+    <section id="conversation-panel" aria-labelledby="conversation-title">
+      <header class="companion-header">
+        <h3 id="conversation-title">Companion</h3>
+        <nav aria-label="Companion workspace">
+          <button type="button" id="companion-chat-tab" aria-pressed="true">Chat</button>
+          <button type="button" id="companion-config-tab" aria-haspopup="dialog">Game options</button>
+        </nav>
+      </header>
+      <div id="companion-chat">
+        <button type="button" id="guide-plan-status" class="chat-plan"></button>
+        <p id="guide-chat-capability" hidden>Guide mode can show your next reviewed step. Connect ChatGPT to ask open-ended questions.</p>
+        <p id="guide-work-status" role="status" class="chat-progress"></p>
+        <button type="button" id="guide-cancel-turn" hidden>Stop request</button>
+        <div id="guide-waiting" class="guide-waiting" hidden></div>
+        <p id="chat-reference" class="chat-reference" aria-live="polite" hidden></p>
+        <button type="button" id="earlier-messages" hidden>Earlier messages</button>
+      </div>
+      <dialog id="guide-files" aria-labelledby="guide-files-title">
+        <form method="dialog"><button>Close files</button></form>
+        <h3 id="guide-files-title">Adventure files</h3>
+        <label>Add a file <input id="guide-file-picker" type="file" accept=".md,.markdown,.txt,.csv,.tsv,.json,.docx,.xlsx,.pdf,.png,.jpg,.jpeg,.webp,.gif"></label>
+        <p id="guide-file-status" role="status"></p>
+        <nav id="guide-file-list" aria-label="Saved files"></nav>
+        <section id="guide-file-review" aria-label="Attachment review"></section>
+      </dialog>
+      <div id="companion-settings" hidden>
+        <section id="guide-chat-options" aria-label="Companion options">
+          <p id="guide-chat-connection" role="status"></p>
+          <button id="guide-chat-player-settings" type="button">Open Settings</button>
+          <details id="guide-preparation-options"><summary>Background preparation</summary></details>
+          <label>Answer speed <select id="guide-answer-speed">
+            <option value="balanced">Balanced: faster answers, same research (recommended)</option>
+            <option value="thorough">Thorough: every answer at the highest reasoning</option>
+          </select></label>
+          <label><input id="guide-turbo" type="checkbox"> Turbo: pages and answers come faster, with the same research. Uses about twice as much of the ChatGPT plan. <span id="guide-turbo-refused" hidden>ChatGPT refused Turbo last time, so that answer came at normal speed.</span></label>
+          <label id="guide-claude-choice" hidden><input id="guide-claude" type="checkbox"> Claude writes my guide pages, on my own Claude plan. If it can't, ChatGPT writes that page. <span id="guide-claude-note"></span></label>
+          <label><input id="guide-prepare-continue" type="checkbox" checked> Write the next page ahead while I near the end of the current one, so Next page opens at once</label>
+          <details id="guide-journal"><summary>What the companion remembers</summary><div id="guide-journal-notes"></div></details>
+        </section>
+      </div>
+    </section>
+    </div>
+    <dialog id="game-options" aria-labelledby="game-options-title">
+      <header><h3 id="game-options-title">Game options</h3><form method="dialog"><button>Close</button></form></header>
+      <div class="game-option-links">
+        <a id="workspace-map" hidden target="_blank" rel="noopener noreferrer">Route reference</a>
+        <button id="checklists-open" type="button">Checklists</button>
+        <button id="game-options-memory" type="button">Adventure memory</button>
+      </div>
+      <p id="workspace-tracker" class="workspace-tracker" hidden></p>
+      <div id="game-option-panels"></div>
+    </dialog>
+    <details id="generation-panel">
+      <summary>Guide research</summary>
+      <section id="guide-start-sources" class="guide-start-sources" hidden></section>
+      <form id="guide-generation" class="adventure-inline">
+        <label>Chapter or area <input name="section" required></label>
+        <label>Continue after <select name="after"><option value="">Start a new section</option></select></label>
+        <label id="generation-author-option"><input name="author" type="checkbox"> Write and review with ChatGPT</label>
+        <button class="primary-action">Find sources</button>
+        <button id="guide-cancel-generation" type="button" hidden>Stop research</button>
+      </form>
+      <p id="generation-note"></p>
+      <div id="guide-generation-status" role="status"></div>
+      <form id="guide-whole-form" class="adventure-inline">
+        <label>Whole guide goal <input name="goal" maxlength="700" placeholder="Use my saved guide goals"></label>
+        <button id="guide-whole-build" type="submit">Build whole guide</button>
+        <button id="guide-whole-stop" type="button" hidden>Stop guide research</button>
+      </form>
+      <p id="guide-whole-status" role="status"></p>
+      <ul id="guide-whole-gaps" aria-label="Unresolved research coverage" hidden></ul>
+      <div id="coverage-plan" hidden></div>
+    </details>
+    <details id="adventure-memory-details">
+      <summary>Adventure memory</summary>
+      <div id="guide-memories"></div>
+      <form id="guide-memory" class="adventure-fields">
+        <label>Type <select name="kind"><option>preference</option><option>correction</option><option>decision</option><option>campaign fact</option><option>note</option></select></label>
+        <label>Subject <input name="subject" maxlength="160" required></label>
+        <label>Related words <input name="aliases" placeholder="e.g. equipment, weapons"></label>
+        <label class="adventure-wide">What should the guide remember? <textarea name="value" maxlength="6000" required></textarea></label>
+        <button>Save confirmed memory</button>
+      </form>
+    </details>
+    <details id="research-details" hidden>
+      <summary>Source details and manual review</summary>
+      <form id="guide-research" class="adventure-inline">
+        <label>Area, chapter or objective <input name="section" required></label>
+        <button>Find public sources</button>
+      </form>
+      <div id="guide-study" aria-live="polite"></div>
+      <form id="guide-stage" class="adventure-fields" hidden>
+        <p id="guide-passage" class="adventure-wide"></p>
+        <label>Objective title <input name="title" required></label>
+        <label>Starting landmark <input name="start" required></label>
+        <label class="adventure-wide">Route between landmarks (separate stops with &gt;) <input name="route" required></label>
+        <label class="adventure-wide">Walkthrough instruction <textarea name="step" required></textarea></label>
+        <label>Success looks like <input name="goal" required></label>
+        <label>Reviewed prerequisite objectives <select name="prerequisites" multiple></select></label>
+        <label class="adventure-wide">Supporting passages from this revision <select name="supporting" multiple></select></label>
+        <label class="adventure-wide">Earliest verified access, including any prerequisites <textarea name="unlock" required></textarea></label>
+        <label><input type="checkbox" name="optional"> Optional objective</label>
+        <label><input type="checkbox" name="applicable" required> I checked the release, difficulty, route and prerequisites against the source.</label>
+        <button>Send for separate review</button>
+      </form>
+      <button id="guide-start-review" type="button">Open evidence for independent review</button>
+      <button id="guide-awaiting" type="button" hidden>Show sealed reviews</button>
+      <div id="guide-reviews"></div>
+    </details>
+    </div>
+  </div>
+</section>
+<dialog id="calibration-dialog" aria-labelledby="calibration-title">
+  <h2 id="calibration-title">Set up your adventure</h2>
+  <div id="calibration-body" aria-live="polite"></div>
+</dialog>
