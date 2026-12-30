@@ -10,5 +10,5 @@ if errorlevel 1 (
 )
 set "GGC_OPEN=1"
 echo Close this window to stop the demo.
-"%NODE%" phase4c/preview.mjs
+"%NODE%" app/demo.mjs
 pause
