@@ -1,8 +1,9 @@
-# Push a tag like v1.0 and GitHub makes the Windows download and puts it under Releases.
+# Push a tag and GitHub makes the Windows download and puts it under Releases.
+# v1.2 is the main one. The older builds have their own tags, like whole-pages-v1.0, and never become the "latest" download.
 name: Windows download
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'whole-pages-v*', 'step-list-v*']
 permissions:
   contents: write
 jobs:
@@ -13,7 +14,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: .\tools\make-windows-download.ps1
-      - run: gh release create $env:GITHUB_REF_NAME Game-Guide-Creator-Windows.zip --title "Game Guide Creator $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md
+      - run: |
+          $tag = $env:GITHUB_REF_NAME
+          $build = switch -Wildcard ($tag) {
+            'whole-pages-*' { @('GuideThreader - Whole pages', 'whole-pages', 'the first one, whole pages') }
+            'step-list-*' { @('GuideThreader - Step list', 'step-list', 'the second one, the step list') }
+            default { @('GuideThreader', 'main', 'the third one, Written ahead') }
+          }
+          $name, $branch, $which = $build
+          $zip = ($name -replace ' - ', '-' -replace ' ', '-') + '-Windows.zip'
+          .\tools\make-windows-download.ps1 -Name $name -Zip $zip
+          (Get-Content .github/release-notes.md -Raw).Replace('ZIPNAME', $zip).Replace('BRANCH', $branch).Replace('BUILDNAME', $which) | Set-Content notes.md
+          $latest = if ($branch -eq 'main') { 'true' } else { 'false' }
+          gh release create $tag $zip --title "$name $($tag -replace '^.*-v', 'v')" --notes-file notes.md --latest=$latest
         env:
           GH_TOKEN: ${{ github.token }}
