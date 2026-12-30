@@ -10,7 +10,8 @@
 
 ### Good and bad
 
-- **Good:** the cheapest one. It was about $1.50 an hour for me.
+- **Good:** the cheapest one. It was about $1.50 an hour for me. It's also the one I played the longest with, about 30 hours of Kingdom Hearts III.
+- **Bad:** it doesn't write as well as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0), the expensive one.
 - **Bad:** the boxes break. Some check too early, some don't check at all, and sometimes you get steps for a place you already left.
 
 **Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
