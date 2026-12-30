@@ -34,11 +34,11 @@ No AI in any of this. It works the same in all three builds, and it costs nothin
 | | What | When | Why |
 |---|---|---|---|
 | **Tracker** | Shows what you have, what you missed and where it is | A few seconds after your game saves | So you never have to check things off yourself. Every game needs its own tracker, because every game saves differently. |
-| **Checklists** | Every collectible and side thing in lists, with counts | Any time, under **Checklists** | A number like "63 of 66" doesn't help. Which three are missing does. |
+| **Checklists** | Every collectible and side thing in lists, with counts | Any time, under **Checklists** | "63 of 66" doesn't tell you which three you're missing |
 | **Progress audit** | Only what you missed so far | Any time, in the bar on the left | For when you don't want a walkthrough, just the leftovers |
 | **Reading the running game** | A few trackers can look at the game while it runs, not only at the save | While you play, only with a tracker that can do it | Saves only change when the game saves. It only looks, never changes anything. Not for online games. |
 | **Shared trackers** | A folder in `trackers/` works for everybody who has it | When the app starts | One person makes it, everybody has it |
-| **Build tracker button** | Was supposed to make a tracker for any game by itself | **Turned off** | What came out was too thin to use. Making one in a chat with an AI works. [How to](MANUAL.md#6-make-a-tracker-for-your-game) |
+| **Build tracker button** | Was supposed to make a tracker for any game by itself | **Turned off** | Those trackers were missing too much. Making one in a chat with an AI works. [How to](MANUAL.md#6-make-a-tracker-for-your-game) |
 
 </details>
 
@@ -80,8 +80,8 @@ The chat next to the guide. Needs an AI, so every message uses your plan.
 | | What | When | Why |
 |---|---|---|---|
 | **Ask something** | Answers about the game, with your save in mind | Any time | So you don't have to leave the game and search |
-| **Fix the page** | Say what's wrong and it changes that part of the page | Whenever a page is off | The AI gets things wrong. You're the one standing there, so you win. |
-| **Adventure memory** | What it remembers about your run. You can read it and correct it. | It saves things as you talk | An AI forgets everything unless you hand it back |
+| **Fix the page** | Say what's wrong and it changes that part of the page | Whenever a page is off | The AI gets things wrong, and you're the one who can see it |
+| **Adventure memory** | What it remembers about your run. You can read it and correct it. | It saves things as you talk | An AI forgets everything unless you tell it again |
 | **Guide customizations** | Standing instructions, like "always tell me the level first" | You set them once | So you don't repeat yourself |
 | **Drop in a file** | Notes, a spreadsheet, a PDF, a Word file | Any time. Needs Python on your PC for some kinds. | If you have your own list or plan, it can go by that |
 
@@ -90,11 +90,11 @@ The chat next to the guide. Needs an AI, so every message uses your plan.
 <details>
 <summary><b>Sources, pictures and videos</b></summary>
 
-Other people's work. The app points at it, it doesn't keep it.
+Other people made these. The app links to them and doesn't keep a copy.
 
 | | What | When | Why |
 |---|---|---|---|
-| **Links to the sources** | Every page names the sites it was looked up on | On every page | They did the work, they get the click. That's not optional in here. |
+| **Links to the sources** | Every page names the sites it was looked up on | On every page | They did the work, so they should get the click |
 | **Checking the links** | Opens the linked page and looks if it's really about that thing | While a page is written | AIs make up links |
 | **Pictures** | Shows a site's own picture of the thing, straight from that site | Where a step links to a page that has one | Easier to find a chest when you've seen it |
 | **Video moments** | A link to the exact second in a video | Only for games where somebody collected the videos first. There's no such list in here. | Nobody wants to search a two hour video for one chest |
@@ -111,7 +111,7 @@ Same in all three.
 |---|---|---|---|
 | **Your account** | A name and a password, only on your PC | The first time you start it | So two people on one PC don't mix up their guides. New computer, new account. |
 | **Connect ChatGPT** | Signs in with your own ChatGPT plan | You double-click it once | I can't put my login in here, but you can use yours. [Click by click](MANUAL.md#with-chatgpt) |
-| **Connect Claude** | Basically the same thing as signing in with ChatGPT. Uses your own Claude plan instead of an API key, with Claude Code running in the background where you don't see it. That's what "headless" means. | You double-click it once | Same reason. [Click by click](MANUAL.md#with-claude) |
+| **Connect Claude** | Basically the same thing as signing in with ChatGPT. It uses your own Claude plan, so you don't need an API key. Claude Code runs in the background where you don't see it, that's what "headless" means. | You double-click it once | Same reason. [Click by click](MANUAL.md#with-claude) |
 | **The helper** | Finds your games and sends copies of your saves | Built in. You only install it when the app runs on another computer. | That other computer can't see your saves. [More](README.md#do-i-need-to-install-the-helper) |
 | **The demo** | A made-up player, sample pages and a pretend AI | Whenever you want to look around | Never goes online, can't break anything |
 
@@ -128,10 +128,10 @@ The AI gets your whole save and writes one full page.
 
 | | What | When | Why |
 |---|---|---|---|
-| **A full page** | Written for exactly where you are and what you carry | You ask for it, or press **Next page ›** | Accurate, because it sees everything |
+| **A full page** | Written for exactly where you are and what you carry | You ask for it, or press **Next page ›** | It sees everything, so it's right more often |
 | **Next page in the background** | Starts on the next page while you finish this one | When all boxes but one are checked, or you've been at the end of the page for a while | So you don't sit there waiting |
 | **A box on each step** | You check it, so you know where you were | Whenever you did something | They're yours. The app only compares them with your save. |
-| **Missed on the way** | The next page starts with what you skipped | When a new page is written | Before you're too far away to go back |
+| **Missed on the way** | The next page starts with what you skipped | When a new page is written | So you can still go back for it |
 | **I'm stuck** | Tells the AI you can't get past this spot | You press it |  |
 
 </details>
@@ -157,10 +157,10 @@ The whole guide is there before you start. If your game doesn't have one, the AI
 
 | | What | When | Why |
 |---|---|---|---|
-| **Write a whole guide** | The AI plans the game, looks things up, writes, gets checked by two more AI passes, and cuts what's too long | Before you play. You start it yourself, and it asks first. | A page needs more time than anybody wants to wait for while playing |
-| **Reads without an AI** | Turns the pages of a finished guide | Whenever there's one, yours or one in `guides/` | Nothing to pay, nothing to connect |
+| **Write a whole guide** | The AI plans the game, looks things up, writes the pages, checks them two more times, and cuts what's too long | Before you play. You start it yourself, and it asks first. | A page needs more time than anybody wants to wait for while playing |
+| **Reads without an AI** | Turns the pages of a finished guide | Whenever there's one, yours or one in `guides/` | It's free, and you don't have to connect anything |
 | **The box in the middle** | Looks at your save and says what's missing | You check it when you get there | If the guide is written as you play, this is also what gets the next page written. If it's written ahead, there's nothing left to write. |
-| **The box at the end** | Opens the next page | You check it when you're done | Nothing moves until you say so |
+| **The box at the end** | Opens the next page | You check it when you're done | So the page doesn't change while you're still on it |
 | **Boxes that come off** | The ones you checked after your last save | When you die and load it | You're back there, so the page is too |
 | **Something off?** | Goes to the Companion with that part of the page | You press it | Quicker than explaining where you are |
 | **Tables that count along** | "Have 3 of 8" goes up by itself | After every save | No AI needed for counting |
