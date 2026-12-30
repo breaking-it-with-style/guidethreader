@@ -123,6 +123,15 @@ async function setup(t, answer, { apps = [{ appId: '4410', build: '12', dlc: [],
     }
     assert.fail('the tracker build did not settle');
   };
+  // The app starts a build in the background after a game is added. On a slow machine it isn't there yet when the test asks.
+  const begun = async campaign => {
+    for (let tries = 0; tries < 1000; tries++) {
+      const { build } = await api('guide.trackerBuild', { campaign });
+      if (build) return build;
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    assert.fail('the tracker build did not start');
+  };
   const restart = async () => {
     await app.close();
     app = await open();
@@ -130,7 +139,7 @@ async function setup(t, answer, { apps = [{ appId: '4410', build: '12', dlc: [],
     await approve();
     return { app, api };
   };
-  return { app, api: (...args) => api(...args), add, calls, directory, documents, settled, profile, restart, approveFor: async id => {
+  return { app, api: (...args) => api(...args), add, calls, directory, documents, begun, settled, profile, restart, approveFor: async id => {
     const gate = app.queue.gate.forPlayer(id), details = await gate.approvalDetails();
     if (details) await gate.approve(details, new AbortController().signal);
   } };
@@ -262,7 +271,7 @@ test('a search that first finds only an early save keeps looking for a complete 
 test('a second tracker on the same ChatGPT sign-in waits in line and starts by itself when the first is done', async t => {
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  const { api, add, calls, settled } = await setup(t, async request => {
+  const { api, add, calls, begun, settled } = await setup(t, async request => {
     const content = String(request.input?.[0]?.content ?? '');
     if (request.jsonSchema?.name === 'tracker_save_location') {
       if (content.includes('Lanternfall')) await held;
@@ -272,8 +281,9 @@ test('a second tracker on the same ChatGPT sign-in waits in line and starts by i
     return 'Answer.';
   }, { apps: [{ appId: '4410', build: '12', dlc: [] }, { appId: '4420', build: '3', dlc: [] }] });
   const lantern = await add('Lanternfall');
+  await begun(lantern);
   const starfall = await add('Starfall Odyssey');
-  const waiting = (await api('guide.trackerBuild', { campaign: starfall })).build;
+  const waiting = await begun(starfall);
   assert.equal(waiting.queued, 'Lanternfall');
   assert.match(waiting.line, /Waiting in line: the tracker for Lanternfall is being built first/u);
   const starfallCalls = () => calls.filter(call => call.jsonSchema?.name?.startsWith('tracker_') && String(call.input?.[0]?.content ?? '').includes('Starfall')).length;
@@ -427,7 +437,7 @@ async function dropping(t, trackerBuild, drops = Infinity) {
     let build;
     for (let tries = 0; tries < 500; tries++) {
       ({ build } = await state.api('guide.trackerBuild', { campaign }));
-      if (!['locating', 'researching', 'writing', 'testing', 'verifying'].includes(build?.state)) return build;
+      if (build && !['locating', 'researching', 'writing', 'testing', 'verifying'].includes(build.state)) return build;
       await new Promise(resolve => setTimeout(resolve, 10));
     }
     assert.fail('the build did not settle: ' + JSON.stringify({ state: build?.state, line: build?.line, opened: state.opened }));
@@ -502,13 +512,14 @@ const fullBuild = (request, round, reviews) => {
 
 test('with a save already on the PC, the tracker is built system by system against it, each part checked, and ready at once', async t => {
   const reviews = [];
-  const { app, api, add, calls, settled } = await setup(t, (request, round) => fullBuild(request, round, reviews), {
+  const { app, api, add, calls, begun, settled } = await setup(t, (request, round) => fullBuild(request, round, reviews), {
     before: async documents => {
       const saves = join(documents, 'My Games', 'Lanternfall', '76561197960265851');
       await mkdir(saves, { recursive: true });
       await writeFile(join(saves, 'profile1.dat'), lanternSave(2));
     } });
   const campaign = await add('Lanternfall');
+  await begun(campaign);
   const seen = [];
   for (let tries = 0; tries < 500; tries++) {
     const { build } = await api('guide.trackerBuild', { campaign });
