@@ -11,7 +11,7 @@
 
 ### Good and bad
 
-- **Good:** the nicest one to read, and free once it's written.
+- **Good:** the best writer of the three, and free once it's written.
 - **Bad:** writing it is really expensive. It was about $28 to $39 a page for me, and one page took 13 million tokens.
 
 ### The three downloads are not the same
