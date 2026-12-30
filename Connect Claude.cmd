@@ -1,4 +1,5 @@
 @echo off
+rem Signs the app in to your own Claude plan. Only for this app, nothing else on your PC changes.
 cd /d "%~dp0"
 set "CLAUDE=%GGC_CLAUDE_PROGRAM%"
 if not defined CLAUDE for /f "delims=" %%P in ('where claude.exe 2^>nul') do if not defined CLAUDE set "CLAUDE=%%P"
