@@ -10,5 +10,5 @@ if errorlevel 1 (
 )
 set "GGC_OPEN=1"
 echo Close this window to stop the app.
-"%NODE%" phase4c/my-pc.mjs
+"%NODE%" app/my-pc.mjs
 pause
