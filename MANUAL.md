@@ -418,6 +418,22 @@ You start it with `node app/game-helper.mjs`. The little installer I had for it 
 | No tracker for my game | Somebody has to make one first. Part 6. |
 | Everything's a mess, start over | Close it, delete the `data` folder, open it again |
 
+### Let an AI fix it
+
+Not in the list, or that didn't help? An AI can look at it with you. The whole app is written down for that. You need one that can open files on your PC, like Claude Code or Codex.
+
+1. Open the app's folder in it.
+2. Copy this, and change what's in the brackets:
+
+```
+Read AGENTS.md first, it says how this app works. FILES.md says what every file does.
+I tried to (what you were doing). This happened: (what you saw, or what the black window says).
+Find out why and tell me in plain words. Then help me fix it, step by step.
+Don't delete the data folder, my accounts and guides are in there. Don't change my real game saves.
+```
+
+If it finds something that's broken for everybody, please [tell me](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) or send the fix in.
+
 ## 11. What the words mean
 
 | Word | Meaning |
