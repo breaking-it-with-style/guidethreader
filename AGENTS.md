@@ -136,7 +136,7 @@ People who write guides do this for a living or for love, and an AI project gets
 
 ## Releasing
 
-Push a tag (`git tag v1.2`, `git push origin v1.2`). `.github/workflows/release.yml` makes the Windows zip and the release. The text on it is `.github/release-notes.md`. The other two builds live on their own branches, `whole-pages` and `step-list`, with tags like `whole-pages-v1.0`. Only `v…` tags become the download everybody gets first. A fix that all three need has to go into all three branches.
+Push a tag (`git tag v0.1.1`, `git push origin v0.1.1`). `.github/workflows/release.yml` makes the Windows zip and the release. The text on it is `.github/release-notes.md`. The other two builds live on their own branches, `whole-pages` and `step-list`, with tags like `whole-pages-v1.0`. Only `v…` tags become the download everybody gets first. A fix that all three need has to go into all three branches.
 
 ## License
 
