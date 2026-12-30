@@ -29,7 +29,7 @@ None of them have anything to do with this project, and none of them were asked 
 
 ## The logo
 
-**Jasper**, a cat. He was paid in string.
+**[Jasper](pictures/jasper.jpg)**, a cat. He was paid in string.
 
 ## What it runs on
 
