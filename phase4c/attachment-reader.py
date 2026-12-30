@@ -263,7 +263,7 @@ try:
         raise ValueError("The extracted content exceeded the processing limit. Split the document into smaller files to review it.")
     print(rendered)
 except ImportError:
-    print(json.dumps({"error": "The optional host parser is unavailable for this format."}))
+    print(json.dumps({"error": "Reading attached files needs Python with pypdf and Pillow. The manual says how, under When something goes wrong. The original is saved."}))
 except UnicodeError:
     print(json.dumps({"error": "Text encoding could not be read. Save the file as UTF-8 or UTF-16 and upload it again."}))
 except ValueError as error:

@@ -240,6 +240,7 @@ Only if you want to read it on another device or share it at home. You don't nee
 | The tracker shows old numbers | Most games only write a save now and then. Save in the game. |
 | "Offline preview reply" | That's the pretend AI in the demo. For a real one, see part 8. |
 | "There is no AI on" | Turn Claude on in **Settings**. Already on? Then it couldn't write this one, and the reason is next to that switch. Double-clicking **Connect Claude** again helps if the sign-in ran out. |
+| "Reading attached files needs Python" | Only for giving the AI pictures, PDFs and other files. Get [Python](https://www.python.org/downloads/), check **Add python.exe to PATH** while installing, then run `pip install pypdf pillow` in the terminal. Everything else works without it. |
 | No tracker for my game | Somebody has to make one first. Part 6. |
 | Everything's a mess, start over | Close it, delete the `data` folder, open it again |
 

@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - run: pip install pypdf pillow
       - run: node --test ${{ matrix.part }}/*.test.mjs
         shell: bash
   starts:

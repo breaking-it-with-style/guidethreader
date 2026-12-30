@@ -30,10 +30,10 @@ function appearance(kind,bytes){
 
 function parse(kind,bytes,signal,args=[]){
   return new Promise((resolve,reject)=>{
-    const parser=execFile(process.env.GGC_ATTACHMENT_PYTHON??'python',['-I',reader,kind,...args],
+    const parser=execFile(process.env.GGC_ATTACHMENT_PYTHON??(process.platform==='win32'?'python':'python3'),['-I',reader,kind,...args],
       {signal,timeout:300_000,maxBuffer:400_000_000,windowsHide:true},(error,stdout)=>{
         if(signal?.aborted){reject(signal.reason);return;}
-        if(error){resolve({error:error.code==='ENOENT'?'The attachment parser is unavailable on this host.':
+        if(error){resolve({error:['ENOENT',9009].includes(error.code)?'Reading attached files needs Python with pypdf and Pillow. The manual says how, under When something goes wrong. The original is saved.':
           'The file exceeded a parser limit or could not finish processing. The original is saved.'});return;}
         try{resolve(decode(stdout));}catch{resolve({error:'The parser did not return readable results. The original is saved.'});}
       });
