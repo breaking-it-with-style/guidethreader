@@ -11,7 +11,7 @@
 ### Good and bad
 
 - **Good:** it was right a lot, because it saw everything.
-- **Bad:** expensive. It was about $4.80 a page for me. Take a break, and it has to read your whole save again.
+- **Bad:** expensive. It was about $4.80 a page for me. Take a break, and it has to read your whole save again. And it doesn't write as well as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
 
 **Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
 
