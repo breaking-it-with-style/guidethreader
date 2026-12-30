@@ -188,6 +188,13 @@ It only reads, it never touches your save.
 
 **The tests don't tell you if a guide is right.** There's over 300 of them and they pass. They passed when the guides were wrong too. And an AI wrote them, so that's the AI grading its own homework. They only check that the app works. If a chest is really where the guide says, you only find out by playing.
 
+**Two things in here were never tried for real.** I used this at home with both GPT and Claude. After that it got cleaned up so it could go on here, and I haven't done these two since:
+
+- **Signing in with a real ChatGPT account.** It's all built, and the steps are in the manual, but nobody has gone through it from start to end.
+- **The newest rules for how the AI should write.** Those are the ones about using its own words, linking its sources and not acting like it played the game. No page has been written with them yet. The sample pages are older.
+
+If you try one, [tell me how it went](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml).
+
 **The code is a mess.** It's around 33,000 lines, a good part of that is tests, and a lot of new stuff got built on top of old stuff. It was only made for two people.
 
 ## The three builds and what they cost
