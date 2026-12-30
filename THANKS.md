@@ -6,7 +6,7 @@ None of them have anything to do with this project, and none of them were asked 
 
 ## The gold standard
 
-**[WoW-Pro](https://www.wow-pro.com/)** and **[Zelda Dungeon](https://www.zeldadungeon.net/)**. How a guide should be built, I learned from reading theirs. If they have your game, use their guide and not this.
+**[WoW-Pro](https://www.wow-pro.com/)** and **[Zelda Dungeon](https://www.zeldadungeon.net/)**. I learned how a good guide works from reading theirs. If they have your game, use their guide and not this.
 
 ## Videos
 
