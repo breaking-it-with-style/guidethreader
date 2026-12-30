@@ -1,8 +1,9 @@
+// Moves a ChatGPT sign-in from the PC to the player's own server, encrypted.
 import { randomUUID } from 'node:crypto';
-import { ConnectionStore } from '../chatgpt-not-included.mjs';
-import { verifyIdentity } from '../chatgpt-not-included.mjs';
+import { ConnectionStore } from '../base/chatgpt-sign-in.mjs';
+import { verifyIdentity } from '../base/chatgpt-sign-in.mjs';
 import { credentialEncryption } from './credential-sealing.mjs';
-import { demand } from '../phase4/contracts.mjs';
+import { demand } from '../base/contracts.mjs';
 
 const scope='chatgpt.tokens.use.direct';
 const normalized=value=>typeof value==='string'?value.trim().toLowerCase():'';

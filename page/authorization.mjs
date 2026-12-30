@@ -1,10 +1,11 @@
+// Counts and limits what is asked of ChatGPT, and stops when the plan says no.
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { providerEvidence } from './provider-evidence.mjs';
-import { demand, Fault, hash, json, SUBSTANTIVE_MODEL } from '../phase4/contracts.mjs';
+import { demand, Fault, hash, json, SUBSTANTIVE_MODEL } from '../base/contracts.mjs';
 
-import { APP_ID, APP_NAME } from './siwc-app.mjs';
-export { APP_ID, APP_NAME } from './siwc-app.mjs';
+import { APP_ID, APP_NAME } from './chatgpt-app.mjs';
+export { APP_ID, APP_NAME } from './chatgpt-app.mjs';
 export const MAX_CALLS = 16;
 const LEASE_MS = 4 * 60 * 60 * 1000;
 const safeLabel=value=>typeof value==='string'&&/^[-a-zA-Z0-9_.:]{1,100}$/.test(value)?value:null;

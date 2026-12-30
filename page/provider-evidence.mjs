@@ -1,3 +1,4 @@
+// Marks which answers came from the real AI and which from a pretend one.
 const officialProviders=new WeakSet();
 
 export function markOfficialProvider(provider){

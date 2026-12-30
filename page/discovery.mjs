@@ -1,11 +1,12 @@
-import { hash, demand, json } from '../phase4/contracts.mjs';
+// A small test of looking things up, with public recipe data. Early days, hardly used.
+import { hash, demand, json } from '../base/contracts.mjs';
 
 export const REVISION = '15701fa9c13923f12662984c32c124327e40e3d3';
 export const IDENTITY = { title:'Minecraft Bedrock public recipe sample', release:'Mojang sample repository',
   platform:'Bedrock data pack', edition:'Bedrock samples, English', patch:REVISION,difficulty:'Survival',dlc:[],mods:[] };
 const publisher = 'https://raw.githubusercontent.com/Mojang/bedrock-samples/' + REVISION + '/behavior_pack/recipes/';
 const wiki = 'https://minecraft.wiki';
-const agent = 'GameGuideCreator/4B (bounded deterministic recipe verification)';
+const agent = 'GuideThreader/4B (bounded deterministic recipe verification)';
 const registry = [
   { name:'Torch', topic:/\b(?:torch|light|coal|charcoal|stick|lighting)\b/i, pools:['initial'] },
   { name:'Campfire', topic:/\b(?:campfire|light|logs|cooking|lighting)\b/i, pools:['independent'] },

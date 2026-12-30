@@ -1,12 +1,13 @@
+// Sends a question to ChatGPT on the player's own plan and reads the answer.
 import { join } from 'node:path';
-import { createChatGPT } from '../chatgpt-not-included.mjs';
-import { openBrowser } from '../windows-identity.mjs';
+import { createChatGPT } from '../base/chatgpt-sign-in.mjs';
+import { openBrowser } from '../base/windows.mjs';
 import { credentialEncryption } from './credential-sealing.mjs';
-import { hash, SUBSTANTIVE_MODEL } from '../phase4/contracts.mjs';
-import { RESPONSE_SCHEMA } from '../phase4/model.mjs';
+import { hash, SUBSTANTIVE_MODEL } from '../base/contracts.mjs';
+import { RESPONSE_SCHEMA } from '../base/model.mjs';
 import { markOfficialProvider } from './provider-evidence.mjs';
 import { APP_ID, APP_NAME } from './authorization.mjs';
-import { createTransferStore } from './siwc-transfer.mjs';
+import { createTransferStore } from './chatgpt-transfer.mjs';
 
 export function searchSources(response){
   const found=new Map();
@@ -37,7 +38,7 @@ export async function streamAtSpeed(stream,options,fast=false){
   }
 }
 
-export function officialCompanion(credentials = join(process.env.LOCALAPPDATA, 'Game Guide Creator', 'phase4b-siwc')) {
+export function officialCompanion(credentials = join(process.env.LOCALAPPDATA, 'Game Guide Creator', 'chatgpt')) {
   const client = createChatGPT({ appName: APP_NAME, appId: APP_ID, redirectPort: 0, sendHostId: true,
     storageDir: credentials, credentialEncryption, openBrowser });
   const transfers=createTransferStore(credentials);
