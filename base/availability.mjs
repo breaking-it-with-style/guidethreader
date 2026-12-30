@@ -1,3 +1,4 @@
+// When something can be had, and when it is gone for good.
 import { demand, STAGES, text } from './contracts.mjs';
 
 const observationKinds=['flag','tier','level','xp','inventory','equipment','ability','retry','encounter',...STAGES];

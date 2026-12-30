@@ -1,3 +1,4 @@
+// Words and small checks everything uses, and the name of the ChatGPT model.
 import { createHash, randomUUID } from 'node:crypto';
 
 export const RULE_VERSION = '1.1.0';

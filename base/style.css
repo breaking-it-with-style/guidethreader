@@ -1,3 +1,4 @@
+/* How that page looks. */
 :root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; background:#101614; color:#e7f0e9; }
 main { max-width: 64rem; margin: 2rem auto; padding: 0 1rem; }
 section { border:1px solid #365044; border-radius:.55rem; padding:1rem; margin:.75rem 0; background:#18221d; }

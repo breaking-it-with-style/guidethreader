@@ -1,3 +1,4 @@
+// Everything that reads and writes the database.
 import { DatabaseSync, backup } from 'node:sqlite';
 import { open, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';

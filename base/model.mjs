@@ -1,6 +1,7 @@
+// The older way to ask ChatGPT, used by the bottom layer.
 import { performance } from 'node:perf_hooks';
-import { createChatGPT } from '../chatgpt-not-included.mjs';
-import { openBrowser, credentialEncryption } from '../windows-identity.mjs';
+import { createChatGPT } from './chatgpt-sign-in.mjs';
+import { openBrowser, credentialEncryption } from './windows.mjs';
 import { join } from 'node:path';
 import { Fault, SUBSTANTIVE_MODEL, demand } from './contracts.mjs';
 
@@ -9,8 +10,8 @@ export const RESPONSE_SCHEMA={type:'json_schema',name:'guide_action_ids',strict:
     actions:{type:'array',items:{type:'object',required:['id'],additionalProperties:false,properties:{id:{type:'string'}}}},
   },
 }};
-export function officialBackend(credentials=join(process.env.LOCALAPPDATA,'Game Guide Creator','phase4-siwc')) {
-  const client=createChatGPT({appName:'Game Guide Creator Phase 4',appId:'game-guide-creator-phase4',redirectPort:0,sendHostId:true,
+export function officialBackend(credentials=join(process.env.LOCALAPPDATA,'Game Guide Creator','chatgpt')) {
+  const client=createChatGPT({appName:'GuideThreader',appId:'game-guide-creator',redirectPort:0,sendHostId:true,
     storageDir:credentials,credentialEncryption,openBrowser});
   return {
     kind:'official',

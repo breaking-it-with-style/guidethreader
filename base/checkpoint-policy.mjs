@@ -1,3 +1,4 @@
+// Where the player wants to stop: at a level, a task, a story point or an area.
 import { demand, text } from './contracts.mjs';
 
 const styles=['continuous','level','objective','story','area'];
