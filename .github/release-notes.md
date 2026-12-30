@@ -10,9 +10,16 @@
 
 ### Good and bad
 
-- **Good:** the cheapest one. It was about $1.50 an hour for me. It's also the one I played the longest with, about 30 hours of Kingdom Hearts III.
-- **Bad:** it doesn't write as well as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0), the expensive one.
+- **Good:** the cheapest one. It was about $1.50 an hour for me.
 - **Bad:** the boxes break. Some check too early, some don't check at all, and sometimes you get steps for a place you already left.
+
+### How I felt about it
+
+I played the longest with this one, about 30 hours of Kingdom Hearts III. When it worked, it had a flow. I got 10 steps down, and it was still 10 steps ahead of me. I liked that it checked things off by itself, too.
+
+Then it would throw me back to the page before and uncheck everything I had checked myself. It was fine for a while, and then it did it again. That got annoying. I didn't even need the boxes, I just wanted to see that it's tracking something.
+
+It's also not as good a writer as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0), the expensive one.
 
 **Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
 
