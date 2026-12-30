@@ -16,7 +16,7 @@
 
 ### How I felt about it
 
-This is the best writer of the three, and it isn't close. The pages before this were right a lot, but boring to read.
+This is the best writer of the three. The pages before this were right a lot, but boring to read.
 
 Then I saw what it takes. One program was eating half of my plan, for one game. That's insane, so I stopped it, and that guide never got finished.
 
