@@ -252,6 +252,7 @@ Don't know what a pull request is? [Drag the files in here](https://github.com/b
 | `samples/` | The sample pages in the demo |
 | `app/` | The app: guides, trackers, the chat |
 | `page/`, `base/` | What it stands on: the page itself, logins, limits, database |
+| `pictures/` | What you see on this page, and Jasper |
 | `tests/` | What checks that nothing broke |
 | `tools/` | Small tools: try out a tracker, make the manual, make the Windows zip |
 | `data/` | Yours. Shows up when you start it, and never goes on GitHub. |
