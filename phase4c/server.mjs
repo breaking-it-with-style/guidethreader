@@ -35,7 +35,6 @@ import { APP_TRACKERS } from './checklists.mjs';
 import { trackerHost } from './tracker-host.mjs';
 import { videoShelf } from './video-moments.mjs';
 import { mapShelf } from './guide-maps.mjs';
-import { bookShelf } from './guide-book.mjs';
 import { trackerPrograms } from './tracker-programs.mjs';
 import { observe, windowsMemory } from './live-observer.mjs';
 import { addedSaveFiles, createTrackerBuilder, RETRY } from './tracker-build.mjs';
@@ -258,7 +257,7 @@ function startPhase4(options){
     const claude=createClaudeWriter({db,program:options.claude,playerProgram:options.playerClaude});
     const workflow=new IntelligentCompanion(db,gate,research,{captureDiagnostics:options.captureDiagnostics,acquireEvidence,
       directConversation:options.directConversation!==false,findPictures,readCitations,claude,
-      videos:videoShelf(join(environment.directory,'tracker-programs')),maps,books:bookShelf(join(environment.directory,'tracker-programs'))});
+      videos:videoShelf(join(environment.directory,'tracker-programs')),maps});
     if(claude){
       const minute=setInterval(()=>claude.keepReady().catch(error=>console.warn('Keeping Claude ready failed. '+error.message)),60_000);
       minute.unref();
@@ -374,12 +373,6 @@ function startPhase4(options){
         demand(validTick(tick),'guide_tick','Choose a checkbox in the guide to tick.');
         workflow.live.tick(input.campaign,{...tick,page:input.page,at:input.at});
         output(200,{ticks:markTick(db,input.campaign,tick)});return true;
-      }
-      if(input.op==='guide.pageBox'){
-        db.campaign(actor.id,input.campaign);
-        demand(workflow.live.boxed(input.campaign),'guide_box','This page has changed. Try that again.',409);
-        await workflow.live.box(actor.id,input.campaign,{page:input.page,box:input.box,step:input.step,row:input.row,done:input.done===true,retry:input.retry===true});
-        output(200,{ok:true});return true;
       }
       if(input.op==='guide.work'){
         db.campaign(actor.id,input.campaign);

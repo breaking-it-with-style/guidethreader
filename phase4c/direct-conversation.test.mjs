@@ -7,7 +7,7 @@ import { startPhase4C } from './server.mjs';
 import { demoClient, demoProvider } from './preview.mjs';
 import { fixtureIdentity, fixtureObjective, installFixtureGuide } from './fixture-guide.mjs';
 import { randomUUID } from 'node:crypto';
-import { companionInstructions, setupInstructions, turnProgress } from './conversation.mjs';
+import { companionInstructions, turnProgress } from './conversation.mjs';
 
 const actor={name:'Direct conversation fixture',passphrase:'fixture-passphrase-only'};
 
@@ -41,9 +41,7 @@ test('an ordinary question reaches GPT with web search, free prose and the adven
   const request=calls[0];
   assert.equal(request.webSearch,true);
   assert.equal(request.jsonSchema,null);
-  assert.equal(request.instructions,setupInstructions);
-  assert.match(setupInstructions,/write no "- \[ \]" or "- \[x\]" line in it/u);
-  assert.match(setupInstructions,/Never add a list to a step that names again/u);
+  assert.equal(request.instructions,companionInstructions);
   assert.equal(request.input.at(-2).role,'developer');
   assert.match(request.input.at(-2).content,/Direct chat adventure/u);
   assert.deepEqual(request.input.at(-1),{role:'user',content:'how many chests are in copper bay as wren in emberfall'});

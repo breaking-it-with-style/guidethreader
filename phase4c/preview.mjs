@@ -212,7 +212,7 @@ export async function openPreview(options={}){
       await addDeparturePreview(app,api,{enable:true});
     if(includeCheckpoints&&!app.db.get('SELECT 1 FROM campaigns WHERE profile=? AND name=?',player.id,demoCheckpointTitle))
       await addCheckpointPreview(app,api,demoIdentity);
-    if(includeTracker&&!includeVersions&&!app.db.get('SELECT 1 FROM campaigns WHERE profile=? AND name=?',player.id,trackerIdentity.title))
+    if(includeTracker&&!app.db.get('SELECT 1 FROM campaigns WHERE profile=? AND name=?',player.id,trackerIdentity.title))
       await api('guide.create',{identity:trackerIdentity,name:trackerIdentity.title,region:'Artisans'});
     if(includeVersions&&!app.db.get('SELECT 1 FROM campaigns WHERE profile=? AND name=?',player.id,versions.steps.name))
       await addVersions(app,api,{directory,identity:{...trackerIdentity,release:'Sample pages',edition:'Guide example'},trackedIdentity:trackerIdentity});

@@ -7,7 +7,6 @@ import { startPhase4C } from './server.mjs';
 import { demoClient, demoProvider } from './preview.mjs';
 import { fixtureIdentity } from './fixture-guide.mjs';
 import { storePlayerState } from './checklists.mjs';
-import { boxedInstructions } from './boxed-guide.mjs';
 import { companionInstructions } from './conversation.mjs';
 import { pageChatInstructions } from './page-chat.mjs';
 import { clock, findMoments, momentsIn, splitRequests, videoShelf, videosTold } from './video-moments.mjs';
@@ -55,7 +54,7 @@ test('the videos of a game serve whoever plays it, and a changed file is read ag
 });
 
 test('the rule about video moments is in every guide', () => {
-  for (const instructions of [companionInstructions, boxedInstructions]) for (const rule of [/Video moments/u, /"video: Harbor District chest 3 Brass Key"/u, /never make up a time or an address/u, /never in place of them/u]) assert.match(instructions, rule);
+  for (const instructions of [companionInstructions]) for (const rule of [/Video moments/u, /"video: Harbor District chest 3 Brass Key"/u, /never make up a time or an address/u, /never in place of them/u]) assert.match(instructions, rule);
   assert.match(pageChatInstructions, /videoMoments/u);
 });
 

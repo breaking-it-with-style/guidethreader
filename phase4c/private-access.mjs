@@ -12,7 +12,7 @@ const allowed=new Set([
   
   'guide.attachment.list','guide.attachment.upload','guide.attachment.process','guide.attachment.review','guide.attachment.unit',
   'guide.attachment.original','guide.attachment.apply','guide.attachment.analysis',
-  'guide.journal','guide.ticks','guide.tick','guide.pageBox','guide.work','guide.answerSpeed','guide.turbo','guide.claude','guide.prepareContinue','guide.prepareNext','guide.presentation','player.turnProgress',
+  'guide.journal','guide.ticks','guide.tick','guide.work','guide.answerSpeed','guide.turbo','guide.claude','guide.prepareContinue','guide.prepareNext','guide.presentation','player.turnProgress',
   'checklist.summary','checklist.items','checklist.mark','checklist.import','checklist.research','checklist.research.status',
   'player.turn','player.generate','player.prepare','player.cancelWork','companion.confirm','job.get','job.cancel','companion.adopt',
 ]);

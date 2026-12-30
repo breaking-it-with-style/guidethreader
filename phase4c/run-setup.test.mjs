@@ -189,7 +189,7 @@ test('a way back is one sentence, and a long way is a list instead of a paragrap
   assert.match(back, /one short sentence/u);
   assert.match(back, /Never list the old turns/u);
   assert.ok(lines.indexOf(back) === lines.findIndex(line => line.startsWith('- Directions are complete enough')) + 1);
-  assert.match(companionInstructions, /One line, one move/u);
+  assert.match(companionInstructions, /controller in hand/u);
   assert.match(companionInstructions, /the number THAT page gives it/u);
 });
 

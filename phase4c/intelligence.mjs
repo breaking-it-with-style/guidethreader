@@ -18,7 +18,7 @@ import { pageChat } from './page-chat.mjs';
 import { conversationTurn, saveJournal, turboOn } from './conversation.mjs';
 import { saveRunSettings } from './run-setup.mjs';
 import { refreshTrackerExport } from './checklists.mjs';
-import { createGuides } from './boxed-guide.mjs';
+import { createLiveGuide } from './live-guide.mjs';
 import { CONTINUE_MESSAGE, createPreparedContinue, keepOffer, REWRITE_EVERY_TURBO, recordSection, STARTING_OVER } from './prepared-continue.mjs';
 
 const intents=['chat','strategy','equipment','reference','explain','interrupt','resume','plan','preference','correction','clarify'];
@@ -141,7 +141,7 @@ function currentStep(ctx){
 }
 
 export class IntelligentCompanion extends Companion {
-  constructor(db,gate,research,{captureDiagnostics=()=>false,acquireEvidence,directConversation=false,findPictures=null,readCitations=null,claude=null,videos=null,maps=null,books=null}={}) {
+  constructor(db,gate,research,{captureDiagnostics=()=>false,acquireEvidence,directConversation=false,findPictures=null,readCitations=null,claude=null,videos=null,maps=null}={}) {
     super(db,gate,research);
     this.findPictures=findPictures;
     this.readCitations=readCitations;
@@ -156,7 +156,7 @@ export class IntelligentCompanion extends Companion {
       rewriteEvery:profile=>turboOn(db,profile)&&!this.claude?.ready(profile)?REWRITE_EVERY_TURBO:undefined,
       refresh:(profile,campaign)=>refreshTrackerExport(db,{game:db.campaign(profile,campaign).game,campaign,profile}),run:(profile,campaign,message,signal)=>
       conversationTurn(this,profile,campaign,{message,normalUse:true,useModel:true},{signal,deferred:true})});
-    this.live=createGuides({db,busy:campaign=>this.running.has(campaign),findPictures,books,
+    this.live=createLiveGuide({db,busy:campaign=>this.running.has(campaign),findPictures,
       write:(profile,campaign,live,signal)=>conversationTurn(this,profile,campaign,{message:live.message,normalUse:true,useModel:true},
         {signal:AbortSignal.any([signal,AbortSignal.timeout(1_800_000)]),history:false,live})});
     installMemory(db);

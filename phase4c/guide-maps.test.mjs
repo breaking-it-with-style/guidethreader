@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { startPhase4C } from './server.mjs';
 import { demoClient, demoProvider } from './preview.mjs';
 import { fixtureIdentity } from './fixture-guide.mjs';
-import { boxedInstructions } from './boxed-guide.mjs';
 import { companionInstructions } from './conversation.mjs';
 import { findMap, lookAtMaps, mapShelf, pictureType, splitMaps } from './guide-maps.mjs';
 
@@ -78,7 +77,7 @@ test('what a picture is goes by its bytes', () => {
 });
 
 test('the rules say that maps can be looked at', () => {
-  for (const rules of [companionInstructions, boxedInstructions]) { assert.match(rules, /"map: Harbor Run"/u); assert.doesNotMatch(rules, /You can't see the map/u); }
+  for (const rules of [companionInstructions]) { assert.match(rules, /"map: Harbor Run"/u); assert.doesNotMatch(rules, /You can't see the map/u); }
 });
 
 test('the writer asks for a map, sees it, and the page can show it', async t => {

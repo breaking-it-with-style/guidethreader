@@ -1142,30 +1142,6 @@ body.guide-app { isolation:isolate; --game-hue:348; --game-accent:#e6a393; }
   gap: .6rem 1rem; padding: .7rem 1rem; color: #f5dfc5; background: #4a2323; border-bottom: 1px solid #b0605a; font-weight: 600; }
 #signed-out button { padding: .45rem .9rem; color: #13151d; background: #dbb875; border: 0; border-radius: .4rem; font-weight: 700; cursor: pointer; }
 
-.guide-app .page-box { position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin:1.7rem 0;padding:.95rem 1.15rem;border:1px solid #cfad73;border-radius:12px;background:linear-gradient(135deg,#3a2b2bcc,#231c28cc); }
-.guide-app .page-box[data-done=true] { border-color:#7a6648;background:#231c28aa; }
-#adventure-guide.guide-app .page-box > label, .guide-app #adventure-guide .page-box > label { display:flex;align-items:center;gap:.8rem;flex:1 1 17rem;margin:0;cursor:pointer; }
-.guide-app .guide-markdown .page-box input[type=checkbox] { appearance:none;flex:none;inline-size:1.75rem;block-size:1.75rem;margin:0;padding:0;border:2px solid #cfad73;border-radius:7px;background:#17121c;display:grid;place-content:center;cursor:pointer; }
-.guide-app .guide-markdown .page-box input[type=checkbox]:checked { background:#cfad73; }
-.guide-app .guide-markdown .page-box input[type=checkbox]:checked::after { content:"";inline-size:.4rem;block-size:.85rem;margin-block-start:-.2rem;border:solid #1a1218;border-width:0 3px 3px 0;transform:rotate(42deg); }
-.guide-app .page-box label b { display:block;font:600 1.14rem Georgia,serif;color:#f5e2b5; }
-.guide-app .page-box small { display:block;margin-block-start:.1rem;color:#cdbfae;font-size:.9rem;line-height:1.4; }
-.guide-app .page-box > button { padding:.42rem .8rem;background:transparent;font-size:.92rem; }
-.guide-app .page-box-missing { flex-basis:100%;padding:.6rem .9rem;border-inline-start:3px solid #a8674f;border-radius:0 8px 8px 0;background:#3a211f99; }
-.guide-app .page-box-missing b { color:#ffcfae; }
-.guide-app .page-reminder { display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;margin:-.9rem 0 1.3rem !important;padding:.6rem 1.1rem;border-inline-start:3px solid #cfad73;border-radius:0 8px 8px 0;background:#2d232a80;color:#f0cf8e;font-size:.96rem; }
-.guide-app .page-reminder button { padding:0;border:0;background:none;color:#ffdfa5;font:inherit;text-decoration:underline;cursor:pointer; }
-.guide-app .guide-markdown table.live-table { display:table;width:100%;margin:.9rem 0 1.2rem; }
-.guide-app .live-table caption { padding-block-end:.4rem;text-align:start;font:600 1.1rem Georgia,serif;color:#f5e2b5; }
-.guide-app .live-table :is(th,td):first-child { width:2.2rem;text-align:center; }
-.guide-app .live-table input { margin:0;cursor:pointer; }
-.guide-app .live-table small { display:block;color:#ffb79c;font-size:.88rem;line-height:1.4; }
-.guide-app .guide-markdown .live-table tr.made td { background:#2c4a2f80;color:#b4dba5; }
-.guide-app .not-tracked { display:inline-block;margin-inline-start:.45rem;padding:0 .45rem;border:1px solid #5a6178;border-radius:999px;color:#aab1c2;font-size:.76rem;line-height:1.5; }
-@media (max-width:640px) {
-  .guide-app .page-box > button { margin-inline-start:2.55rem; }
-  .guide-app .guide-markdown .live-table :is(th,td) { padding:.35rem .45rem; }
-}
 .guide-app[data-own-ai] :is(#settings-connection,#guide-plan-status,label:has(#guide-turbo),label:has(#live)) { display:none!important; }
 .guide-app[data-open-accounts] #login:not([hidden]) { display:grid;gap:.9rem;max-width:26rem; }
 .guide-app[data-open-accounts] #login :is(h2,p) { margin:0; }

@@ -108,17 +108,15 @@ async function goToTop(turnTo){
   if(!turnTo||!current)return;
   const key='guide-first:'+current.id,seen=localStorage.getItem(key),at=String(turnTo.at);
   if(!shown)return;
-  const stayed=seen===null&&shown.startsWith('live-')&&(!boxed||!turnTo.at);
+  const stayed=seen===null&&shown.startsWith('live-');
   if(stayed)localStorage.setItem(key,at);
   if(stayed||seen===at||!entryFor(turnTo.page)||!reader.getBoundingClientRect().height)return;
   const campaign=current.id;
   await openSection(turnTo.page);
   if(campaign!==current?.id||shown!==turnTo.page)return;
   localStorage.setItem(key,at);
-  if(turnTo.box)toBox(turnTo.box);
 }
-let asking=false,asked=0,question=null,livePages=null,boxed=false;
-function setBoxed(value){if(boxed!==value){boxed=value;if(shown)showPage(shown);}}
+let asking=false,asked=0,question=null,livePages=null;
 const NO_ANSWER=30_000;
 async function askNext(){
   if(!current||asking||!livePages&&Date.now()-lastTurn<90_000)return;
@@ -130,7 +128,6 @@ async function askNext(){
   try{
     const answer=await api('guide.prepareNext',{campaign,...(page?{page}:{start:false}),using:using(),here:here(),idle:Date.now()-touched,stamp:livePages},question.signal);
     if(campaign===current?.id){
-      setBoxed(answer.boxed===true);
       livePages=!answer.live?null:answer.documents&&!updatePages(answer.documents)?'again':answer.stamp;
       const entry=entryFor(shown);
       if(livePages&&entry&&!entry.loading)loadEntry(entry).catch(()=>{});
@@ -142,40 +139,6 @@ async function askNext(){
 }
 setInterval(()=>{if(livePages||Date.now()-asked>=30_000)void askNext();},2_000);
 document.addEventListener('guide-ticked',()=>void askNext());
-function toBox(name){
-  const card=entryFor(shown)?.element.querySelector('.page-box[data-box="'+name+'"]');
-  if(!card)return;
-  reader.scrollTop+=card.getBoundingClientRect().top-reader.getBoundingClientRect().top-8;
-  persistReading();
-}
-const pressed=new Map();
-async function press(at,fields){
-  const campaign=current?.id,page=at.closest('[data-section]')?.dataset.section,check=at.matches('input')?at:null,key=json(fields),click=Symbol(key);
-  if(!campaign||!page)return;
-  const holder=at.closest('.page-box,td');
-  holder.querySelector('.tick-problem')?.remove();
-  pressed.set(key,click);
-  if(check?.dataset.tableRow)check.closest('tr').className=check.checked?'made':'';
-  try{await api('guide.pageBox',{campaign,page,...fields,...(check?{done:check.checked}:{})},AbortSignal.timeout(NO_ANSWER));}
-  catch(error){
-    if(pressed.get(key)!==click)return;
-    if(check){check.checked=!check.checked;if(check.dataset.tableRow)check.closest('tr').className=check.checked?'made':'';}
-    const note=line(holder,'Not saved: '+(error?.message??'The app could not be reached.'),'small');
-    note.className='tick-problem';note.setAttribute('role','alert');
-    return;
-  }
-  document.dispatchEvent(new CustomEvent('guide-ticked'));
-}
-const json=JSON.stringify;
-archive.addEventListener('change',({target})=>{
-  if(target.dataset.pageBox)void press(target,{box:target.dataset.pageBox});
-  else if(target.dataset.tableRow)void press(target,{step:Number(target.dataset.tableStep),row:Number(target.dataset.tableRow)});
-});
-archive.addEventListener('click',({target})=>{
-  if('boxRetry' in target.dataset)void press(target,{retry:true});
-  else if('toMiddle' in target.dataset)toBox('middle');
-  else if('boxOff' in target.dataset){by('companion-chat-tab').click();by('message').focus({preventScroll:true});}
-});
 document.addEventListener('guide-turn',({detail})=>{
   if(!detail.result?.prepared&&!detail.result?.routeDocument)lastTurn=Date.now();
   setNextState(detail.result?.routeDocument?(detail.result.continueReady?'offered':'none'):nextState);
@@ -281,59 +244,7 @@ function drawSources(body,record){
     }
   }
 }
-function renderBlocks(parent,record){
-  const page=line(parent,'','div');page.className='guide-markdown';
-  for(const block of record.content.blocks){
-    if(typeof block.markdown==='string')page.append(...renderMarkdown(document.createElement('div'),block.markdown,{title:record.title}).children);
-    else if(block.table)page.append(drawTable(block.table));
-    else if(block.box)page.append(drawBox(block));
-    else if(block.reminder){
-      const note=line(page,'','p');note.className='page-reminder';
-      line(note,'Did you check the middle box? The guide can’t continue without it.','span');
-      const jump=line(note,'Take me there','button');jump.type='button';jump.dataset.toMiddle='';
-    }
-  }
-  return page;
-}
-function drawBox({box,title,note,done,missing,retry}){
-  const card=document.createElement('div');card.className='page-box';card.dataset.box=box;card.dataset.done=String(done);
-  const label=line(card,'','label'),check=line(label,'','input');check.type='checkbox';check.checked=done;check.dataset.pageBox=box;
-  const words=line(label,'','span');line(words,title,'b');line(words,note,'small');
-  if(retry){const again=line(card,'Try again','button');again.type='button';again.dataset.boxRetry='';}
-  const off=line(card,'Something off?','button');off.type='button';off.dataset.boxOff='';
-  if(missing){
-    const lost=line(card,'','div');lost.className='page-box-missing';
-    line(lost,'Your last save doesn’t show:','b');
-    const list=line(lost,'','ul');for(const name of missing)line(list,name,'li');
-    line(lost,'It goes away once a save has it.','small');
-  }
-  return card;
-}
-const NOT_TRACKED='Your save doesn’t show this, so the guide can’t count it.';
-function drawTable({step,title,rows}){
-  const table=document.createElement('table');table.className='live-table';
-  line(table,title,'caption');
-  const head=table.createTHead().insertRow();for(const name of ['','Item','Materials you have / need'])line(head,name,'th');
-  const body=table.createTBody();
-  for(const row of rows){
-    const item=body.insertRow();item.className=row.mine?'made':'';
-    const check=line(item.insertCell(),'','input');check.type='checkbox';check.checked=row.mine;check.dataset.tableStep=step;check.dataset.tableRow=row.id;check.setAttribute('aria-label',row.name);
-    const name=item.insertCell();line(name,row.name,'span');
-    if(!row.seen)untracked(name);
-    if(row.note)line(name,row.note,'small');
-    const needs=item.insertCell();
-    if(row.level)line(needs,'Now '+(row.level.have??0)+' / '+row.level.need,'div');
-    for(const need of row.needs){
-      const amount=line(needs,need.name+(need.have!==null?' '+need.have+(need.need?' / '+need.need:''):need.need?' × '+need.need:''),'div');
-      if(need.have===null)untracked(amount);
-      if(need.note)line(amount,need.note,'small');
-    }
-  }
-  return table;
-}
-function untracked(parent){const tag=line(parent,'not tracked','span');tag.className='not-tracked';tag.title=NOT_TRACKED;}
 function renderPage(parent,record){
-  if(record.content.blocks)return renderBlocks(parent,record);
   const markdown=record.content.markdown,heading=markdown.match(/^#{1,6}[ \t]+([^\n]+)(?:\n|$)/mu);
   const page=renderMarkdown(parent,heading?.[1].trim()===record.title?
     (markdown.slice(0,heading.index)+markdown.slice(heading.index+heading[0].length)).trim():markdown,{title:record.title});
@@ -397,7 +308,7 @@ function drawPager(container,{lists}){
     showStuck();
   };
   if(!page)return;
-  if(book.pages.length<2&&!(newest&&nextOffered())){if(!boxed)stuck();return;}
+  if(book.pages.length<2&&!(newest&&nextOffered())){stuck();return;}
   const step=(label,target,name)=>{
     const item=button(container,label,async()=>{if(target)await openSection(target.id);});
     item.className='page-step';item.dataset.step=name;item.disabled=!target;
@@ -428,7 +339,7 @@ function drawPager(container,{lists}){
       select.addEventListener('change',run(async()=>{await openSection(select.value);}));
     }
   }
-  if(!boxed)stuck();
+  stuck();
   if(newest&&nextOffered()){
     const item=button(container,'Next page ›',async()=>{archive.querySelector('[data-section-continue]')?.click();});
     item.className='page-step';item.dataset.step='next';
@@ -534,7 +445,7 @@ export async function loadWorkspace(snapshot,oldPosition){
   if(changed){
     nextState='none';livePages=null;
     const campaign=current.id;
-    api('guide.prepareNext',{campaign,start:false,using:using()}).then(({state,stamp,boxed:two})=>{if(campaign===current?.id){livePages=stamp?'new':null;setBoxed(two===true);setNextState(state);}},()=>{});
+    api('guide.prepareNext',{campaign,start:false,using:using()}).then(({state,stamp})=>{if(campaign===current?.id){livePages=stamp?'new':null;setNextState(state);}},()=>{});
   }
   const key=snapshot.campaign.id+'|'+snapshot.documents.map(row=>row.id+':'+row.revision).join(',');
   const grew=drawnKey!==key;
