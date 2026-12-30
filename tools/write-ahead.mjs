@@ -1,13 +1,16 @@
+// Has an AI write a guide ahead: plan, look, write, check, fix, cut. All its instructions are in here.
 import { spawn } from 'node:child_process';
 import { copyFile, cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { authorRules } from '../../phase4c/author-voice.mjs';
-import { BOOK_FILE, usable } from '../../phase4c/guide-book.mjs';
+import { writingRules } from '../app/writing-rules.mjs';
+import { ownFolder } from '../app/claude-writer.mjs';
+import { BOOK_FILE, usable } from '../app/written-ahead.mjs';
 
 const MODEL = 'claude-opus-5-6';
 const BREAK = 10 * 60_000, LONGEST = 6 * 3_600_000;
-const SHARE = { five_hour: 0.5, seven_day: Date.now() < Date.UTC(2027, 0, 4, 11) ? 0.9 : 0.4 };
+// The most of a plan it takes before it rests: the other half of five hours and most of the week stay yours.
+const SHARE = { five_hour: 0.5, seven_day: 0.4 };
 const there = path => stat(path).then(() => true, () => false);
 const text = path => readFile(path, 'utf8').catch(() => '');
 const say = words => console.log(new Date().toISOString().slice(11, 19) + ' ' + words);
@@ -20,6 +23,7 @@ known/ holds what we have of this game's own files, if anything: its things and 
 const PAGE_FORM = `The page is one file:
 title: <its number in the book and a name, "3 — A quiet day at the office">
 area: <the chapter or region>
+sources: <every site and video channel this page got its facts from, as [name](address of that very page), with commas between. Only what was really used>
 intro: <two or three sentences: what this page is, the level they come in at and the one they leave with>
 
 ## place: <chapter or region / the place's name as the game says it>
@@ -37,7 +41,7 @@ Read what is in known/ and lists.json first, then research the game front to bac
 - everything that can be missed: where it is, when it opens, when it shuts, what shuts it, what it's for, and who says so
 - what gives what: which find makes a later fight easy, what is worth doing early, what looks good and is a trap, what everybody hoards and where they should use it
 - where they should stand (level, gear, or what this game measures it by) at each point, and how to get there without a chore. Say when that is your own estimate
-- the order you'd play it in, and why. Where the way everybody takes is worse than another, take the other
+- the order that works best, and why. Where the way everybody takes is worse than another, take the other
 - which videos show the whole way without cuts, with the address of each, and which part of the game is in which
 - what you couldn't find out, and where to look once you're there
 Then pages.json: [{"id": "1-1", "title": "...", "area": "...", "covers": "from where to where, and what is in it"}], from the first minute to the last thing. One page is one sitting: a stretch with a natural end, that somebody can finish without having to stop in the middle. And later.txt: the ids of the videos the pages will need (the part after "v="), one to a line, in the order of the pages; their pictures are made while you write.
@@ -73,9 +77,10 @@ Don't take the notes in seen/${page.id}.md for true either: go to what they are 
 - At every question, fight and shutting door: what does yes do, what does no do, what does losing cost, can they try again, when is it over. Is the advice right, and is something missing that would hurt?
 - Do they have each thing before they are told to use it? Does it fit with what the pages before said? Are two things said twice the same both times?
 - Weaknesses, numbers, names, counts, video moments.
+- Is every site it got facts from on the "sources" line? Is a sentence taken over from one of them? Does a line sound as if the writer had played the game?
 Name what sends them the wrong way, costs them something, has them miss something or tells them a thing that isn't so. A line that is right but could say more is not wrong, and neither is a thing left out that they'd get through without: every line added is one they have to read in the middle of a fight. Say only what you looked up, no guesses. Answer with a list, the worst first: the line, what is wrong, how you know, what it should say. After it, what you could not confirm anywhere. If you found nothing wrong, the first line of your answer is NOTHING WRONG.` },
 
-  player: { effort: 'medium', tools: 'read', prompt: (game, page) => `You are playing ${game}, for the first time or the first time in years. You are on the couch with a controller, the guide lies open next to you. You get lost easily and annoyed quickly, and you want everything in the game. Read pages/${page.id}.md once, line by line, as if you did each line, after a look at the end of the page before it. (The lines "## place:" and "gets:" are not on your page. Maps named on it are in known/maps/.) Read nothing else and look nothing up.
+  player: { effort: 'medium', tools: 'read', prompt: (game, page) => `This is a test of a page of a guide to ${game}. Read it the way somebody would who plays the game for the first time, on the couch with a controller, the guide open next to them: gets lost easily, gets annoyed quickly, wants everything in the game. Read pages/${page.id}.md once, line by line, as if you did each line, after a look at the end of the page before it. (The lines "## place:" and "gets:" are not on your page. Maps named on it are in known/maps/.) Read nothing else and look nothing up.
 Then say how it was, with the line each time:
 1. where you'd stop and not know where to go, what to press, what to wear, what is meant, or whether you did it right
 2. where two lines contradict each other, or a word means two things
@@ -84,7 +89,7 @@ Then say how it was, with the line each time:
 5. the five things you'd change, with your words for them` },
 
   fix: { effort: 'high', tools: 'work', prompt: (game, page, round, machine, withPlayer) => `Page ${page.id} of your guide to ${game}, pages/${page.id}.md, was read by others. What they say is in checks/: ${page.id}-${round}-facts.md${withPlayer ? ` and ${page.id}-${round}-player.md` : ''}.
-Each thing the fact checker found: look at it yourself, then mend it or, when they are wrong, leave it. What nobody could confirm goes; only when leaving it out could cost them something does it stay, with half a word that it isn't sure. What stopped the player gets a line that wouldn't have stopped them; if you don't know which way to turn there, find out (seen/, stills/, known/). In matters of taste you are the author: take what makes it better, and keep what makes it yours.
+Each thing the fact checker found: look at it yourself, then mend it or, when they are wrong, leave it. What nobody could confirm goes; only when leaving it out could cost them something does it stay, with half a word that it isn't sure. What stopped the player gets a line that wouldn't have stopped them; if you don't know which way to turn there, find out (seen/, stills/, known/). In matters of taste you decide: take what makes it better, and leave the rest.
 Mended doesn't mean longer. The new line takes the place of the old one, and doesn't argue: who said it, who disagrees and what you don't know belongs into seen/, never on the page. When a line needs a second one to excuse it, both are usually wrong.${machine.length ? '\nThe program says, too:\n- ' + machine.join('\n- ') : ''}
 Mend the page itself so that it reads as if it had always been that way, no notes in it. ${page.id === '1-1' ? '' : 'If a page before this one has to change for it, change it too. '}If run.md or seen/ was wrong, put it right there as well.
 
@@ -93,13 +98,13 @@ ${PAGE_FORM}
 Then write checks/${page.id}-${round}-done.md: what you changed, and what you left and why.` },
 };
 
-jobs.shape = { effort: 'high', tools: 'work', prompt: (game, page) => `Page ${page.id} of your guide to ${game}, pages/${page.id}.md, is right now. It was read by others and mended, and every remark left something behind: a warning, an "if", a line that excuses another. Nobody has read it as a whole since. You do that now, as the author.
+jobs.shape = { effort: 'high', tools: 'work', prompt: (game, page) => `Page ${page.id} of your guide to ${game}, pages/${page.id}.md, is right now. It was read by others and mended, and every remark left something behind: a warning, an "if", a line that excuses another. Nobody has read it as a whole since. You do that now.
 Read the page before it first, for the voice and the pace. Then read this one from top to bottom at the speed of somebody who looks up from a game, and give it its shape back:
 - What they'd find by themselves, what makes no difference, what is there only to be on the safe side: out. What was said once isn't said again.
 - A fight gets as many lines as it is hard, and they are read while it is going on: what kills, how to see it coming, what to do. One that lasts a minute doesn't need more than a handful.
 - An "if" for the few who did it another way costs everybody else a line. Keep the ones that would leave somebody stuck, let the others go.
-- Doubts, distances, who says so and who doesn't: out, unless not knowing it could cost them something.
-- Where it reads like a manual, say it the way you would on the couch. Where there is room for it, be funny; where the page has lost a good line, give it a new one.
+- Doubts, distances, who says so and who doesn't: out of the steps (the "sources" line stays whole), unless not knowing it could cost them something.
+- Where it reads like a manual, say it the way a friend on the couch would. A line that sounds as if you had played the game yourself: out. Where there is room for it, be funny; where the page has lost a good line, give it a new one.
 What stays, all of it: the way with every turn, every thing they get with its name, map and video moment, every fight and save, what can be missed for good, where a choice leads, what to wear when it changes. Don't bring in anything new about the game, and change no left into a right.
 
 ${PAGE_FORM}
@@ -108,15 +113,19 @@ Then write checks/${page.id}-shape.md: what went, and what you'd still like bett
 
 export function readPage(id, file) {
   const [head, ...parts] = file.replaceAll('\r\n', '\n').split(/^## place: /mu), of = name => head.match(new RegExp('^' + name + ': (.*)$', 'mu'))?.[1].trim();
-  return { id, title: of('title'), area: of('area'), intro: of('intro') ?? '', steps: parts.map(part => {
+  const sources = of('sources') ?? '', page = { id, title: of('title'), area: of('area'), intro: of('intro') ?? '', steps: parts.map(part => {
     const [place, second = '', ...rest] = part.split('\n'), has = second.startsWith('gets:');
     return { text: (has ? rest : [second, ...rest]).join('\n').trim(), place: place.trim(),
       gets: !has ? [] : second.slice(5).split(';').map(one => one.trim()).filter(Boolean).map(one => { const at = one.lastIndexOf(' @ '); return at < 0 ? { name: one, in: '' } : { name: one.slice(0, at).trim(), in: one.slice(at + 3).trim() }; }) };
   }) };
+  // The credit stands at the end of the page, where the player sees it.
+  if (sources && page.steps.length) page.steps.at(-1).text += '\n\nLooked up on: ' + sources;
+  return { ...page, sources };
 }
 export function wrongWith(page, lists) {
   const wrong = [], { wrong: form } = usable([page]);
   if (form) wrong.push(form + '.');
+  if (!/\]\(https:\/\//u.test(page.sources ?? '')) wrong.push('The page names no sources. Put every site it got facts from on the "sources" line, with its address.');
   const counted = lists && new Map(lists.map(list => [list.title, new Set(list.entries)]));
   for (const step of page.steps) {
     const name = step.text.split('\n')[0];
@@ -171,12 +180,12 @@ export function writeBook({ work, title, publish = null, ask, stills, many = Inf
       await Promise.all([[facts, 'facts'], ...(withPlayer ? [[player, 'player']] : [])].map(async ([to, job]) => { if (!await there(to)) await writeFile(to, await ask(job, jobs[job].prompt(title, page))); }));
       const machine = wrongWith(readPage(page.id, await text(path)), lists);
       if (!withPlayer && !machine.length && /^\W*NOTHING WRONG/u.test(await text(facts))) return true;
-      await ask('fix', authorRules + '\n\n' + jobs.fix.prompt(title, page, name, machine, withPlayer));
+      await ask('fix', writingRules + '\n\n' + jobs.fix.prompt(title, page, name, machine, withPlayer));
       await left(done, 'fix');
       return false;
     };
     await round(1, true);
-    if (!await there(shape)) { await ask('shape', authorRules + '\n\n' + jobs.shape.prompt(title, page)); await left(shape, 'shape'); }
+    if (!await there(shape)) { await ask('shape', writingRules + '\n\n' + jobs.shape.prompt(title, page)); await left(shape, 'shape'); }
     say(page.id + (await round(2, false) ? ': nothing wrong any more.' : ': mended after the second check.'));
   };
   return (async () => {
@@ -189,7 +198,7 @@ export function writeBook({ work, title, publish = null, ask, stills, many = Inf
       if (!page || written >= many) return written;
       say('Page ' + page.id + ', ' + page.title);
       await look(page);
-      if (!await there(file('pages', page.id + '.md'))) { await ask('write', authorRules + '\n\n' + jobs.write.prompt(title, page)); await left(file('pages', page.id + '.md'), 'write'); }
+      if (!await there(file('pages', page.id + '.md'))) { await ask('write', writingRules + '\n\n' + jobs.write.prompt(title, page)); await left(file('pages', page.id + '.md'), 'write'); }
       await check(page);
       const pages = []; for (const { id } of [...have, page]) { const own = await text(file('pages', id + '.md')); pages.push(own ? readPage(id, own) : have.find(one => one.id === id)); }
       await keep(pages, await planned()); written++;
@@ -205,9 +214,9 @@ const run = (program, args, options = {}) => new Promise((resolveRun, reject) =>
   child.on('close', code => code === 0 ? resolveRun(out) : reject(Object.assign(Error(problem.trim() || out.slice(-600) || program + ' ended with ' + code), { out })));
 });
 
-async function main([workFolder, home, pages]) {
+export async function main([workFolder, home, pages]) {
   const work = resolve(workFolder), folder = process.env.GGC_CLAUDE_FOLDER;
-  if (!home || !folder) throw Error('Use: write-guide-book.mjs <work folder> <folder of the game in tracker-programs> [pages], with GGC_CLAUDE_FOLDER.');
+  if (!home || !folder) throw Error('Use: author.mjs <work folder> <folder of the game in tracker-programs> [pages], with GGC_CLAUDE_FOLDER.');
   await mkdir(join(work, 'known'), { recursive: true });
   for (const name of ['reference', 'maps', 'maps.json', 'videos.json']) if (await there(join(home, name))) await cp(join(home, name), join(work, 'known', name), { recursive: true });
   if (!await there(join(work, BOOK_FILE)) && await there(join(home, BOOK_FILE))) await copyFile(join(home, BOOK_FILE), join(work, BOOK_FILE));
@@ -221,7 +230,7 @@ async function main([workFolder, home, pages]) {
   const askOnce = async (job, prompt) => {
     const files = jobs[job].tools === 'work' ? 'Read,Glob,Grep,Write,Edit' : 'Read,Glob,Grep', web = job === 'player' ? '' : ',WebSearch,WebFetch';
     const allowed = [...files.split(',').map(tool => tool + '(./**)'), ...(web ? ['WebSearch', 'WebFetch'] : [])];
-    const env = { PATH: process.env.PATH, LANG: 'C.UTF-8', HOME: folder, CLAUDE_CONFIG_DIR: join(folder, 'config'), DISABLE_AUTOUPDATER: '1' };
+    const env = { ...ownFolder(folder), DISABLE_AUTOUPDATER: '1' };
     const rest = restUntil(windows) + 60_000 - Date.now();
     if (rest > 0) { say('  rests until ' + new Date(Date.now() + rest).toISOString().slice(5, 16).replace('T', ' ') + ', the rest of the plan is the owner\'s'); await new Promise(done => setTimeout(done, rest)); }
     const from = Date.now(), told = events(await run(process.env.GGC_CLAUDE_PROGRAM ?? 'claude', ['-p', '--model', MODEL, '--effort', jobs[job].effort, '--tools', files + web, '--allowedTools', allowed.join(','),
@@ -244,13 +253,16 @@ async function main([workFolder, home, pages]) {
   };
   const stillsOf = async id => {
     if (await there(join(pictures, id + '-01.jpg')) || await there(join(pictures, id + '.txt'))) return;
+    // Looking at a video means downloading it for a moment, and YouTube's terms don't allow that without permission. So it only happens when the person says yes.
+    if (process.env.GGC_LOOK_AT_VIDEOS !== '1') { await writeFile(join(pictures, id + '.txt'), 'No pictures of this video: looking at videos is not turned on. Use maps and what people wrote.\n'); return; }
     const wait = waitUntil - Date.now(); if (wait > 0 && !refused) await new Promise(done => setTimeout(done, wait));
     if (refused) throw refused;
     const at = pictures, note = reason => writeFile(join(at, id + '.txt'), 'No pictures of this video: ' + reason + '\n');
     try {
       await run('yt-dlp', ['--no-playlist', '--js-runtimes', 'node:' + process.execPath, '--no-cache-dir', '--retries', '1', '--extractor-retries', '0', '--no-progress', '-q', '-o', id + '.video',
         '-f', 'bv*[height<=480][vcodec^=avc1]/bv*[height<=480]', 'https://www.youtube.com/watch?v=' + id], { cwd: at, timeout: 1_800_000 });
-      await run('nice', ['-n', '15', 'ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', id + '.video', '-vf', 'fps=1/5,scale=384:-2,tile=5x6', '-q:v', '4', './' + id + '.part-%02d.jpg'], { cwd: at });
+      const cut = ['-nostdin', '-v', 'error', '-y', '-i', id + '.video', '-vf', 'fps=1/5,scale=384:-2,tile=5x6', '-q:v', '4', './' + id + '.part-%02d.jpg'];
+      await (process.platform === 'win32' ? run('ffmpeg', cut, { cwd: at }) : run('nice', ['-n', '15', 'ffmpeg', ...cut], { cwd: at }));
       for (const name of (await readdir(at)).filter(name => name.startsWith(id + '.part-'))) await rename(join(at, name), join(at, name.replace('.part-', '-')));
       say('  pictures of ' + id);
     } catch (error) {

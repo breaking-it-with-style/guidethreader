@@ -1,3 +1,4 @@
+// Turns MANUAL.md into manual.html.
 // Turns MANUAL.md into manual.html, the pretty one. Change the words in MANUAL.md, then run:
 //   node tools/make-manual.mjs
 import { readFile, writeFile } from 'node:fs/promises';

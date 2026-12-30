@@ -2,7 +2,7 @@
 //   node tools/try-tracker.mjs <reader.js> <save file> [more save files]
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
-import { runReader } from '../phase4c/tracker-runner.mjs';
+import { runReader } from '../app/tracker-runner.mjs';
 
 const [reader, ...saves] = process.argv.slice(2);
 if (!reader || !saves.length) { console.error('Usage: node tools/try-tracker.mjs <reader.js> <save file> [more save files]'); process.exit(1); }
