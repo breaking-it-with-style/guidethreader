@@ -247,7 +247,7 @@ The app doesn't write anything by itself. All the writing comes from an AI, and 
 | | You need | How it works |
 |---|---|---|
 | [ChatGPT](#with-chatgpt) | ChatGPT Plus or Pro. OpenAI says Go and Business can do it too. | You sign in with ChatGPT, and the app uses what's in your plan. |
-| [Claude](#with-claude) | A Claude plan that has Claude Code in it, and Claude Code installed | The app runs Claude Code in the background, without a window. That's called headless. You never have to type anything in it. |
+| [Claude](#with-claude) | A Claude plan that has Claude Code in it, and Claude Code installed | Basically the same thing as signing in with ChatGPT. You sign in with Claude, and the app uses what's in your plan. No API key. It runs Claude Code in the background, without a window. That's called headless. You never have to type anything in it. |
 | [Something else](#something-else) | Some coding, or an AI that does it for you | You wire it up yourself |
 
 > [!WARNING]
@@ -294,6 +294,8 @@ It says **ChatGPT is connected** now. That's it. Go to **Library**, pick your ga
 
 ### With Claude
 
+It's basically the same thing as signing in with ChatGPT, just with a program in between. It uses your Claude plan, the one you already pay for. You don't need an API key, so there's no extra bill for tokens.
+
 **Part one, get Claude Code.** That's a program from Anthropic, it's how the app talks to Claude.
 
 1. Go to [claude.com/claude-code](https://claude.com/claude-code) and install it like it says there.
@@ -312,7 +314,7 @@ It says **ChatGPT is connected** now. That's it. Go to **Library**, pick your ga
 2. Click **Settings** and check **Claude writes my guide pages**.
 3. Go to **Library**, pick your game, open **Guide** and ask for the first page.
 
-There's no limit you can set for one app here, so look at your usage now and then. You find it on claude.ai under **Settings**, **Usage**.
+There's no limit you can set for one app here, so look at your usage now and then. You find it on claude.ai under **Settings**, **Usage**. Is there a switch for usage credits, and it's on? Turn it off, then it can never cost you extra.
 
 **Changed your mind?** Uncheck it in **Settings**. To sign it out completely, close the app and delete the folder `data/my-guides/claude`.
 
@@ -400,6 +402,7 @@ You start it with `node app/game-helper.mjs`. The little installer I had for it 
 | **Free play & audit** | No route. It tells you what you missed. |
 | **Whole pages, step list, written ahead** | The three builds of this. [What was different](THE-THREE-BUILDS.md) |
 | **Headless** | A program running in the background, without a window |
+| **API key** | The other way to use an AI. You pay for every bit it reads and writes (that's tokens), on top of your plan. You don't need one here. |
 | **Plan** | What you pay ChatGPT or Claude for every month. The app uses what's in there. |
 | **Progress audit** | What you've done and what you've missed so far |
 | **Adventure memory** | What the guide remembers about your playthrough. You can correct it. |
