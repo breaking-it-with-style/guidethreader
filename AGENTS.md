@@ -103,7 +103,7 @@ People who write guides do this for a living or for love, and an AI project gets
 
 **About guides**
 
-1. The AI can't tell which source is right. Two sites that agree may have copied each other. The game's own files were the only thing that never lied.
+1. The AI can't tell which source is right, and it sounds just as sure when it's wrong. The player only finds out by walking there. Two sites that agree may have copied each other. It also mixes up things its source had right, and fills holes with something that sounds right: two chests 13 seconds apart in a video became "close together", and they were in different rooms. Labels are claims too: chapter names under a video were typed by somebody, so look at the picture. Videos are good for collectibles, but expensive, and they don't always show everything. The game's own files are right about what exists and where, which helps trackers more than guides: they don't say how to get there.
 2. Pages were correct about *what* and useless about *how to get there*. Text on the web rarely says which way to turn. Looking at stills from videos fixed that, at a price: 13 million tokens and 593 rounds for one page.
 3. Most of the cost is reading the same things again, not writing.
 4. Every rule added to fix a bad page made the next pages stiffer. A short description of how it should sound plus one good example did more than a long list of dos and don'ts.
