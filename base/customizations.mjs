@@ -1,3 +1,4 @@
+// The instructions a player gives their guide, with all older versions.
 import { decode, demand, hash, json, normalize, text, uid } from './contracts.mjs';
 
 const occasions=['throughout','departure'];

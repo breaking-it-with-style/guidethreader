@@ -1,3 +1,4 @@
+// Keeps facts together with where they came from.
 import { decode, json, uid, hash, normalize, scope, text, demand } from './contracts.mjs';
 import { availabilityRules, validateAvailability } from './availability.mjs';
 

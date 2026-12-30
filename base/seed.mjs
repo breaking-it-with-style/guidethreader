@@ -1,6 +1,7 @@
+// Puts the made-up game into an empty database.
 import { readFileSync } from 'node:fs';
 import { stages } from './contracts.mjs';
-const {editionData,campaigns}=JSON.parse(readFileSync(new URL('../guide/fixtures.json',import.meta.url),'utf8'));
+const {editionData,campaigns}=JSON.parse(readFileSync(new URL('./example-game.json',import.meta.url),'utf8'));
 
 export function seed(db,catalogue) {
   if(db.setting('seed.phase2'))return;
@@ -10,7 +11,7 @@ export function seed(db,catalogue) {
       for(const [sequence,objective] of edition.objectives.entries()) {
         const requirements=objective.requirements.map(p=>({kind:p.kind==='objective'?stages(p.stage):p.kind,key:p.key,value:p.value}));
         const criteria=objective.criteria.map(c=>({...c,stage:stages(c.stage)}));
-        catalogue.install(edition.edition,{...objective,region:edition.chapter,requirements,criteria,stage:'main',sequence},{fixture:true,source:'guide/fixtures.json',edition:edition.version});
+        catalogue.install(edition.edition,{...objective,region:edition.chapter,requirements,criteria,stage:'main',sequence},{fixture:true,source:'base/example-game.json',edition:edition.version});
       }
       catalogue.revise(edition.edition);
     }

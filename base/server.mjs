@@ -1,3 +1,4 @@
+// The web server: sessions, addresses, and who gets in.
 import { createServer } from 'node:http';
 import { mkdir, readFile, copyFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
@@ -14,7 +15,7 @@ import { ModelGate, officialBackend } from './model.mjs';
 import { demand, text, decode, json, uid, hash, safeError, SUBSTANTIVE_MODEL } from './contracts.mjs';
 
 const location=fileURLToPath(new URL('.',import.meta.url));
-const home=fileURLToPath(new URL('../data/phase4',import.meta.url));
+const home=fileURLToPath(new URL('../data/base',import.meta.url));
 const assets=new Map([['/',['index.html','text/html']],['/ui.js',['ui.js','text/javascript']],['/style.css',['style.css','text/css']]]);
 async function body(request,limit=32_000_000){
   demand(request.headers['content-type']?.split(';')[0]==='application/json','json_required','JSON request required.',415);
@@ -25,7 +26,7 @@ async function body(request,limit=32_000_000){
   return value;
 }
 const HELD_KEY='heldStatus';
-export async function startPhase4({directory=home,port=18766,listenHost='127.0.0.1',provider,fetcher,allowedHosts,extend,boundary,seedFixtures=true,
+export async function startBase({directory=home,port=18766,listenHost='127.0.0.1',provider,fetcher,allowedHosts,extend,boundary,seedFixtures=true,
   openAccounts=false,holdAfter=20_000,beatEvery=10_000}={}){
   await mkdir(directory,{recursive:true});
   const db=new GuideDB(join(directory,'development.sqlite'));
@@ -34,7 +35,7 @@ export async function startPhase4({directory=home,port=18766,listenHost='127.0.0
   const research=new Research(db,catalogue,fetcher,allowedHosts);
   const adapter=provider??officialBackend();
   const extension=extend?.({db,catalogue,research,adapter,directory});
-  const cookieName=boundary?.cookieName??extension?.cookieName??'ggc4';
+  const cookieName=boundary?.cookieName??extension?.cookieName??'guide-base';
   const cookieFlags='; HttpOnly; SameSite=Strict; Path=/'+(boundary?'; Secure':'');
   const cookie=request=>request.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);
   const queue=new WorkQueue(db,extension?.gate??new ModelGate(db,adapter),research,extension?.workflow);
@@ -104,7 +105,7 @@ export async function startPhase4({directory=home,port=18766,listenHost='127.0.0
         let data=await readFile(added?file:join(location,file),binary?undefined:'utf8');
         if(decorate)data=await decorate(data);
         if(mime==='text/html'){
-          data=data.replace('__PHASE4_GUARD__',guard);
+          data=data.replace('__GUIDE_TOKEN__',guard);
           const seen='guide-page='+extension?.pageVersion;
           if(extension?.pageVersion&&!req.headers.cookie?.split(';').some(x=>x.trim()===seen)){
             res.setHeader('Clear-Site-Data','"cache"');
@@ -273,6 +274,6 @@ export async function startPhase4({directory=home,port=18766,listenHost='127.0.0
   return {server,db,queue,research,catalogue,close,port:server.address().port};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const app=await startPhase4({port:process.env.GGC4_PORT?Number(process.env.GGC4_PORT):18766});
-  console.log('Game Guide Creator Phase 4 is listening at http://127.0.0.1:'+app.port+'/');
+  const app=await startBase({port:process.env.GGC_BASE_PORT?Number(process.env.GGC_BASE_PORT):18766});
+  console.log('GuideThreader is listening at http://127.0.0.1:'+app.port+'/');
 }

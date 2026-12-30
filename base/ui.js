@@ -1,3 +1,4 @@
+// What runs on that page.
 const get=id=>document.getElementById(id);
 const token=document.querySelector('meta[name="guide-token"]').content;
 let current=null,games=[],campaigns=[],review=null;
