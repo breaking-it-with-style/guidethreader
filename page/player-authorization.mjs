@@ -1,5 +1,6 @@
+// The same for each player: their own sign-in, their own limit, their own yes.
 import { randomUUID } from 'node:crypto';
-import { demand, Fault, hash } from '../phase4/contracts.mjs';
+import { demand, Fault, hash } from '../base/contracts.mjs';
 import { APP_ID, classifyProvider, OwnerAuthorization } from './authorization.mjs';
 
 const settings={cap:90,creditsDisabled:true};

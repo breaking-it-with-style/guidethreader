@@ -1,3 +1,4 @@
+// In the browser: signing in, sending messages, connecting ChatGPT, and drawing text.
 const by = id => document.getElementById(id);
 const privateGuide=Boolean(document.body.dataset.privateGuide);
 const privatePlan=Boolean(document.body.dataset.privatePlan);
@@ -264,11 +265,12 @@ async function playerResponse(response,handle){
   pendingApproval={id:approval.id,handle};
   const account=approval.accountLabel?' ('+approval.accountLabel+')':'';
   by('approval-description').textContent=approval.operation+account+'. '+(approval.connect?
-    'ChatGPT will open to connect the account. The companion will wait here for it to finish.':
+    'Step 1 of 2: click Approve. ChatGPT opens in your browser. Sign in there, leave "Use your ChatGPT plan" on and click Continue. Then come back here.':
     approval.calls?'Approve up to '+approval.calls+' calls for this test.':
-      'Approve plan use for this player and continue here.');
+      approval.confirmSettings?'Step 2 of 2: you are signed in. Set a limit before you approve, so this app can\'t eat your whole plan.':'Approve plan use for this player and continue here.');
+  by('approval-settings').style.whiteSpace='pre-line';
   by('approval-settings').textContent=approval.connect?'':approval.confirmSettings?
-    'By approving, you confirm that you already saved a 90% limit and turned off app credits for Game Guide Creator Phase 4B in ChatGPT.':
+    '1. Click Open ChatGPT Usage, down here.\n2. Under App limits, find GuideThreader, set it to 90% or less and click Save. Not in the list yet? Look again after your first page.\n3. If there is a switch for credits, turn it off, so it can\'t cost you extra.\n4. Come back here and click Approve. That says you did this.':
     'Last approved settings you confirmed: '+settingsSummary(approval.settings);
   by('initial-settings').hidden=!approval.confirmSettings;
   by('approval-progress').textContent='';

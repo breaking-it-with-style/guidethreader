@@ -1,8 +1,9 @@
+// Answers the browser for this layer, and checks who is asking.
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { startPhase4 } from '../phase4/server.mjs';
-import { demand, hash, text, playerMessage } from '../phase4/contracts.mjs';
+import { startBase } from '../base/server.mjs';
+import { demand, hash, text, playerMessage } from '../base/contracts.mjs';
 import { OwnerAuthorization } from './authorization.mjs';
 import { PlayerAuthorization, viewSettings } from './player-authorization.mjs';
 import { officialCompanion } from './official.mjs';
@@ -11,8 +12,8 @@ import { IDENTITY, PublicDiscovery } from './discovery.mjs';
 
 const relative = path => fileURLToPath(new URL(path, import.meta.url));
 
-export function startPhase4B({ port = 18767, directory = relative('../data/phase4b'), provider = officialCompanion(), now, feature, ...options } = {}) {
-  return startPhase4({ ...options, directory, port, provider, extend(context) {
+export function startPage({ port = 18767, directory = relative('../data/page'), provider = officialCompanion(), now, feature, ...options } = {}) {
+  return startBase({ ...options, directory, port, provider, extend(context) {
     const { db, adapter, research } = context;
     const gate = new OwnerAuthorization(db, adapter, now);
     const discovery = new PublicDiscovery(db,research,options.publicFetcher);
@@ -88,7 +89,7 @@ export function startPhase4B({ port = 18767, directory = relative('../data/phase
       if(modelRequired(input,actor,normalUse)){
         demand(normalUse||actor.admin,'admin_required','Use your own ChatGPT plan for this player.',403);
         const authorization=normalUse?playerGate(actor):gate;
-        await authorization.verify(actor.id);
+        if(!(options.tryWithoutChatGpt&&input.op==='player.turn'))await authorization.verify(actor.id);
         activeSession(request);
         signal?.throwIfAborted();
       }
@@ -198,7 +199,8 @@ export function startPhase4B({ port = 18767, directory = relative('../data/phase
           'waiting_exists','This adventure already has a paused request. Continue or discard it first.',409);
       }
       const player=playerGate(actor);
-      let offer=await player.approvalDetails();
+      // On your own PC another AI, or a finished guide, may do without ChatGPT. So it tries first and only asks when it has to.
+      let offer=options.tryWithoutChatGpt&&input.op==='player.turn'?null:await player.approvalDetails();
       if(!offer){
         let dispatched=false;
         try{
@@ -248,13 +250,13 @@ export function startPhase4B({ port = 18767, directory = relative('../data/phase
         accountLabel:checked.accountLabel,settings:viewSettings(checked.saved)}:null;
     }
     const page = [relative('./player.html'), 'text/html',extra?.decoratePage];
-    const assets = new Map([['/',page], ['/companion',page], ['/companion.js',[relative('./player-ui.js'),'text/javascript']]]);
+    const assets = new Map([['/',page], ['/companion',page], ['/companion.js',[relative('./player-ui.js'),'text/javascript']], ['/logo.svg',[relative('./logo.svg'),'image/svg+xml']]]);
     if(options.helperArchive){
       assets.set('/guide-pairing/Guide-ChatGPT-Connection-Windows.zip',[options.helperArchive,'application/zip']);
     }
     if(options.gameHelperArchive)assets.set('/guide-pairing/Guide-Game-Helper-Windows.zip',[options.gameHelperArchive,'application/zip']);
     for(const [path,asset] of extra?.assets??[])assets.set(path,asset);
-    return { gate, workflow, cookieName: 'ggc4b', assets, pictureAsset:extra?.pictureAsset, pageVersion:extra?.pageVersion, imageSources:extra?.imageSources, guideProgress:extra?.guideProgress,
+    return { gate, workflow, cookieName: 'guide-page', assets, pictureAsset:extra?.pictureAsset, pageVersion:extra?.pageVersion, imageSources:extra?.imageSources, guideProgress:extra?.guideProgress,
       connectSources:extra?.connectSources,attachmentUpload:Boolean(extra?.attachments),async handle(request) {
       const {input,actor,output,queue,sessionKey}=request;
       if(input.op==='logout'){
@@ -449,6 +451,6 @@ export function startPhase4B({ port = 18767, directory = relative('../data/phase
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const app = await startPhase4B({ port: Number(process.env.GGC4B_PORT ?? 18767) });
-  console.log('Game Guide Creator Phase 4B is listening at http://127.0.0.1:' + app.port + '/companion');
+  const app = await startPage({ port: Number(process.env.GGC_PAGE_PORT ?? 18767) });
+  console.log('GuideThreader is listening at http://127.0.0.1:' + app.port + '/companion');
 }

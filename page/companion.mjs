@@ -1,7 +1,8 @@
+// The first version of the chat. The app builds on it.
 import { performance } from 'node:perf_hooks';
-import { demand, decode, Fault, hash, json, text, uid, playerMessage } from '../phase4/contracts.mjs';
-import { opportunities, plan } from '../phase4/planner.mjs';
-import { render, checkRender } from '../phase4/work.mjs';
+import { demand, decode, Fault, hash, json, text, uid, playerMessage } from '../base/contracts.mjs';
+import { opportunities, plan } from '../base/planner.mjs';
+import { render, checkRender } from '../base/work.mjs';
 
 const intents = ['chat', 'strategy', 'equipment', 'reference', 'explain', 'interrupt', 'resume', 'plan', 'preference', 'correction', 'clarify'];
 const approaches = ['direct', 'careful', 'compare', 'encourage'];

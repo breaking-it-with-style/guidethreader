@@ -1,3 +1,4 @@
+// The encryption for that move, and the web address of your own server.
 import { createCipheriv, createDecipheriv, createPublicKey, diffieHellman, generateKeyPairSync, hkdfSync, randomBytes } from 'node:crypto';
 
 export const pairingPort=18776;

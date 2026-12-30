@@ -1,7 +1,8 @@
+// Keeps sign-ins encrypted on the disk.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { credentialEncryption as windowsSealing } from '../windows-identity.mjs';
+import { credentialEncryption as windowsSealing } from '../base/windows.mjs';
 
 const VERSION = 1, IV = 12, TAG = 16;
 
