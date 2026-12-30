@@ -111,7 +111,7 @@ Same in all three.
 |---|---|---|---|
 | **Your account** | A name and a password, only on your PC | The first time you start it | So two people on one PC don't mix up their guides. New computer, new account. |
 | **Connect ChatGPT** | Signs in with your own ChatGPT plan | You double-click it once | I can't put my login in here, but you can use yours. [Click by click](MANUAL.md#with-chatgpt) |
-| **Connect Claude** | Uses your own Claude plan, with Claude Code running in the background where you don't see it. That's what "headless" means. | You double-click it once | Same reason. [Click by click](MANUAL.md#with-claude) |
+| **Connect Claude** | Basically the same thing as signing in with ChatGPT. Uses your own Claude plan instead of an API key, with Claude Code running in the background where you don't see it. That's what "headless" means. | You double-click it once | Same reason. [Click by click](MANUAL.md#with-claude) |
 | **The helper** | Finds your games and sends copies of your saves | Built in. You only install it when the app runs on another computer. | That other computer can't see your saves. [More](README.md#do-i-need-to-install-the-helper) |
 | **The demo** | A made-up player, sample pages and a pretend AI | Whenever you want to look around | Never goes online, can't break anything |
 
