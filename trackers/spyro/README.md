@@ -1,12 +1,14 @@
 # Spyro Reignited Trilogy tracker
 
-Reads a save of the PC version and says what is missing in all three games, and where it lies. Every gem is listed by its spot, not as a count, because the last few gems of a level are what costs the time.
+This reads your save from the PC version and tells you what you're still missing in all three games, and where it is. It lists every single gem, because the last few in a level are the ones that take forever to find.
 
-It is an example of a tracker that is finished. It was made in a chat with Claude: the AI wrote it, a person checked it against the game and real saves. The app's own "Build tracker" button did not make it and could not have.
+It's finished, so you can use it as an example for your own. Claude wrote it in a chat, and a person checked it against the game and real saves. The app's "Build tracker" button didn't make this one.
 
-This is a fan project. It has nothing to do with Activision or Toys for Bob, and no file of the game is in here. The names and distances were taken from an installed copy.
+This is a fan project. It has nothing to do with Activision or Toys for Bob, and there are no game files in here. The names and distances were taken from an installed copy.
 
 ## Use it
+
+In the app: [part 5 of the manual](../../MANUAL.md#5-check-your-own-spyro-save). Without the app, type one of these in a terminal, in the app's folder:
 
 ```
 node trackers/spyro/read.mjs                  your own newest save, or a made-up one if you don't have the game
@@ -38,6 +40,8 @@ In the demo app, `node trackers/spyro/play.mjs` lets a made-up player pick up a 
 Directions are straight lines from the spot where Spyro arrives in the level. Heights are given, walls are not known. "Probably for a second visit" is a hint from one finished run, not a fact.
 
 ## How the save works
+
+From here on it's for people who make trackers.
 
 - An Unreal save (GVAS), in `%LOCALAPPDATA%\Falcon\Saved\SaveGames`. `saveDataMapArray[game * 3 + slot]`: three games with three slots each. `slot.index` and `game.index` say which is in use.
 - A gem is stored as the CityHash32 of its object's name: the name itself, `_gem_<n>` for chests, `_<state>_Collectible_<n>` for enemies, where the state is how the enemy died. The reader tries them all.
