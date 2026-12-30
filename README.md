@@ -81,6 +81,8 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 
 ## Try it
 
+This is version 0.1.0. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
+
 **On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/latest), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
 
 | Double-click | What you get |
