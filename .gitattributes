@@ -1,2 +1,4 @@
 * text=auto
+
+# Windows needs its own line endings to run these
 *.cmd text eol=crlf

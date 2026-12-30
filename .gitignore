@@ -1,3 +1,6 @@
+# Your own guides, account and saves. Never goes on GitHub.
 data/
+
+# Only in the Windows download
 node.exe
 *.zip
