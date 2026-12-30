@@ -257,6 +257,9 @@ The app doesn't write anything by itself. All the writing comes from an AI, and 
 
 ### With ChatGPT
 
+> [!NOTE]
+> I haven't tried this part with a real ChatGPT account yet, not since I cleaned the app up for GitHub. If it gets stuck somewhere, [tell me where](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml).
+
 **Part one, get the sign-in.** You do this once.
 
 1. Close the app if it's open. That's the black window.
