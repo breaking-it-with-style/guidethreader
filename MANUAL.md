@@ -1,6 +1,6 @@
 # GuideThreader: the manual
 
-For people who just want it to work. No coding, no server, nothing to sign up for.
+For people who just want it to work. You don't have to code, and you don't have to sign up for anything.
 
 ![How it works](pictures/how-it-works.svg)
 
@@ -16,7 +16,7 @@ You play a game. The game writes a save file. This app reads that file and shows
 It comes with one finished tracker (Spyro Reignited Trilogy) and a sample guide, so there's something to look at right away.
 
 > [!IMPORTANT]
-> **Guides need an AI, and there's none in here.** Without one the app reads your save if there's a tracker for your game, and that's it. No new guides, no chat. You bring your own, and part 8 shows you how, click by click.
+> **Guides need an AI, and there's none in here.** Without one the app can still read your save, if there's a tracker for your game. It can't write guides or chat with you. You bring your own AI, and part 8 shows you how, click by click.
 
 A **tracker** is a checklist that checks itself off, by reading your save. A **guide** is the walkthrough the AI writes. Those two words are all over this manual, the rest is explained in part 11.
 
@@ -26,7 +26,7 @@ A **tracker** is a checklist that checks itself off, by reading your save. A **g
 |---|---|---|
 | **The app** | The pages, the boxes, your account, and the trackers that read your saves. Runs on your PC. | Yes, that's this |
 | **An AI** | Writes new guide pages and answers questions. The app can't write a word by itself. | Yes, for anything but the demo and the finished trackers. You bring your own, see part 8. |
-| **Cloudflare** | Locked the front door when I had it online at home | No. Only if you put it on the internet, see part 9. |
+| **Cloudflare** | Checked who's allowed in, when I had it online at home | No. Only if you put it on the internet, see part 9. |
 
 > [!TIP]
 > You don't need a server. The code says "server" everywhere, but that's just a small program running on your own PC. Your browser is the window you see it through.
@@ -35,7 +35,7 @@ A **tracker** is a checklist that checks itself off, by reading your save. A **g
 
 ### Windows, the easy way
 
-1. Get `GuideThreader-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v1.0).
+1. Get `GuideThreader-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v1.0). It's at the bottom of that page, under **Assets**.
 2. Right-click it, **Extract All**. Don't run it from inside the zip.
 3. Open the folder. These are the things to double-click:
 
@@ -55,7 +55,7 @@ A black window opens, and a few seconds later your browser. In the demo, click *
 
 More than one person on the same PC? Everybody clicks **Create an account** and gets their own guides. The trackers read the saves on that PC, so people who share one Windows login see the same save.
 
-Windows might say it doesn't know this program. That's because it isn't signed, signing costs money. Everything in the folder is plain text you can read, except the pictures and `node.exe`, which is [Node](https://nodejs.org), the thing that runs it.
+Windows might say it doesn't know this program. That's because it isn't signed, signing costs money. If you're okay with that, click **More info**, then **Run anyway**. Everything in the folder is plain text you can read, except the pictures and `node.exe`, which is [Node](https://nodejs.org), the thing that runs it.
 
 **To stop it,** close the black window.
 
@@ -67,7 +67,7 @@ Windows might say it doesn't know this program. That's because it isn't signed, 
 
 1. Install [Node](https://nodejs.org), version 24 or newer.
 2. On GitHub, click the green **Code** button, then **Download ZIP**. Unzip it.
-3. On Windows you can double-click the same files now. Anywhere else, open a terminal in that folder and run one of these:
+3. On Windows you can double-click the same files now. On a Mac or Linux, open a terminal in that folder (that's the window where you type commands), type one of these and press Enter:
    ```
    node app/demo.mjs
    node app/my-pc.mjs
@@ -101,7 +101,9 @@ Click **Library** at the top, pick a game on the left, then click **Guide**.
 
 ### Pretend to play
 
-Leave the app open. Open a second terminal in the same folder and run this (if you took the zip, type `.\node` instead of `node`, here and everywhere below):
+This is the first time you have to type something. **Never used a terminal?** Open the app's folder, right-click an empty spot in it and click **Open in Terminal**. A window opens. Copy the line from here, paste it in there and press Enter.
+
+Leave the app open while you do it. Did you download the zip? Then put `.\` in front, so it starts with `.\node`. That goes for every line like this in the manual.
 
 ```
 node trackers/spyro/play.mjs
@@ -116,7 +118,7 @@ The made-up player just picked up a few things. Go to **Tracker** and watch the 
 This is in **Start**, not in the demo. Click **Library**, then **Add a game**.
 
 1. **Is it in the list?** On Windows it looks through Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net and the Xbox app. Click yours.
-2. **Not in there?** Open **Game not listed at all? Pick its program**. Choose it from what's installed on your PC, or find its .exe yourself. That's for indie games, emulators and anything you just unzipped.
+2. **Not in there?** Open **Game not listed at all? Pick its program**. Choose it from what's installed on your PC, or find it yourself. It's the file that starts the game, and it ends in .exe. That's for indie games, emulators and anything you just unzipped.
 3. **Not on this PC?** Type the name. Works for any game on any platform, consoles too.
 
 On Mac and Linux it can't look for games yet, so type the name there.
@@ -128,7 +130,7 @@ A tracker needs a save file on your PC. A console game can have a guide, but not
 You need [an AI connected](#8-connect-your-ai) for this.
 
 1. Open your game and click **Guide**. The Companion says hi and asks about your run.
-2. Tell it what you want, in your own words. There's no wrong way to say it.
+2. Tell it what you want, in your own words. Just talk normal.
 3. It asks a few more things. Answer what you care about.
 4. It shows you your **run settings** as a list. Something off? Say so. All good? Say yes.
 5. It writes the first page.
@@ -165,7 +167,7 @@ The other two builds are their own downloads. [This page](THE-THREE-BUILDS.md) s
 
 Got Spyro Reignited Trilogy on PC? Double-click **Start**, click **Library**, **Add a game**, type `Spyro Reignited Trilogy` and pick it. Then open **Tracker**. It finds your save by itself.
 
-Or without the app, right in the terminal:
+You can also do it without the app. Open a terminal in the folder, like in [part 3](#pretend-to-play), and type:
 
 ```
 node trackers/spyro/read.mjs
@@ -173,7 +175,7 @@ node trackers/spyro/read.mjs
 
 That lists every gem you walked past, with where it is. It only reads. It never changes your save.
 
-If it can't find it, give it the file yourself:
+If it can't find your save, tell it where the file is. Right-click your save, click **Copy as path**, and paste that at the end:
 
 ```
 node trackers/spyro/read.mjs "D:\somewhere\FalconSave.106.sav"
@@ -185,12 +187,12 @@ This is the part that really works, and any AI that can open files and run code 
 
 ### What you need
 
-- **A copy of your save.** Always a copy, never the real one.
+- **A copy of your save.** Always a copy, never the real one. Don't know where your game keeps it? Look your game up on [PCGamingWiki](https://www.pcgamingwiki.com), it's under "Save game data location". Right-click the file, **Copy**, and paste it somewhere else, like your desktop.
 - **A finished save** of the same game, same version, if somebody shared one. This matters a lot. Early on, everything in a save reads zero, so you can't tell a tracker that works from one that doesn't.
 
 ### What to tell the AI
 
-Copy this and put your game in:
+Copy this and change what's in the brackets. For the path, right-click the file and click **Copy as path**.
 
 ```
 Make a save tracker for (game), PC version. My save is (path to the copy). A finished save is (path).
@@ -204,21 +206,21 @@ The finished save has to come out full. Mine has to match what I see in the game
 
 ### Check it yourself
 
-1. Run `node tools/try-tracker.mjs reader.js mysave.sav`. It prints what's missing.
+1. In a terminal, run `node tools/try-tracker.mjs reader.js mysave.sav`, with the name of your save at the end. It shows a list of what's missing. (The AI can do this for you too.)
 2. Play ten minutes, pick up two things, save, copy the save again, run it again.
-3. Did those two things change and nothing else? You're good.
-4. If not, tell the AI exactly what's off and go again. Expect a few rounds.
+3. Only those two things changed? Then it works.
+4. Something else changed too, or nothing did? Tell the AI exactly what's wrong and try again. That usually takes a few tries.
 
 > [!WARNING]
 > Not for online games or anything with anti-cheat. And don't let an AI write to your real save.
 
 ## 7. Put a tracker in the app
 
-Works the same for one you made and one somebody gave you. A tracker is a folder. Drop it in `trackers`, done.
+Works the same for one you made and one somebody gave you. A tracker is a folder, and it goes into the `trackers` folder.
 
 1. In the `trackers` folder, make a folder with the game's name, lowercase with dashes, like `my-game`.
 2. Put `reader.js` in it.
-3. Next to it, make a file called `tracker.json` with this in it:
+3. Next to it, make a file called `tracker.json`. Notepad can do that: when you save, pick **All files**, or it ends in .txt and won't work. Put this in it:
    ```
    {
      "title": "My Game",
@@ -247,8 +249,8 @@ The app doesn't write anything by itself. All the writing comes from an AI, and 
 | | You need | How it works |
 |---|---|---|
 | [ChatGPT](#with-chatgpt) | ChatGPT Plus or Pro. OpenAI says Go and Business can do it too. | You sign in with ChatGPT, and the app uses what's in your plan. |
-| [Claude](#with-claude) | A Claude plan that has Claude Code in it, and Claude Code installed | Basically the same thing as signing in with ChatGPT. You sign in with Claude, and the app uses what's in your plan. No API key. It runs Claude Code in the background, without a window. That's called headless. You never have to type anything in it. |
-| [Something else](#something-else) | Some coding, or an AI that does it for you | You wire it up yourself |
+| [Claude](#with-claude) | A Claude plan that has Claude Code in it, and Claude Code installed | Basically the same thing as signing in with ChatGPT. You sign in with Claude, and the app uses what's in your plan, so you don't need an API key. Claude Code runs in the background where you don't see it (that's called headless), and you never have to type anything in it. |
+| [Something else](#something-else) | Some coding, or an AI that does it for you | You have to build that part yourself |
 
 > [!WARNING]
 > Guides use a lot of your plan. That's the same plan you use for everything else, so if the app eats it, it's gone for the week. Both ways below have a step for that, don't skip it.
@@ -272,7 +274,7 @@ Why isn't that in the zip already? It's made by OpenAI. You can use it for yours
 
    ![Step 1 of 2](pictures/chatgpt-1.jpg)
 
-4. Your browser opens ChatGPT's own page. Sign in, if it asks.
+4. Your browser opens a page from ChatGPT. Sign in, if it asks.
 5. It asks if this app may use your plan. Leave **Use your ChatGPT plan** on and click **Continue**.
 6. Go back to the tab with the app. It says **Step 2 of 2** now.
 
@@ -285,7 +287,7 @@ Why isn't that in the zip already? It's made by OpenAI. You can use it for yours
 3. Is there a switch for credits? Turn it off, then it can never cost you extra.
 4. Go back to the app and click **Approve**.
 
-It says **ChatGPT is connected** now. That's it. Go to **Library**, pick your game, open **Guide** and ask for the first page.
+It says **ChatGPT is connected** now, so you're done here. Go to **Library**, pick your game, open **Guide** and ask for the first page.
 
 **Changed your mind?** **Settings**, **Disconnect ChatGPT**. To cut it off on their side too: in ChatGPT, **Settings**, **Security and login**, **Sign in with ChatGPT**, pick the app, **Disconnect**.
 
@@ -294,9 +296,9 @@ It says **ChatGPT is connected** now. That's it. Go to **Library**, pick your ga
 
 ### With Claude
 
-It's basically the same thing as signing in with ChatGPT, just with a program in between. It uses your Claude plan, the one you already pay for. You don't need an API key, so there's no extra bill for tokens.
+It's basically the same thing as signing in with ChatGPT. You sign in, and it uses the Claude plan you already pay for. You don't need an API key, that's the one where you pay for every token. The only difference is that you have to install a program from Claude first.
 
-**Part one, get Claude Code.** That's a program from Anthropic, it's how the app talks to Claude.
+**Part one, get Claude Code.** That's a program from Anthropic, the company that makes Claude. The app needs it to talk to Claude.
 
 1. Go to [claude.com/claude-code](https://claude.com/claude-code) and install it like it says there.
 2. Not sure if you have it? The next step tells you.
@@ -327,7 +329,7 @@ If both are connected and the Claude box is checked, Claude writes. If Claude ca
 
 ### Something else
 
-A local model, an API key, whatever you like. This one isn't click and done, somebody has to write a bit of code. The spot for it is `noChatGpt()` in `app/my-pc.mjs`. Tell your AI this:
+An AI that runs on your own PC, an API key, whatever you like. You can't just click this one, somebody has to write a bit of code. The spot for it is `noChatGpt()` in `app/my-pc.mjs`. Tell your AI this:
 
 ```
 Read AGENTS.md. I want this app to use (your AI) instead of ChatGPT or Claude.
@@ -339,11 +341,11 @@ I never tried that, so tell me how it went.
 
 ## 9. Put it on a server
 
-Only if you want to read it on another device or share it at home. You don't need this to use it.
+Skip this one if you only use it on your PC. It's for reading the guide on your phone or sharing it at home, and you have to know a bit about servers. (A server is a computer that's always on, so other devices can get to it.)
 
-**What the app does and what Cloudflare did:** the app has its own accounts, with a name and a password. Cloudflare Access stood in front of that. It checked your email, and told the app which player you are. The app is what kept your guides, your password and your saves apart from the next person's.
+**What the app does and what Cloudflare did:** the app has its own accounts, with a name and a password. Before you even got there, Cloudflare Access checked your email and told the app which player you are. The app keeps everybody's guides, passwords and saves apart.
 
-`app/own-server.mjs` is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with `app/cloudflare-access.mjs`, that's the door.
+`app/own-server.mjs` is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with `app/cloudflare-access.mjs`, that's the part that checks who gets in.
 
 ### The helper
 
@@ -392,7 +394,7 @@ You start it with `node app/game-helper.mjs`. The little installer I had for it 
 
 | Word | Meaning |
 |---|---|
-| **Save** | The file your game writes so you can continue later. Everything in here starts with that file. |
+| **Save** | The file your game writes so you can continue later. |
 | **Tracker** | A checklist that checks itself off. It reads your save and shows what you have, what you missed and where it is. Every game needs its own, because every game writes its save differently. |
 | **Guide** | The walkthrough. The AI doesn't make it up, it puts it together page by page out of what people wrote online and what your save says. |
 | **Companion** | The chat next to the guide. Ask it something, or tell it the page is wrong and it fixes the page. |
@@ -402,12 +404,12 @@ You start it with `node app/game-helper.mjs`. The little installer I had for it 
 | **Free play & audit** | No route. It tells you what you missed. |
 | **Whole pages, step list, written ahead** | The three builds of this. [What was different](THE-THREE-BUILDS.md) |
 | **Headless** | A program running in the background, without a window |
-| **API key** | The other way to use an AI. You pay for every bit it reads and writes (that's tokens), on top of your plan. You don't need one here. |
+| **API key** | The other way to use an AI. It's like a password for programs, and you pay for every token. You don't need one here, the app uses your plan. |
 | **Plan** | What you pay ChatGPT or Claude for every month. The app uses what's in there. |
 | **Progress audit** | What you've done and what you've missed so far |
 | **Adventure memory** | What the guide remembers about your playthrough. You can correct it. |
 | **Game reference** | Where you look up items, places and other facts |
-| **Token** | What AI companies count. A bit less than a word. More tokens, more money. |
+| **Token** | How AI companies count. It's a bit less than a word. More tokens means more of your plan is gone. |
 | **Account** | Your name and password in the app. Only on your PC, not online. |
 | **Terminal** | The window where you type commands. On Windows: right-click in the folder, **Open in Terminal**. |
 | **Node** | The free program that runs this one |
@@ -415,7 +417,7 @@ You start it with `node app/game-helper.mjs`. The little installer I had for it 
 
 ## 12. Fix this manual
 
-Something wrong or missing? Change it. The words are all in `MANUAL.md`, plain text, any editor opens it. On GitHub, click the pencil on that page.
+Something wrong or missing? Change it. The words are all in `MANUAL.md`, and you can open that with Notepad. On GitHub, click the pencil on that page.
 
 `manual.html` is the same thing made pretty. Don't change that one. After you change the words, make it again with:
 
