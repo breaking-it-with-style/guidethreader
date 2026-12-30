@@ -1,3 +1,4 @@
+// The tables of the database, and how older ones are brought up to date.
 export const SCHEMA_VERSION = 3;
 export const migrations = [
   [

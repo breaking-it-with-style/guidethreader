@@ -1,3 +1,4 @@
+// What to do before the next checkpoint: shopping, upgrades, gear.
 import { auditView, plan } from './planner.mjs';
 import { availabilityRules } from './availability.mjs';
 

@@ -1,11 +1,12 @@
+// The line of things waiting for an AI, and what it is told in the older parts.
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { opportunities, plan, preparation, coverageFor } from './planner.mjs';
 import { relevantInstructions } from './customizations.mjs';
 import { RULE_VERSION, SUBSTANTIVE_MODEL, uid, hash, json, decode, demand, safeError, text, playerMessage } from './contracts.mjs';
 
-const ruleTable=JSON.parse(readFileSync(new URL('../spec/rules.json',import.meta.url),'utf8')).rules;
-const constitution=readFileSync(new URL('../spec/CONSTITUTION.md',import.meta.url),'utf8').split('\n').filter(line=>/^- \*\*C/.test(line)).join('\n');
+const ruleTable=JSON.parse(readFileSync(new URL('./ground-rules.json',import.meta.url),'utf8')).rules;
+const constitution=readFileSync(new URL('./ground-rules.md',import.meta.url),'utf8').split('\n').filter(line=>/^- \*\*C/.test(line)).join('\n');
 const typeOf=(objective)=>objective.spec.type??objective.category;
 const baseRules=['001','002','003','004','005','006','011','012','013','014','030','041','043','044'];
 const targetedRules=(rows,useModel)=>{

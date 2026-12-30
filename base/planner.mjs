@@ -1,3 +1,4 @@
+// Works out what a player can do now from what a game's tasks need. No AI in it.
 import { performance } from 'node:perf_hooks';
 import { decode, json, hash, demand, RULE_VERSION, normalize, STAGES } from './contracts.mjs';
 import { instructionCoverage, isDeparture, resolveInstructions } from './customizations.mjs';
