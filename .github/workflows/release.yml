@@ -17,15 +17,14 @@ jobs:
       - run: |
           $tag = $env:GITHUB_REF_NAME
           $build = switch -Wildcard ($tag) {
-            'whole-pages-*' { @('GuideThreader - Whole pages', 'whole-pages', 'the first one, whole pages') }
-            'step-list-*' { @('GuideThreader - Step list', 'step-list', 'the second one, the step list') }
-            default { @('GuideThreader', 'main', 'the third one, Written ahead') }
+            'whole-pages-*' { @('GuideThreader - Whole pages', 'whole-pages', 'Whole pages (a full page made from your whole save)') }
+            'step-list-*' { @('GuideThreader - Step list', 'step-list', 'Step list (one step at a time, the cheap one)') }
+            default { @('GuideThreader', 'main', 'Written ahead (the whole guide is done before you play)') }
           }
           $name, $branch, $which = $build
           $zip = ($name -replace ' - ', '-' -replace ' ', '-') + '-Windows.zip'
           .\tools\make-windows-download.ps1 -Name $name -Zip $zip
-          (Get-Content .github/release-notes.md -Raw).Replace('ZIPNAME', $zip).Replace('BRANCH', $branch).Replace('BUILDNAME', $which) | Set-Content notes.md
           $latest = if ($branch -eq 'main') { 'true' } else { 'false' }
-          gh release create $tag $zip --title "$name $($tag -replace '^.*-v', 'v')" --notes-file notes.md --latest=$latest
+          gh release create $tag $zip --title "GuideThreader $($tag -replace '^.*v', '') - $which" --notes-file .github/release-notes.md --latest=$latest
         env:
           GH_TOKEN: ${{ github.token }}
