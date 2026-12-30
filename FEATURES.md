@@ -173,6 +173,6 @@ The whole guide is there before you start. If your game doesn't have one, the AI
 - **It doesn't replace a guide somebody wrote.** [Look there first](README.md#read-these-guides-first).
 - **It never changes your save.** It reads a copy.
 - **Nothing for online games or anti-cheat.**
-- **It can't tell if a source is wrong.** It never played the game.
+- **It can't tell if the guide it got something from is wrong.** Then your page is wrong too, and it sounds just as sure.
 
 Want to know which file does what? [FILES.md](FILES.md).
