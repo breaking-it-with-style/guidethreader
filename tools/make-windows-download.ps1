@@ -1,16 +1,17 @@
-# Makes "Game-Guide-Creator-Windows.zip": everything in the last commit plus node.exe, so nobody has to install anything.
+﻿# Makes the zip people download.
+# Makes "GuideThreader-Windows.zip": everything in the last commit plus node.exe, so nobody has to install anything.
 #   powershell -ExecutionPolicy Bypass -File tools\make-windows-download.ps1 [-Node <path to node.exe>] [-To <folder>]
 # Only what is committed goes in, so your own data folder never does.
-param([string]$Node = (Get-Command node.exe -ErrorAction SilentlyContinue).Source, [string]$To = (Split-Path $PSScriptRoot))
+param([string]$Node = (Get-Command node.exe -ErrorAction SilentlyContinue).Source, [string]$To = (Split-Path $PSScriptRoot),
+  [string]$Name = 'GuideThreader', [string]$Zip = 'GuideThreader-Windows.zip')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 if (-not $Node) { throw 'No node.exe found. Give its path with -Node.' }
 $version = & $Node --version
 if ([int]($version.TrimStart('v').Split('.')[0]) -lt 24) { throw "Node 24 or newer is needed, this is $version." }
 
-$name = 'Game Guide Creator'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('ggc-download-' + [guid]::NewGuid())
-$zip = Join-Path $To 'Game-Guide-Creator-Windows.zip'
+$zip = Join-Path $To $Zip
 New-Item -ItemType Directory $work | Out-Null
 try {
   git -C $repo archive --format=zip --prefix="$name/" -o (Join-Path $work 'code.zip') HEAD
