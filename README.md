@@ -166,7 +166,7 @@ It only reads, it never touches your save.
 
 ## What doesn't
 
-**It can't tell who's wrong.** It only knows what people published. If two guides disagree it has no way to know which one is right, because it never played the game. So sometimes it just gave you bad info, and it sounded just as sure as when it was right. One site had an item at the wrong end of a map, so we did too. I made it check two sites for everything, but sites copy each other, so two can agree and both be wrong.
+**Sometimes it's just wrong, and you can't tell.** It sounds just as sure when it's wrong as when it's right. I only found out when I went where it told me and there was nothing there. It gets everything from guides other people wrote, so if that guide is wrong, this one is wrong too. One site had an item at the wrong end of a map, so we did too. And sometimes the guide is right and the AI mixes it up: two chests were 13 seconds apart in a video, so it wrote that they're close together. They were in different rooms. I made it check two sites for everything, but sites copy each other, so both can be wrong. Videos helped with collectibles, because you can see where they are. But that's expensive, and a video doesn't always show everything in the game.
 
 **It's bad at directions.** It reads text, it never saw the place. It tells you there's a chest in the courtyard, and you still have to find it yourself.
 
@@ -218,7 +218,7 @@ That would be an essential companion for people who love guides.
 
 **The rest:**
 
-1. How do you know which source is right without playing the game? The best thing we found was looking in the game's own files, those are always right. But that's a lot of work for every single game.
+1. How does it know which guide to get its info from, when that guide can be wrong too? [What I tried so far](https://github.com/breaking-it-with-style/guidethreader/issues/3).
 2. How do you get "turn left at the fountain" without watching hours of video for it?
 3. How do you do any of that for a price a normal person would pay?
 4. Can the tracker button really work, for any game?
