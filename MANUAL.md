@@ -35,7 +35,7 @@ A **tracker** is a checklist that checks itself off, by reading your save. A **g
 
 ### Windows, the easy way
 
-1. Get `GuideThreader-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v1.0). It's at the bottom of that page, under **Assets**.
+1. Get `GuideThreader-Step-list-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.0). It's at the bottom of that page, under **Assets**.
 2. Right-click it, **Extract All**. Don't run it from inside the zip.
 3. Open the folder. These are the things to double-click:
 
