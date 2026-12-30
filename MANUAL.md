@@ -1,17 +1,22 @@
-# Game Guide Creator: the manual
+# GuideThreader: the manual
 
 For people who just want it to work. No coding, no server, nothing to sign up for.
 
 ![How it works](pictures/how-it-works.svg)
 
+*An AI typed most of this manual, from what I told it. Something wrong in it? [Fix it](#12-fix-this-manual).*
+
+> [!IMPORTANT]
+> **Before you start:** look if [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game. If they do, use that one. They're the gold standard, and this app is only for the games that don't have a guide like that.
+
 ## 1. What this thing is
 
 You play a game. The game writes a save file. This app reads that file and shows you what you're missing and where it is. It can also show a walkthrough next to that, one page at a time.
 
-It comes with one finished tracker (Spyro Reignited Trilogy) and three sample guides, so there's something to look at right away.
+It comes with one finished tracker (Spyro Reignited Trilogy) and two sample guides, so there's something to look at right away.
 
 > [!IMPORTANT]
-> **Guides need an AI, and there's none in here.** Without one the app reads your save if there's a tracker for your game, and that's it. No new guides, no chat. You bring your own, see part 8.
+> **Guides need an AI, and there's none in here.** Without one the app reads your save if there's a tracker for your game, and that's it. No new guides, no chat. You bring your own, and part 8 shows you how, click by click.
 
 A **tracker** is a checklist that checks itself off, by reading your save. A **guide** is the walkthrough the AI writes. Those two words are all over this manual, the rest is explained in part 11.
 
@@ -30,15 +35,19 @@ A **tracker** is a checklist that checks itself off, by reading your save. A **g
 
 ### Windows, the easy way
 
-1. Get `Game-Guide-Creator-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/game-guide-creator/releases/latest).
+1. Get `GuideThreader-Windows.zip` from [the download page](https://github.com/breaking-it-with-style/guidethreader/releases/latest).
 2. Right-click it, **Extract All**. Don't run it from inside the zip.
-3. Open the folder. There are three things to double-click:
+3. Open the folder. These are the things to double-click:
 
 | File | What it does |
 |---|---|
 | **Open the demo** | Made-up player, sample guides, nothing to set up. Start here. |
 | **Start** | Your own app. Your account, your games, your saves. |
-| **Connect Claude** | Signs in your own Claude account, so the app can write guides and answer you. Without it, it can't. Only skip it if you just want the Spyro tracker. |
+| **Connect ChatGPT** | For writing guides with your ChatGPT plan. Part 8 walks you through it. |
+| **Connect Claude** | For writing guides with your Claude plan. Also part 8. You need one of these two, not both. |
+| **Write a whole guide** | Writes a game's guide before you play it. Read part 4 first, it's expensive. |
+
+No idea which one? **Open the demo**. The other ones can wait.
 
 A black window opens, and a few seconds later your browser. In the demo, click **Open preview**. In **Start**, you create an account first: make up a name and a password.
 
@@ -59,10 +68,10 @@ Windows might say it doesn't know this program. That's because it isn't signed, 
 
 1. Install [Node](https://nodejs.org), version 24 or newer.
 2. On GitHub, click the green **Code** button, then **Download ZIP**. Unzip it.
-3. On Windows you can double-click the same three files now. Anywhere else, open a terminal in that folder and run one of these:
+3. On Windows you can double-click the same files now. Anywhere else, open a terminal in that folder and run one of these:
    ```
-   node phase4c/preview.mjs
-   node phase4c/my-pc.mjs
+   node app/demo.mjs
+   node app/my-pc.mjs
    ```
    The first one is the demo, the second one is your own app.
 4. It tells you the address to open in your browser.
@@ -85,7 +94,7 @@ Click **Library** at the top, pick a game on the left, then click **Guide**.
 
 ### Try this first
 
-1. Library, **Version 2 · Two boxes (Spyro)**, then **Guide**.
+1. Library, **Written as you play (Spyro)**, then **Guide**.
 2. Scroll down to the box that says **I'm here and got everything above** and check it.
 3. It looks at the save and tells you that you didn't.
 
@@ -115,20 +124,67 @@ On Mac and Linux it can't look for games yet, so type the name there.
 
 A tracker needs a save file on your PC. A console game can have a guide, but nothing can read its save.
 
-## 4. The three guides
+### Start a guide: the setup chat
 
-There are three samples because I built this three times. Same app, very different price.
+You need [an AI connected](#8-connect-your-ai) for this.
 
-| | What it's like | What it cost me |
+1. Open your game and click **Guide**. The Companion says hi and asks about your run.
+2. Tell it what you want, in your own words. There's no wrong way to say it.
+3. It asks a few more things. Answer what you care about.
+4. It shows you your **run settings** as a list. Something off? Say so. All good? Say yes.
+5. It writes the first page.
+
+**What you can tell it:**
+
+| | For example |
+|---|---|
+| **What you're after** | "just the story", "everything there is", "only the trophies" |
+| **What to leave out** | "skip the minigames", "no crafting unless I need it" |
+| **How much detail** | "short", "walk me through every room" |
+| **How you play** | "hard mode", "tell me the level before every boss" |
+| **Spoilers** | "nothing about the story", "I finished it already" |
+
+Have rules from another chat? Paste them or drop in the file. Want to change something later? Just tell the Companion. Don't want any of this? Say **skip** and it starts right away.
+
+A guide that was written ahead doesn't ask, it's the same for everybody.
+
+## 4. The two kinds of guides
+
+There are two samples in the demo, one of each kind.
+
+| | How it goes | What it cost me |
 |---|---|---|
-| **1. Step list** (Kingdom Hearts III) | A box on every step | About $1.50 an hour |
-| **2. Two boxes** (Spyro) | Two boxes on a page, checks your save | About $0.60 to $1.75 a page |
-| **3. The book** (Crisis Core Reunion) | Written before you play, reads the best | About $28 to $39 a page |
+| **Written as you play** (Spyro) | The AI writes the next page while you're on this one. It fits your save. | About $0.60 to $1.75 a page |
+| **Written ahead** (Crisis Core Reunion) | The AI wrote it before I played. Reads better. | About $28 to $39 a page, once. After that it's free. |
+
+They look the same: pages with two boxes. Check the one in the middle and it looks at your save. Check the one at the end and the next page opens.
+
+When the guide is written as you play, the middle box also tells the AI to write the next page. When it's written ahead, there's nothing left to write, so the boxes just check your save and turn the page. There used to be a box on every step, and that broke all the time. [Why there are only two now](THE-THREE-BUILDS.md#why-i-kept-changing-it). In the demo the written-ahead one really turns its pages, try it.
+
+### Got a finished guide from somebody?
+
+1. Put the file in the `guides` folder. It ends in `.json`.
+2. Close the app and double-click **Start** again.
+3. **Library**, **Add a game**, and type the game's name.
+4. Open **Guide** and ask for the first page. No AI needed.
+
+### Have the AI write one ahead
 
 > [!WARNING]
-> Those are my numbers, from how I play. Play a few evenings a week and it could be way cheaper. Go hardcore and it could be way more. [The versions page](versions/README.md) says what makes the difference.
+> This is the expensive one. One page took me about 13 million tokens, and it can eat most of what your plan has for the week. Try one page first.
 
-Looking at the samples is free. The one from the book even turns its own pages: check the box in the middle and the next page is there.
+1. It only works with Claude, so do [Connect Claude](#with-claude) first.
+2. Double-click **Write a whole guide**.
+3. Type the game's name, the same way it's spelled in your Library.
+4. It asks how many pages. Press Enter for one.
+5. It asks if you're sure. Type `yes`.
+6. It asks if it may look at YouTube videos. Press Enter for no, that's fine. Why it asks: to look at a video it has to download it for a moment, and YouTube's terms don't allow that without permission. That one's your call. For yes you also need [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org) on your PC.
+7. Leave the window open. One page can take hours. You can close it whenever you want, next time it goes on from there.
+8. When it says it's done, open the app and ask for the first page.
+
+Every page ends with the sites it was looked up on. Leave that line in. And play it before you give it to anybody: an AI wrote it, and it never played the game.
+
+The two older builds, whole pages and the step list, are their own downloads. [This page](THE-THREE-BUILDS.md) says what's different and where to get them.
 
 ## 5. Check your own Spyro save
 
@@ -150,7 +206,7 @@ node trackers/spyro/read.mjs "D:\somewhere\FalconSave.106.sav"
 
 ## 6. Make a tracker for your game
 
-This is the part that really works, and any AI that can open files and run code can do it with you. Mine were made with Claude, Codex and Google AI Studio.
+This is the part that really works, and any AI that can open files and run code can do it with you. Mine were made with Codex, Google AI Studio and Claude.
 
 ### What you need
 
@@ -165,7 +221,7 @@ Copy this and put your game in:
 Make a save tracker for (game), PC version. My save is (path to the copy). A finished save is (path).
 Before you guess, look at how open-source save editors for this game read the file.
 Write one file, reader.js, with function read(files, tools). What it has to return is described in
-phase4c/tracker-layout.mjs, and the rules are READER_RULES in phase4c/tracker-runner.mjs.
+app/tracker-layout.mjs, and the rules are READER_RULES in app/tracker-runner.mjs.
 trackers/spyro is a finished example. AGENTS.md has what we learned doing this. List every single thing by name and place, not just totals.
 Only list what the save really shows. Test it with: node tools/try-tracker.mjs reader.js (save)
 The finished save has to come out full. Mine has to match what I see in the game.
@@ -205,32 +261,104 @@ Works the same for one you made and one somebody gave you. A tracker is a folder
 > [!WARNING]
 > A tracker from somebody else is code. The app runs it without internet and without your files, except the saves it's for. It's still smart to only take them from people you trust.
 
-## 8. Plug in your own AI
+## 8. Connect your AI
 
 The app doesn't write anything by itself. All the writing comes from an AI, and that's yours, not mine. Without one there are no new guides and no chat. You still get the finished trackers and the sample guides.
 
-### How it was wired up for me
+**You need a ChatGPT plan or a Claude plan. One is enough.** You sign in on their site, with your own account. The app never sees your password.
 
-| Way | How it worked | In here? |
+**I've only tested the writer with GPT and Claude directly.** Your mileage may vary with other apps.
+
+| | You need | How it works |
 |---|---|---|
-| **Claude** | The app starts [Claude Code](https://claude.com/claude-code), the normal program, in the background. It's signed in with your own Claude plan. | Yes, see below |
-| **ChatGPT** | You signed in with your own ChatGPT plan | No. The sign-in part doesn't allow being shared like this. |
-| **Written ahead** | The AI writes the whole game once, before you play. After that, reading it costs nothing. | Yes, `tools/server/write-guide-book.mjs`. That one was made for a server and it's the expensive one. |
-| **Something else** | A local model, an API key, whatever you like. There's one spot in the code for it: `noChatGpt()` in `phase4c/my-pc.mjs`. | The spot is there. The rest is up to you, or your AI. |
-
-### Connect Claude
+| [ChatGPT](#with-chatgpt) | ChatGPT Plus or Pro. OpenAI says Go and Business can do it too. | You sign in with ChatGPT, and the app uses what's in your plan. |
+| [Claude](#with-claude) | A Claude plan that has Claude Code in it, and Claude Code installed | The app runs Claude Code in the background, without a window. That's called headless. You never have to type anything in it. |
+| [Something else](#something-else) | Some coding, or an AI that does it for you | You wire it up yourself |
 
 > [!WARNING]
-> This uses up your own Claude plan, and it isn't shy about it. I wrote my pages on a server, so you're one of the first to do it on a PC. If it doesn't work right, tell me.
+> Guides use a lot of your plan. That's the same plan you use for everything else, so if the app eats it, it's gone for the week. Both ways below have a step for that, don't skip it.
 
-1. Install [Claude Code](https://claude.com/claude-code). You need a Claude plan that includes it.
-2. Double-click **Connect Claude**. Your browser opens and you sign in. The app keeps that sign-in in its own folder, apart from the one you use yourself.
-3. Double-click **Start**. In the app, go to **Settings** and turn on **Claude writes my guide pages**.
-4. Pick a game in the **Library** and ask for the first page.
+### With ChatGPT
 
-Everybody with an account on that PC uses the Claude you connected there, so it's your plan they're using too.
+**Part one, get the sign-in.** You do this once.
 
-To disconnect it, delete the folder `data/my-guides/claude`.
+1. Close the app if it's open. That's the black window.
+2. Double-click **Connect ChatGPT**.
+3. It asks if you want to get the sign-in from OpenAI. Type `yes` and press Enter.
+4. Wait until it says **Done**. That takes a few seconds.
+
+Why isn't that in the zip already? It's made by OpenAI. You can use it for yourself for free, but not to make money, so I can't pack it into something with a different license.
+
+**Part two, sign in.**
+
+1. Double-click **Start** and log in to the app.
+2. Click **Settings** at the top. The first thing there is **ChatGPT connection**.
+3. Click **Connect ChatGPT**, then **Approve**.
+
+   ![Step 1 of 2](pictures/chatgpt-1.jpg)
+
+4. Your browser opens ChatGPT's own page. Sign in, if it asks.
+5. It asks if this app may use your plan. Leave **Use your ChatGPT plan** on and click **Continue**.
+6. Go back to the tab with the app. It says **Step 2 of 2** now.
+
+**Part three, set a limit.** So the app can't eat your whole plan.
+
+   ![Step 2 of 2](pictures/chatgpt-2.jpg)
+
+1. Click **Open ChatGPT Usage**. You can also get there in ChatGPT: **Settings**, then **Usage**.
+2. Look for **App limits** and find **GuideThreader**. Pick a percentage next to it, 90% or less, and click **Save**. If you use ChatGPT for other stuff too, go lower.
+3. Is there a switch for credits? Turn it off, then it can never cost you extra.
+4. Go back to the app and click **Approve**.
+
+It says **ChatGPT is connected** now. That's it. Go to **Library**, pick your game, open **Guide** and ask for the first page.
+
+**Changed your mind?** **Settings**, **Disconnect ChatGPT**. To cut it off on their side too: in ChatGPT, **Settings**, **Security and login**, **Sign in with ChatGPT**, pick the app, **Disconnect**.
+
+> [!NOTE]
+> Everybody with an account in the app signs in with their own ChatGPT.
+
+### With Claude
+
+**Part one, get Claude Code.** That's a program from Anthropic, it's how the app talks to Claude.
+
+1. Go to [claude.com/claude-code](https://claude.com/claude-code) and install it like it says there.
+2. Not sure if you have it? The next step tells you.
+
+**Part two, sign in.**
+
+1. Close the app if it's open. That's the black window.
+2. Double-click **Connect Claude**. If it says Claude Code isn't on this PC, go back to part one.
+3. Your browser opens. Sign in with your Claude account and allow it.
+4. The black window says **Connected**. Close it.
+
+**Part three, turn it on.**
+
+1. Double-click **Start** and log in to the app.
+2. Click **Settings** and check **Claude writes my guide pages**.
+3. Go to **Library**, pick your game, open **Guide** and ask for the first page.
+
+There's no limit you can set for one app here, so look at your usage now and then. You find it on claude.ai under **Settings**, **Usage**.
+
+**Changed your mind?** Uncheck it in **Settings**. To sign it out completely, close the app and delete the folder `data/my-guides/claude`.
+
+> [!NOTE]
+> Everybody with an account in the app uses the Claude you connected on that PC. So it's your plan they're using too.
+
+### Both
+
+If both are connected and the Claude box is checked, Claude writes. If Claude can't, because the plan is used up for example, ChatGPT writes that page.
+
+### Something else
+
+A local model, an API key, whatever you like. This one isn't click and done, somebody has to write a bit of code. The spot for it is `noChatGpt()` in `app/my-pc.mjs`. Tell your AI this:
+
+```
+Read AGENTS.md. I want this app to use (your AI) instead of ChatGPT or Claude.
+The place for it is noChatGpt() in app/my-pc.mjs, and demoProvider() in app/demo.mjs is a small example.
+Then run the tests and start it, and write me one page.
+```
+
+I never tried that, so tell me how it went.
 
 ## 9. Put it on a server
 
@@ -238,20 +366,25 @@ Only if you want to read it on another device or share it at home. You don't nee
 
 **What the app does and what Cloudflare did:** the app has its own accounts, with a name and a password. Cloudflare Access stood in front of that. It checked your email, and told the app which player you are. The app is what kept your guides, your password and your saves apart from the next person's.
 
-`phase4c/private-dev.mjs` is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with `phase4c/private-access.mjs`, that's the door.
+`app/own-server.mjs` is what ran mine. It only lets people in who came through Cloudflare, and it was made for exactly two of them, so expect to change things. Start with `app/cloudflare-access.mjs`, that's the door.
 
 ### The helper
 
-Running the app on your gaming PC? Skip this, it's built in.
+**Do you need it?**
 
-A server can't see what's on your gaming PC. The helper is a small program on that PC, `phase4c/game-helper.mjs`, that does it for the server:
+| Where the app runs | Do you install the helper? |
+|---|---|
+| On the PC you play on | **No.** It's built in. Skip this. |
+| On a server or another computer | **Yes,** on the PC you play on |
+
+A server can't see what's on your gaming PC. The helper is a small program on that PC, `app/game-helper.mjs`, that does it for the server:
 
 - it says which games are installed, from the same launchers as in part 3
 - it lets you pick a folder on your PC, when a game isn't listed
 - it watches the save folders of the games you track and sends a copy when a save changes
 - it only answers your own PC and only sends to your own server. It never changes a save.
 
-You start it with `node phase4c/game-helper.mjs`. The little installer I had for it isn't in here, and it's set up for my kind of server, so this is another part where you have to change things.
+You start it with `node app/game-helper.mjs`. The little installer I had for it isn't in here, and it's set up for my kind of server, so this is another part where you have to change things.
 
 > [!WARNING]
 > Don't put **Start** or the demo on the internet. They only answer your own PC, and that's on purpose. The demo's password is printed in the code.
@@ -269,7 +402,11 @@ You start it with `node phase4c/game-helper.mjs`. The little installer I had for
 | Your game doesn't show up in Tracker | The name in **Add a game** has to match `title` in `tracker.json` |
 | The tracker shows old numbers | Most games only write a save now and then. Save in the game. |
 | "Offline preview reply" | That's the pretend AI in the demo. For a real one, see part 8. |
-| "There is no AI on" | Turn Claude on in **Settings**. Already on? Then it couldn't write this one, and the reason is next to that switch. Double-clicking **Connect Claude** again helps if the sign-in ran out. |
+| "The ChatGPT sign-in is not on this PC yet" | Double-click **Connect ChatGPT**, that gets it. |
+| ChatGPT signed in, but the app doesn't notice | Click **Refresh connection** in **Settings**. Still nothing? Click **Connect ChatGPT** again. |
+| "ChatGPT reported a usage limit" | Your plan or the limit you set is used up. When it's back, click **ChatGPT restored my usage** in **Settings**. |
+| "GPT-6.2 Sol is unavailable" | Your plan doesn't have that model, or OpenAI retired it. The name is in `base/contracts.mjs`, after `SUBSTANTIVE_MODEL`. Put a newer one there. |
+| "There is no AI on" | Connect one, see part 8. You use Claude? Check if it's turned on in **Settings**. Already on? Then it couldn't write this one, and the reason is next to that switch. Double-clicking **Connect Claude** again helps if the sign-in ran out. |
 | "Reading attached files needs Python" | Only for giving the AI pictures, PDFs and other files. Get [Python](https://www.python.org/downloads/), check **Add python.exe to PATH** while installing, then run `pip install pypdf pillow` in the terminal. Everything else works without it. |
 | No tracker for my game | Somebody has to make one first. Part 6. |
 | Everything's a mess, start over | Close it, delete the `data` folder, open it again |
@@ -280,13 +417,16 @@ You start it with `node phase4c/game-helper.mjs`. The little installer I had for
 |---|---|
 | **Save** | The file your game writes so you can continue later. Everything in here starts with that file. |
 | **Tracker** | A checklist that checks itself off. It reads your save and shows what you have, what you missed and where it is. Every game needs its own, because every game writes its save differently. |
-| **Guide** | The walkthrough. An AI writes it page by page, for where you are right now. |
+| **Guide** | The walkthrough. The AI doesn't make it up, it puts it together page by page out of what people wrote online and what your save says. |
 | **Companion** | The chat next to the guide. Ask it something, or tell it the page is wrong and it fixes the page. |
 | **Helper** | A small program for people who run the app on a server. It sits on your gaming PC and sends your saves over. On one PC you don't need it. |
 | **Interactive walkthrough** | The guide mode that goes along with you: do a page, check the box, get the next one |
 | **Complete walkthrough** | The guide mode with everything written out |
 | **Free play & audit** | No route. It tells you what you missed. |
-| **Step list, two boxes, the book** | The three ways I tried to write guides. One box on every step, two boxes on every page, or the whole game written before you play. |
+| **Written ahead** | The AI wrote the whole guide before you play. Not a person, and it never played the game. |
+| **Whole pages, step list** | The two builds before this one. [What was different](THE-THREE-BUILDS.md) |
+| **Headless** | A program running in the background, without a window |
+| **Plan** | What you pay ChatGPT or Claude for every month. The app uses what's in there. |
 | **Progress audit** | What you've done and what you've missed so far |
 | **Adventure memory** | What the guide remembers about your playthrough. You can correct it. |
 | **Game reference** | Where you look up items, places and other facts |
