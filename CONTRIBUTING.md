@@ -4,7 +4,7 @@ You don't have to be a programmer. I'm not one either. AI code is fine here, tha
 
 A **tracker** is a checklist that checks itself off: it reads a game's save and shows what you have, what you missed and where it is. That's the part this project needs most, one for every game.
 
-## Pick your size
+## How much time do you have?
 
 | How much time | What you can do |
 |---|---|
@@ -17,13 +17,13 @@ Not sure where to start? Ask in the [Discord](https://discord.gg/4XMC6UKAdE). Fo
 
 ## Sending in a tracker
 
-1. Press **Fork** at the top of the page. That makes your own copy.
+1. Press **Fork** at the top of the page. That makes your own copy of this project.
 2. In your copy, put your folder in `trackers`. It has `reader.js` and `tracker.json` in it. [Part 7 of the manual](MANUAL.md#7-put-a-tracker-in-the-app) says what goes in them.
 3. Press **Contribute**, then **Open pull request**. Fill in what it asks.
 
 Never done that? No problem, neither had I. [Open an issue](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=tracker-made.yml), drag the two files in, and somebody will put it in for you. Your name goes with it.
 
-**What makes a good one:** it lists things by name and place, not just totals. It only says what the save really shows. And you played ten minutes, saved, and saw it change the right way.
+**What makes a good one:** it says what's missing and where it is. It only says what the save really shows. And you tried it: you played ten minutes, saved, and it changed the right way.
 
 ## Sending in a guide
 
