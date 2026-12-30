@@ -1,7 +1,7 @@
 name: I made a tracker
 description: Drag the two files in and somebody will put it in for you
 title: "Tracker: "
-labels: [new tracker]
+labels: [enhancement]
 body:
   - type: input
     id: game

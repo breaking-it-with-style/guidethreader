@@ -1,7 +1,7 @@
 name: Tracker wanted
 description: Ask for a game
 title: "Tracker wanted: "
-labels: [tracker wanted]
+labels: [help wanted]
 body:
   - type: input
     id: game
