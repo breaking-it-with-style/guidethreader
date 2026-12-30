@@ -1,13 +1,47 @@
-**Windows:** download `ZIPNAME` below, right-click it, **Extract All**, then double-click **Open the demo**. Nothing to install.
+**This is the third way I tried it: Written ahead.** The AI does all the work before you play. It looks everything up, writes the whole guide and checks it two more times. When you play, you just turn the pages.
 
-**This is an early version, and it's not done.** That's why it's a 0.1.0. Things can break. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/BRANCH/README.md#what-doesnt).
+### What's in this one
 
-**First: if [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
+- **Write a whole guide.** Double-click it, type the game's name, and the AI writes the guide ahead of time. It needs Claude.
+- **A finished guide works without an AI.** You can also give yours to somebody else, it's one file.
+- **Two boxes on a page.** The one in the middle looks at your save and tells you what you missed. The one at the end opens the next page.
+- **Tables that count by themselves.** "Have 3 of 8" goes up when your game saves.
+- **No finished guide for your game?** Then it writes one page at a time while you play.
+- **Two sample guides** in the demo: Crisis Core Reunion (written ahead) and Spyro (written while playing).
 
-**There's no AI in here.** The demo and the Spyro tracker work without one. For guides of your own games you connect your own ChatGPT or Claude plan. [Click by click, here](https://github.com/breaking-it-with-style/guidethreader/blob/BRANCH/MANUAL.md#8-connect-your-ai).
+### Good and bad
+
+- **Good:** the nicest one to read, and free once it's written.
+- **Bad:** writing it is really expensive. It was about $28 to $39 a page for me, and one page took 13 million tokens.
+
+### The three downloads are not the same
+
+They're three different ways of doing it. The app around it is the same, trackers included, but the guide part works completely different in each one. At some point it'll probably be one download.
+
+| Download | How the guide works | What it cost me |
+|---|---|---|
+| [Whole pages](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0) | One full page at a time, from your whole save | About $4.80 a page |
+| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.0) | A list of steps that grows while you play | About $1.50 an hour |
+| **Written ahead** (this one) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
+
+You don't get a bill for that, it comes out of your normal ChatGPT or Claude plan. [More on all three](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md).
+
+### In all three
+
+- **The Spyro Reignited tracker.** It reads your save and tells you every gem you missed, and where it is. No AI needed.
+- **Your own account, your games and your saves,** all on your own PC.
+- **Connect your own ChatGPT or Claude plan.** [Click by click](https://github.com/breaking-it-with-style/guidethreader/blob/main/MANUAL.md#8-connect-your-ai). There's no AI in here, and without one it can't write anything.
+
+### Before you download
+
+**It's early and it's not done.** That's why it's a 0.1.0. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/main/README.md#what-doesnt), and that's also where it says what was never tried.
+
+**If [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
+
+### How to get it
+
+**Windows:** download `GuideThreader-Windows.zip` below, right-click it, **Extract All**, then double-click **Open the demo**. Nothing to install.
 
 Windows might say it doesn't know this program. It isn't signed, signing costs money. If you're okay with that, click **More info**, then **Run anyway**. Everything in there is plain text you can read, except the pictures and `node.exe`, which is [Node](https://nodejs.org).
 
-Mac or Linux: take the source code and see part 2 of the [manual](https://github.com/breaking-it-with-style/guidethreader/blob/BRANCH/MANUAL.md).
-
-There are [three different builds](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md) of this. This one is BUILDNAME.
+**Mac or Linux:** take the source code and see part 2 of the [manual](https://github.com/breaking-it-with-style/guidethreader/blob/main/MANUAL.md).
