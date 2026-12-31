@@ -1,6 +1,6 @@
 **This is the second way I tried it: Step list.** There are no pages. You get a list of steps, and the AI keeps a few ready ahead of you while you play.
 
-**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+**New in 0.1.1:** the text behind the photo of Jasper had the wrong breed. He's an American Shorthair. That's the whole update.
 
 ### What's in this one
 
