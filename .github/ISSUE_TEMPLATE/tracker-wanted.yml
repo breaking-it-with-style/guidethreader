@@ -5,13 +5,13 @@ labels: [help wanted]
 body:
   - type: input
     id: game
-    attributes: { label: Which game?, description: "Name, and where it's from. Steam, Epic, GOG, an emulator..." }
+    attributes: { label: "Which game?", description: "Name, and where it's from. Steam, Epic, GOG, an emulator..." }
     validations: { required: true }
   - type: input
     id: folder
-    attributes: { label: Where does it keep its saves?, description: "If you know. PCGamingWiki usually has it." }
+    attributes: { label: "Where does it keep its saves?", description: "If you know. PCGamingWiki usually has it." }
   - type: textarea
     id: want
-    attributes: { label: What do you want it to track? }
+    attributes: { label: "What do you want it to track?" }
   - type: markdown
     attributes: { value: "Please don't attach your save, there can be account numbers in it." }
