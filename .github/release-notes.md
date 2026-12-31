@@ -1,5 +1,7 @@
 **This is the third way I tried it: Written ahead.** The AI does all the work before you play. It looks everything up, writes the whole guide and checks it two more times. When you play, you just turn the pages.
 
+**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+
 ### What's in this one
 
 - **Write a whole guide.** Double-click it, type the game's name, and the AI writes the guide ahead of time. It needs Claude.
@@ -28,8 +30,8 @@ They're three different ways of doing it. The app around it is the same, tracker
 
 | Download | How the guide works | What it cost me |
 |---|---|---|
-| [Whole pages](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0) | One full page at a time, from your whole save | About $4.80 a page |
-| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.0) | A list of steps that grows while you play | About $1.50 an hour |
+| [Whole pages](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.1) | One full page at a time, from your whole save | About $4.80 a page |
+| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.1) | A list of steps that grows while you play | About $1.50 an hour |
 | **Written ahead** (this one) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
 
 You don't get a bill for that, it comes out of your normal ChatGPT or Claude plan. [More on all three](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md).
@@ -42,7 +44,7 @@ You don't get a bill for that, it comes out of your normal ChatGPT or Claude pla
 
 ### Before you download
 
-**It's early and it's not done.** That's why it's a 0.1.0. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/main/README.md#what-doesnt), and that's also where it says what was never tried.
+**It's early and it's not done.** That's why it's a 0.1.1. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/main/README.md#what-doesnt), and that's also where it says what was never tried.
 
 **If [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
 
