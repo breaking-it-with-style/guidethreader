@@ -11,7 +11,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/guidethreader/actions/workflows/tests.yml/badge.svg) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
+[Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [Found a bug?](#found-a-bug) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -99,7 +99,7 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 
 ## Try it
 
-This is version 0.1.2. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
+This is version 0.1.3. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
 
 **On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.2), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
 
@@ -108,6 +108,7 @@ This is version 0.1.2. It's early and it's not done, so things can break. [What 
 | **Open the demo** | A made-up player and a sample guide. Never goes online. |
 | **Start** | Your own app, with your account, your games and your saves. Reads saves by itself, writes nothing until an AI is connected. |
 | **Connect ChatGPT** or **Connect Claude** | Hooks up your own plan, so it can write. Both work the same way: you sign in, and it uses the plan you already pay for. You don't need an API key, that's the one where you pay for every token. Pick one, you don't need both. **No AI, no guides.** [Step by step](MANUAL.md#8-connect-your-ai) |
+| **Pack for a bug report** | Something broke? This makes a small zip you can send in, so we can see what went wrong. Your account, guides, saves and AI sign-in stay out of it. [How to report a bug](#found-a-bug) |
 
 **On a Mac or Linux:** it works, but it takes a few more steps. [They're in the manual](MANUAL.md#windows-mac-or-linux-from-the-code).
 
@@ -215,6 +216,22 @@ If you try one, [tell me how it went](https://github.com/breaking-it-with-style/
 **Something doesn't work? Ask an AI to help you.** Everything in here is written down so an AI can read it: how it's built, what every file does, what we tried. Open the folder with one that can read files on your PC, like Claude Code or Codex, tell it what went wrong, and it can help you fix it. That's how I did it too. [What to tell it](MANUAL.md#let-an-ai-fix-it).
 
 **The code is a mess.** It's around 33,000 lines, a good part of that is tests, and a lot of new stuff got built on top of old stuff. It was only made for two people.
+
+## Found a bug?
+
+Please report it. Nobody can fix it if nobody knows about it.
+
+1. Open the app's folder and double-click **Pack for a bug report**. It makes a zip with a name that starts with **Bug report**, and shows you where it is.
+2. Make a post in **#bug-reports** on the [Discord](https://discord.gg/4XMC6UKAdE), or [open an issue](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) on GitHub. Drag the zip into it.
+3. Write down what you did, what happened, and what should have happened. A screenshot helps.
+
+**What's in the zip:** the app the way it is on your PC, with everything you changed in it, and what the black window said.
+
+**What's not in it:** your account, your guides, your saves and your AI sign-in. It also takes out your Windows name, email addresses and keys when it finds them. It can miss one, and both places are public, so open the zip and look before you post it.
+
+**Is it a tracker that's wrong?** Say which game, what it says and what's true in the game. Don't post your save, there can be account numbers in it.
+
+**On a Mac or Linux:** open a terminal in the app's folder and run `node tools/pack-for-a-bug-report.mjs`.
 
 ## The three builds and what they cost
 
