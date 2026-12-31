@@ -84,3 +84,9 @@ Yours could be a lot cheaper or a lot worse:
 ## Which one I'd start from
 
 The third. If you can get pages like that for the price of the step list, you did what I couldn't. And if a person already wrote a good guide for that game, leave the AI off and read theirs.
+
+## Where I want this to go
+
+Ideally we work on this as a community, take the best of all three and make one solid version. I can't do that alone. I only have so many games, and other people are going to have other ideas. It needs a lot of fresh eyes.
+
+If you tried one of them, tell me which one, with what game, and what worked and what didn't. You don't have to try all three. The [Discord](https://discord.gg/4XMC6UKAdE) is the easiest place for it, or [open an issue](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml).
