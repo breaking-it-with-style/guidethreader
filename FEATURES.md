@@ -114,6 +114,7 @@ Same in all three.
 | **Connect Claude** | Basically the same thing as signing in with ChatGPT. It uses your own Claude plan, so you don't need an API key. Claude Code runs in the background where you don't see it, that's what "headless" means. | You double-click it once | Same reason. [Click by click](MANUAL.md#with-claude) |
 | **The helper** | Finds your games and sends copies of your saves | Built in. You only install it when the app runs on another computer. | That other computer can't see your saves. [More](README.md#do-i-need-to-install-the-helper) |
 | **The demo** | A made-up player, sample pages and a pretend AI | Whenever you want to look around | Never goes online, can't break anything |
+| **Pack for a bug report** | Makes a small zip with the app the way it is on your PC and what the black window said. Your account, guides, saves and AI sign-in stay out. | When something's broken and you want to report it | What the app said isn't always enough to see what's wrong. [How to report a bug](README.md#found-a-bug) |
 
 </details>
 
