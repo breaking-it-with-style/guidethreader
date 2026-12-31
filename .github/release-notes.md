@@ -1,5 +1,7 @@
 **This is the second way I tried it: Step list.** There are no pages. You get a list of steps, and the AI keeps a few ready ahead of you while you play.
 
+**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+
 ### What's in this one
 
 - **Steps that go where you go.** Go somewhere else in the game, and the next steps are for that place.
@@ -19,9 +21,9 @@ I played the longest with this one, about 30 hours of Kingdom Hearts III. When i
 
 Then it would throw me back up the list and uncheck everything I had checked myself. It was fine for a while, and then it did it again. That got annoying. I didn't even need the boxes, I just wanted to see that it's tracking something.
 
-It's also not as good a writer as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0), the expensive one.
+It's also not as good a writer as [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.1), the expensive one.
 
-**Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
+**Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.1).
 
 ### The three downloads are not the same
 
@@ -29,9 +31,9 @@ They're three different ways of doing it. The app around it is the same, tracker
 
 | Download | How the guide works | What it cost me |
 |---|---|---|
-| [Whole pages](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.0) | One full page at a time, from your whole save | About $4.80 a page |
+| [Whole pages](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.1) | One full page at a time, from your whole save | About $4.80 a page |
 | **Step list** (this one) | A list of steps that grows while you play | About $1.50 an hour |
-| [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
+| [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.1) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
 
 You don't get a bill for that, it comes out of your normal ChatGPT or Claude plan. [More on all three](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md).
 
@@ -43,7 +45,7 @@ You don't get a bill for that, it comes out of your normal ChatGPT or Claude pla
 
 ### Before you download
 
-**It's early and it's not done.** That's why it's a 0.1.0. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/step-list/README.md#what-doesnt), and that's also where it says what was never tried.
+**It's early and it's not done.** That's why it's a 0.1.1. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/step-list/README.md#what-doesnt), and that's also where it says what was never tried.
 
 **If [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
 
