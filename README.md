@@ -40,7 +40,7 @@ The tracker works really well. The guide doesn't, not well enough, and I'm putti
 
 **The cat is mine.** His name is Jasper and he goes after every string he sees. That's where the name comes from too: the app takes everybody's guides, like a bunch of threads, and makes one out of them that you can follow.
 
-<img src="pictures/jasper.jpg" width="480" alt="Jasper, a grey tabby with white paws, lying in his cat tree and looking right at you">
+<img src="pictures/jasper.jpg" width="480" alt="Jasper, a brown striped cat with white paws, lying in his cat tree and looking right at you">
 
 If AI code isn't your thing, no hard feelings. Now you know before you download it.
 
