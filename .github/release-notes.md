@@ -45,6 +45,8 @@ You don't get a bill for that, it comes out of your normal ChatGPT or Claude pla
 
 ### Before you download
 
+**AI wrote the code.** Pretty much all of it, with ChatGPT/Codex, Gemini and Claude. If AI code isn't your thing, no hard feelings. Now you know before you download it.
+
 **It's early and it's not done.** That's why it's a 0.1.1. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/step-list/README.md#what-doesnt), and that's also where it says what was never tried.
 
 **If [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
