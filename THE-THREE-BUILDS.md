@@ -16,7 +16,7 @@ Trackers, accounts, adding games and connecting your AI work the same in all thr
 | **Bad** | Expensive | Too many boxes, and they kept breaking | Really expensive |
 | **What it cost me** | **About $4.80 a page**, from $0.44 to $7.99 | **About $1.50 an hour** | **About $28 to $39 a page**, once |
 | **Game it ran on** | Kingdom Hearts III | Kingdom Hearts III | Crisis Core Reunion |
-| **Get it** | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/whole-pages) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.2) | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/step-list) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.2) | [Code](https://github.com/breaking-it-with-style/guidethreader) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/latest) |
+| **Get it** | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/whole-pages) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.3) | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/step-list) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.3) | [Code](https://github.com/breaking-it-with-style/guidethreader) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/latest) |
 
 ## 1. Whole pages
 
