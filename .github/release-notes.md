@@ -1,5 +1,7 @@
 **This is the first way I tried it: Whole pages.** The AI reads your whole save and writes one full page for exactly where you are. Finish that one, and you get the next.
 
+**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+
 ### What's in this one
 
 - **It knows everything you have.** What you carry, what you missed, even who in your party is low on health.
@@ -21,7 +23,7 @@ What annoyed me: every page told me what I was about to do, and then told me the
 
 And building the app used less of my plan than having it write guide pages. That felt weird.
 
-**Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0).
+**Not in this one:** writing a whole guide ahead of time, and reading a finished guide without an AI. That's only in [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.1).
 
 ### The three downloads are not the same
 
@@ -30,8 +32,8 @@ They're three different ways of doing it. The app around it is the same, tracker
 | Download | How the guide works | What it cost me |
 |---|---|---|
 | **Whole pages** (this one) | One full page at a time, from your whole save | About $4.80 a page |
-| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.0) | A list of steps that grows while you play | About $1.50 an hour |
-| [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.0) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
+| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.1) | A list of steps that grows while you play | About $1.50 an hour |
+| [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.1) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
 
 You don't get a bill for that, it comes out of your normal ChatGPT or Claude plan. [More on all three](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md).
 
@@ -43,7 +45,7 @@ You don't get a bill for that, it comes out of your normal ChatGPT or Claude pla
 
 ### Before you download
 
-**It's early and it's not done.** That's why it's a 0.1.0. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/whole-pages/README.md#what-doesnt), and that's also where it says what was never tried.
+**It's early and it's not done.** That's why it's a 0.1.1. [What doesn't work yet](https://github.com/breaking-it-with-style/guidethreader/blob/whole-pages/README.md#what-doesnt), and that's also where it says what was never tried.
 
 **If [WoW-Pro](https://www.wow-pro.com/) or [Zelda Dungeon](https://www.zeldadungeon.net/) has a guide for your game, use theirs.** People made those, and this doesn't replace them.
 
