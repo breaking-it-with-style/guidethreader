@@ -266,6 +266,7 @@ export async function startBase({directory=home,port=18766,listenHost='127.0.0.1
       demand(false,'operation_missing','Operation not available.',404);
     }catch(error){
       const info=safeError(error);
+      if(info.code==='operation_failed')console.error('Something broke in the app: '+(error?.stack??error));
       if(!res.headersSent||held)output(info.status,{error:info});else res.end();
     }
   });
