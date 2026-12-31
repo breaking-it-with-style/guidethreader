@@ -15,6 +15,7 @@ The files that start the app. Everything else hangs under these.
 | [`app/own-server.mjs`](app/own-server.mjs) | The real app on a server behind Cloudflare Access, for exactly two players. This is how it ran at home. |
 | [`app/cloudflare-access.mjs`](app/cloudflare-access.mjs) | Checks who Cloudflare let through, for the server. Not used on one PC. |
 | [`app/open-page.mjs`](app/open-page.mjs) | Opens the browser when somebody double-clicked a starter, also when the app is running already. |
+| [`app/what-it-said.mjs`](app/what-it-said.mjs) | Keeps what the black window says in data/what-the-app-said.txt, so a bug report can show it later. Stays on your PC. |
 | [`app/server.mjs`](app/server.mjs) | The heart of the app: puts every part below together and answers what the page asks for. |
 
 ## The guide pages
@@ -230,6 +231,7 @@ Accounts, the database, limits.
 |---|---|
 | [`tools/get-chatgpt-sign-in.mjs`](tools/get-chatgpt-sign-in.mjs) | Connect ChatGPT: gets the sign-in kit from OpenAI and checks that it is the right one. |
 | [`tools/try-tracker.mjs`](tools/try-tracker.mjs) | Runs a tracker you made on a save and prints what is missing. |
+| [`tools/pack-for-a-bug-report.mjs`](tools/pack-for-a-bug-report.mjs) | Pack for a bug report: makes a small zip of the app and what it said, without your account, your saves or your AI sign-in. |
 | [`tools/make-manual.mjs`](tools/make-manual.mjs) | Turns MANUAL.md into manual.html. |
 | [`tools/make-windows-download.ps1`](tools/make-windows-download.ps1) | Makes the zip people download. |
 
