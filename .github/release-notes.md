@@ -1,6 +1,6 @@
 **This is the third way I tried it: Written ahead.** The AI does all the work before you play. It looks everything up, writes the whole guide and checks it two more times. When you play, you just turn the pages.
 
-**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+**New in 0.1.1:** the text behind the photo of Jasper had the wrong breed. He's an American Shorthair. That's the whole update.
 
 ### What's in this one
 
