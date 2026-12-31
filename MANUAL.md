@@ -45,6 +45,7 @@ A **tracker** is a checklist that checks itself off, by reading your save. A **g
 | **Start** | Your own app. Your account, your games, your saves. |
 | **Connect ChatGPT** | For writing guides with your ChatGPT plan. Part 8 walks you through it. |
 | **Connect Claude** | For writing guides with your Claude plan. Also part 8. You need one of these two, not both. |
+| **Pack for a bug report** | Something broke? This makes a small zip you can send in. Part 10 says how. |
 
 No idea which one? **Open the demo**. The other ones can wait.
 
@@ -407,7 +408,21 @@ Find out why and tell me in plain words. Then help me fix it, step by step.
 Don't delete the data folder, my accounts and guides are in there. Don't change my real game saves.
 ```
 
-If it finds something that's broken for everybody, please [tell me](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) or send the fix in.
+If it finds something that's broken for everybody, please report it like below, or send the fix in.
+
+### Report a bug
+
+1. Open the app's folder and double-click **Pack for a bug report**. It makes a zip with a name that starts with **Bug report**, and shows you where it is.
+2. Make a post in **#bug-reports** on the [Discord](https://discord.gg/4XMC6UKAdE), or [open an issue](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml) on GitHub. Drag the zip into it.
+3. Write down what you did, what happened, and what should have happened. A screenshot helps.
+
+**What's in the zip:** the app the way it is on your PC, with everything you changed in it, and what the black window said.
+
+**What's not in it:** your account, your guides, your saves and your AI sign-in. It also takes out your Windows name, email addresses and keys when it finds them. It can miss one, and both places are public, so open the zip and look before you post it.
+
+You don't have to run it to report something. If you only have a screenshot, post that.
+
+**On a Mac or Linux:** open a terminal in the app's folder and run `node tools/pack-for-a-bug-report.mjs`.
 
 ## 11. What the words mean
 
