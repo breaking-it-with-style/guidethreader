@@ -54,6 +54,21 @@ How a guide is built in here was inspired by those two: in order, place by place
 
 So thank you, to everybody who writes over there. They have nothing to do with this project, I'm just a fan. And they're not the only ones: **[everybody whose work is in here, by name](THANKS.md)**.
 
+## Want to help me keep working on this?
+
+I'm not done with it. I'm always going to use guides, so I'm going to keep fixing it and testing it.
+
+**Here's where the money goes.** I build this with AI, and that's a bill every month. If I can't pay it, I can't work on this. The rest is time. I drive for Uber and Lyft, so when I'm working on this, I'm not driving. A tip means I can stay on it longer before I have to go back out.
+
+**What you should know first:**
+- You don't have to. It's all free, and you don't get anything extra if you tip.
+- Tips go to whatever I'm working on at the time. Right now that's this.
+- The money goes to me. The people who wrote the guides don't get any of it. If one of them helped you, please support them first.
+- Some of it turns into cat treats. There's always a small bag in the house, and Jasper knows where. When I get a new one, I'll post it in the [Discord](https://discord.gg/4XMC6UKAdE). I might forget, so ask me.
+- I use that AI for other things too, not only for this.
+
+Want to say thanks or lend a hand? [Here's my Ko-fi](https://ko-fi.com/breakingitwithstyle). And if you can't, a tracker or a "this is wrong" helps just as much.
+
 ## What the AI is, and what it isn't
 
 - **It can't replace a real author.** A person plays the game, gets lost, finds the thing and writes it down. The AI only knows what those people wrote.
@@ -81,7 +96,7 @@ The rest of them, buttons included, are [in the manual](MANUAL.md#11-what-the-wo
 
 ## Try it
 
-This is version 0.1.1. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
+This is version 0.1.2. It's early and it's not done, so things can break. [What doesn't work yet](#what-doesnt).
 
 **On Windows:** [download the zip](https://github.com/breaking-it-with-style/guidethreader/releases/latest), right-click it, click **Extract All**, open the folder and double-click **Open the demo**. You don't have to install anything or sign up anywhere. The demo doesn't need an AI either, its pages are already written.
 
