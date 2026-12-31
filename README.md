@@ -277,6 +277,8 @@ That would be an essential companion for people who love guides.
 
 **Does it have to write at all?** Right now it writes the pages. It could also link you to the best part of somebody's guide, have you follow that to a point, and bring you back for the next one. Then the people who wrote it get the visit, and the AI doesn't have to rewrite anything. I'd love to see that one.
 
+**Can two AIs split the work?** One that gets into more sites finds a good guide and reads it. Another one checks it against your save and tells you what it leaves out. You read the real guide. [The whole idea](https://github.com/breaking-it-with-style/guidethreader/issues/20).
+
 **The rest:**
 
 1. How does it know which guide to get its info from, when that guide can be wrong too? [What I tried so far](https://github.com/breaking-it-with-style/guidethreader/issues/3).
