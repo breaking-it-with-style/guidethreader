@@ -1,5 +1,5 @@
 # Push a tag and GitHub makes the Windows download and puts it under Releases.
-# v0.1.1 is the main one. The older builds have their own tags, like whole-pages-v0.1.1, and never become the "latest" download.
+# v0.1.2 is the main one. The older builds have their own tags, like whole-pages-v0.1.2, and never become the "latest" download.
 name: Windows download
 on:
   push:
