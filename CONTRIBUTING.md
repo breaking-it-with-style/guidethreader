@@ -2,7 +2,9 @@
 
 You don't have to be a programmer. I'm not one either. AI code is fine here, that's how all of this got made. Just test it before you send it.
 
-A **tracker** is a checklist that checks itself off: it reads a game's save and shows what you have, what you missed and where it is. That's the part this project needs most, one for every game.
+**This needs outside testing and building to be complete.** I only have so many games, and other people are going to have other ideas. Trying it and telling me how it went is just as useful as code. [Where I want it to go](THE-THREE-BUILDS.md#where-i-want-this-to-go).
+
+A **tracker** is a checklist that checks itself off: it reads a game's save and shows what you have, what you missed and where it is. Every game needs its own, so there's always one to make.
 
 ## How much time do you have?
 
@@ -10,6 +12,7 @@ A **tracker** is a checklist that checks itself off: it reads a game's save and 
 |---|---|
 | **5 minutes** | [Ask for a game](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=tracker-wanted.yml), so whoever wants to make a tracker knows what people play |
 | **10 minutes** | Try the Spyro tracker on your own save and [say if it's right](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml). "It said 3 gems left and it was right" helps too. |
+| **An hour or two** | Try the guide with a game you're playing and [tell me how it did](https://github.com/breaking-it-with-style/guidethreader/issues/new?template=something-is-wrong.yml): which build, which game, what was right and what was wrong. This one needs your own ChatGPT or Claude plan, and it eats a lot of it. |
 | **An evening** | [Make a tracker for your game](MANUAL.md#6-make-a-tracker-for-your-game). An AI does most of the typing, you check it against your game. |
 | **You're way too deep into this already** | [Figure out one of the big ones](README.md#what-id-love-for-somebody-to-figure-out) |
 
