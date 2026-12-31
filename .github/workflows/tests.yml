@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [main, whole-pages, step-list]
+# A newer push replaces the run that is still waiting, so they do not pile up.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
