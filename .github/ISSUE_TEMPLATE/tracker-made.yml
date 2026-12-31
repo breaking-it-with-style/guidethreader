@@ -5,13 +5,13 @@ labels: [enhancement]
 body:
   - type: input
     id: game
-    attributes: { label: Which game and version? }
+    attributes: { label: "Which game and version?" }
     validations: { required: true }
   - type: textarea
     id: files
-    attributes: { label: Drag reader.js and tracker.json in here, description: "GitHub might want them zipped. Not your save!" }
+    attributes: { label: "Drag reader.js and tracker.json in here", description: "GitHub might want them zipped. Not your save!" }
     validations: { required: true }
   - type: textarea
     id: tested
-    attributes: { label: What did you test it on?, description: "Early save, finished save, did it change the right way when you picked something up?" }
+    attributes: { label: "What did you test it on?", description: "Early save, finished save, did it change the right way when you picked something up?" }
     validations: { required: true }
