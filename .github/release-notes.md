@@ -1,6 +1,6 @@
 **This is the first way I tried it: Whole pages.** The AI reads your whole save and writes one full page for exactly where you are. Finish that one, and you get the next.
 
-**New in 0.1.1:** the photo of Jasper called him a grey tabby. He's an American Shorthair. That's the whole update.
+**New in 0.1.1:** the text behind the photo of Jasper had the wrong breed. He's an American Shorthair. That's the whole update.
 
 ### What's in this one
 
