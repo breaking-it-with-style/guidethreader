@@ -11,6 +11,7 @@ import { claudeProgram, playerClaude } from './claude-writer.mjs';
 import { localGameDevice } from './game-devices.mjs';
 import { openOrStart } from './open-page.mjs';
 import { putTrackersIn } from './shared-trackers.mjs';
+import { keepWhatItSaid } from './what-it-said.mjs';
 
 // The real app on somebody's own PC: their profile, their games, their trackers, and their own Claude Code if there is one.
 // No Cloudflare and no server. It only answers this PC. The demo is demo.mjs, the one for a server is own-server.mjs.
@@ -53,6 +54,7 @@ export async function startMyPc({ directory, port = 18767, shared = sharedTracke
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  keepWhatItSaid('Start');
   const directory = process.env.GGC_MY_DATA || fileURLToPath(new URL('../data/my-guides', import.meta.url)), program = findClaude(), folder = join(directory, 'claude');
   const port = Number(process.env.GGC_MY_PORT ?? 18767);
   await openOrStart(port, async () => {

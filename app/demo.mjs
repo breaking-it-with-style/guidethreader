@@ -6,6 +6,7 @@ import { startApp } from './server.mjs';
 import { hash, normalize } from '../base/contracts.mjs';
 import { addCheckpointPreview, demoCheckpointTitle } from './checkpoint-demo.mjs';
 import { openOrStart } from './open-page.mjs';
+import { keepWhatItSaid } from './what-it-said.mjs';
 import { addVersions, asksForPages, nothingToAdd, versions } from './sample-guides.mjs';
 
 export const demoIdentity={title:'Lantern Post',release:'Preview story',platform:'Original demo',edition:'Guide Creator preview',
@@ -222,6 +223,7 @@ export async function openPreview(options={}){
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  keepWhatItSaid('Open the demo');
   const directory=process.env.GGC_PREVIEW_DIRECTORY, port=Number(process.env.GGC_PREVIEW_PORT??18768);
   await openOrStart(port,async()=>{
     await openPreview({port,writtenAhead:true,
