@@ -3,8 +3,11 @@ description: The app, the manual, or a tracker that's off
 body:
   - type: textarea
     id: what
-    attributes: { label: What happened?, description: "What it said, and what's true in the game. Good news counts too." }
+    attributes: { label: "What happened?", description: "What it said, and what's true in the game. Good news counts too." }
     validations: { required: true }
+  - type: textarea
+    id: zip
+    attributes: { label: "Your bug report zip, if something broke", description: "Double-click \"Pack for a bug report\" in the app's folder, then drag the zip in here. Screenshots too. Your account, guides, saves and AI sign-in are not in it, but have a look before you post it, this page is public. You can also leave this empty." }
   - type: input
     id: where
-    attributes: { label: Windows, Mac or Linux? And which game? }
+    attributes: { label: "Windows, Mac or Linux? And which game?" }
