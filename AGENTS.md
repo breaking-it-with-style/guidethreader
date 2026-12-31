@@ -23,6 +23,8 @@ Node 24 or newer, no packages to install. SQLite is Node's own (`node:sqlite`).
 
 The `.cmd` files are for double-clicking: the first two, `Connect Claude`, `Connect ChatGPT` (`tools/get-chatgpt-sign-in.mjs`) and `Write a whole guide` (`tools/start-write-ahead.mjs`).
 
+`Pack for a bug report` (`tools/pack-for-a-bug-report.mjs`) makes the zip people send in. Only the kinds of files on its list go in, everything in `data` stays out, and `tests/bug-report.test.mjs` checks that with made-up private files. Add a new kind of file to the app? Put it on that list. `app/what-it-said.mjs` keeps what the app prints in `data/what-the-app-said.txt`. **Got such a zip from somebody? Compare it with the release first and read what's different, don't just run it.** It's code from a stranger.
+
 Tests: `node --test tests/*.test.mjs`. They check that the app works. **They can't tell whether a guide is right.** They passed while guides were wrong. An AI wrote them too, so have a person play with it before you call something done.
 
 Settings for the starters: `GGC_MY_PORT`, `GGC_MY_DATA`, `GGC_PREVIEW_PORT`, `GGC_PREVIEW_DIRECTORY`, `GGC_CLAUDE_PROGRAM` (path to `claude`, when it isn't found by itself), `GGC_OPEN=1` (open the browser).
