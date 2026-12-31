@@ -11,7 +11,7 @@
 
 ![Tests](https://github.com/breaking-it-with-style/guidethreader/actions/workflows/tests.yml/badge.svg) ![Made with AI](https://img.shields.io/badge/made%20with-AI-5b2430)
 
-[Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [Found a bug?](#found-a-bug) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
+[It needs you](#its-not-done-and-i-cant-finish-it-alone) · [Who made this](#who-made-this) · [Read these first](#read-these-guides-first) · [What the words mean](#what-the-words-mean) · [Try it](#try-it) · [You tell it what you want](#you-tell-it-what-you-want) · [How it works](#how-it-works) · [Your games](#what-it-can-connect-to) · [What works](#what-works) · [What doesn't](#what-doesnt) · [Found a bug?](#found-a-bug) · [What it costs](#the-three-builds-and-what-they-cost) · [For coders](#for-the-coders) · [Help out](#made-a-tracker-send-it-in)
 
 </div>
 
@@ -31,6 +31,22 @@ The tracker works really well. The guide doesn't, not well enough, and I'm putti
 
 > [!NOTE]
 > **This is the first of three builds: Whole pages.** The AI gets your whole save and writes one full page for where you are. It's right a lot, but really expensive: about $4.80 a page. [The three builds](THE-THREE-BUILDS.md) says what's different. The newest one is [here](https://github.com/breaking-it-with-style/guidethreader).
+
+## It's not done, and I can't finish it alone
+
+**This needs outside testing and building to be complete.** I only have so many games, so I can't get every case in. Other people are going to have other ideas for it, and that could make this so much better. It needs a lot of fresh eyes to get it to work.
+
+**Where I want it to go:** there are [three builds](#the-three-builds-and-what-they-cost) of this, and each one is good at something the other two aren't. Ideally we work on it as a community, take the best of all three and make one solid version.
+
+**What helps the most right now:**
+
+- **Try it with your games.** I only tested it with what I was playing. Yours might break it in a way I've never seen.
+- **Tell me how it went,** even if it worked. Which build, which game, what was right and what was wrong.
+- **Build on it.** Fix something, change how the guide works, or try a whole different idea. I started over myself, more than once.
+
+You don't have to know how to code to help. The demo and the tracker don't need an AI. Testing the guide does, and that eats a lot of your plan, so even one page helps.
+
+[All the ways to help](CONTRIBUTING.md) · [What I couldn't figure out](#what-id-love-for-somebody-to-figure-out) · [Talk about it on Discord](https://discord.gg/4XMC6UKAdE)
 
 ## Who made this
 
