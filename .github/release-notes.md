@@ -1,6 +1,6 @@
 **This is the first way I tried it: Whole pages.** The AI reads your whole save and writes one full page for exactly where you are. Finish that one, and you get the next.
 
-**New in 0.1.3:** **Pack for a bug report.** If something breaks, double-click it. It makes a small zip you can post on the [Discord](https://discord.gg/4XMC6UKAdE) or here, so we can see what went wrong. Your account, guides, saves and AI sign-in stay out of it. [How it works](https://github.com/breaking-it-with-style/guidethreader/blob/main/README.md#found-a-bug). The guides and trackers are the same as in 0.1.2.
+**New in 0.1.3:** **Pack for a bug report.** If something breaks, double-click it. It makes a small zip you can post on the [Discord](https://discord.gg/4XMC6UKAdE) or here, so we can see what went wrong. Your account, guides, saves and AI sign-in stay out of it. [How it works](https://github.com/breaking-it-with-style/guidethreader/blob/main/README.md#found-a-bug). It's in all three downloads.
 
 ### What's in this one
 
