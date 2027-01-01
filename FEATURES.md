@@ -8,7 +8,7 @@ New here? Read [what the words mean](README.md#what-the-words-mean) first.
 
 ## The short version
 
-| | Whole pages | Step list | Written ahead |
+| | A. Whole pages | B. Step list | C. Written ahead |
 |---|:---:|:---:|:---:|
 | Trackers and checklists | ✔ | ✔ | ✔ |
 | Finds your games | ✔ | ✔ | ✔ |
@@ -123,7 +123,7 @@ Same in all three.
 Same app around it, completely different guide inside. What they cost and why I kept changing it: [The three builds](THE-THREE-BUILDS.md).
 
 <details>
-<summary><b>1. Whole pages</b></summary>
+<summary><b>A. Whole pages</b></summary>
 
 The AI gets your whole save and writes one full page.
 
@@ -138,7 +138,7 @@ The AI gets your whole save and writes one full page.
 </details>
 
 <details>
-<summary><b>2. Step list</b></summary>
+<summary><b>B. Step list</b></summary>
 
 No fixed pages. A list of steps that stays a bit ahead of you.
 
@@ -152,7 +152,7 @@ No fixed pages. A list of steps that stays a bit ahead of you.
 </details>
 
 <details>
-<summary><b>3. Written ahead</b></summary>
+<summary><b>C. Written ahead</b></summary>
 
 The whole guide is there before you start. If your game doesn't have one, the AI writes page by page while you play.
 
