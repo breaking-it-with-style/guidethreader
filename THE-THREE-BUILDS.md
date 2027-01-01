@@ -6,7 +6,7 @@ I always wanted the same thing: a guide that goes along with you while you play.
 
 Trackers, accounts, adding games and connecting your AI work the same in all three. I put the later fixes into the old ones too, so you're comparing the guides and not the bugs.
 
-| | 1. Whole pages | 2. Step list | 3. Written ahead |
+| | A. Whole pages | B. Step list | C. Written ahead |
 |---|---|---|---|
 | **The idea** | Give the AI everything and let it write a real page | Send as little as you can, all the time | Do all the work once, before anybody plays |
 | **What the AI reads** | Your whole save, for every page | Only what changed since last time | Websites, videos and its own notes, for days |
@@ -18,7 +18,7 @@ Trackers, accounts, adding games and connecting your AI work the same in all thr
 | **Game it ran on** | Kingdom Hearts III | Kingdom Hearts III | Crisis Core Reunion |
 | **Get it** | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/whole-pages) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/whole-pages-v0.1.3) | [Code](https://github.com/breaking-it-with-style/guidethreader/tree/step-list) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.3) | [Code](https://github.com/breaking-it-with-style/guidethreader) · [Download](https://github.com/breaking-it-with-style/guidethreader/releases/latest) |
 
-## 1. Whole pages
+## A. Whole pages
 
 ![Whole pages](pictures/whole-pages.jpg)
 
@@ -26,7 +26,7 @@ You say where you are, it reads your complete save, looks things up and writes a
 
 It was right a lot, because it saw everything. It even told me which party member was low on health. The problem is that a save is huge. When I took a break, it had to read all of it again. That happened on 16 of 27 pages, and those were about 760,000 tokens and $7.22 each. The other 11 went on where it left off and were about $1.27.
 
-## 2. Step list
+## B. Step list
 
 ![Step list](pictures/step-list.jpg)
 
@@ -34,7 +34,7 @@ This one has no pages, just steps. The app looks at your save by itself, checks 
 
 30.5 hours, 352 steps, $44.62. That's by far the cheapest. But the boxes kept going wrong. Some checked too early, some didn't check at all, and I got steps for places I already left.
 
-## 3. Written ahead
+## C. Written ahead
 
 ![A page that was written ahead](pictures/the-book.jpg)
 
