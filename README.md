@@ -253,9 +253,9 @@ I built the guide part three times, each time on a different idea. They work so 
 
 | Build | What it's like | What it cost me |
 |---|---|---|
-| **1. [Whole pages](https://github.com/breaking-it-with-style/guidethreader/tree/whole-pages)** | The AI reads your whole save and writes a full page for where you are. It was right a lot, but really expensive. | About $4.80 a page. Up to $8, and then it had read around 760,000 tokens for that one page. |
-| **2. [Step list](https://github.com/breaking-it-with-style/guidethreader/tree/step-list)** | No pages. A list of steps that grows ahead of you, with a box on each one. The cheapest one, but something was always breaking. | About $1.50 an hour |
-| **3. Written ahead** (this one) | The AI does the whole game before you play: looks things up, looks at videos, writes it, and checks it two more times. This one is the nicest to read. | About $28 to $39 a page, once. Reading it is free. |
+| **A. [Whole pages](https://github.com/breaking-it-with-style/guidethreader/tree/whole-pages)** | The AI reads your whole save and writes a full page for where you are. It was right a lot, but really expensive. | About $4.80 a page. Up to $8, and then it had read around 760,000 tokens for that one page. |
+| **B. [Step list](https://github.com/breaking-it-with-style/guidethreader/tree/step-list)** | No pages. A list of steps that grows ahead of you, with a box on each one. The cheapest one, but something was always breaking. | About $1.50 an hour |
+| **C. Written ahead** (this one) | The AI does the whole game before you play: looks things up, looks at videos, writes it, and checks it two more times. This one is the nicest to read. | About $28 to $39 a page, once. Reading it is free. |
 
 No guide written ahead for your game? Then this one writes as you play, one page at a time. That was about $0.60 to $1.75 a page.
 
