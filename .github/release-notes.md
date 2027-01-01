@@ -31,9 +31,9 @@ They're three different ways of doing it. The app around it is the same, tracker
 
 | Download | How the guide works | What it cost me |
 |---|---|---|
-| **Whole pages** (this one) | One full page at a time, from your whole save | About $4.80 a page |
-| [Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.3) | A list of steps that grows while you play | About $1.50 an hour |
-| [Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.3) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
+| **A. Whole pages** (this one) | One full page at a time, from your whole save | About $4.80 a page |
+| [B. Step list](https://github.com/breaking-it-with-style/guidethreader/releases/tag/step-list-v0.1.3) | A list of steps that grows while you play | About $1.50 an hour |
+| [C. Written ahead](https://github.com/breaking-it-with-style/guidethreader/releases/tag/v0.1.3) | The AI writes the whole guide before you play | About $28 to $39 a page, once |
 
 You don't get a bill for that, it comes out of your normal ChatGPT or Claude plan. [More on all three](https://github.com/breaking-it-with-style/guidethreader/blob/main/THE-THREE-BUILDS.md).
 
@@ -53,7 +53,7 @@ You don't get a bill for that, it comes out of your normal ChatGPT or Claude pla
 
 ### How to get it
 
-**Windows:** download `GuideThreader-Whole-pages-Windows.zip` below, right-click it, **Extract All**, then double-click **Open the demo**. Nothing to install.
+**Windows:** download `GuideThreader-A-Whole-pages-Windows.zip` below, right-click it, **Extract All**, then double-click **Open the demo**. Nothing to install.
 
 Windows might say it doesn't know this program. It isn't signed, signing costs money. If you're okay with that, click **More info**, then **Run anyway**. Everything in there is plain text you can read, except the pictures and `node.exe`, which is [Node](https://nodejs.org).
 
